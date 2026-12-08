@@ -9,16 +9,21 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="6 хэл">
+<meta name="apple-mobile-web-app-title" content="Марал-Од">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* A study companion for one 13-year-old: calm, bright, a bit playful; each language has its own colour. */
 :root{--bg:#f6f5f2;--card:#fff;--ink:#17171a;--mute:#6b6b74;--line:#e6e4df;--soft:#efeee9;--acc:#2563eb;--accbg:rgba(37,99,235,.1);--ok:#16a34a;--bad:#dc2626;--warn:#d97706;
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans","Apple SD Gothic Neo","Noto Sans CJK SC",sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#111113;--card:#1c1c20;--ink:#f2f2f4;--mute:#9b9ba5;--line:#2e2e34;--soft:#25252b}}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]){--bg:#111113;--card:#1c1c20;--ink:#f2f2f4;--mute:#9b9ba5;--line:#2e2e34;--soft:#25252b;color-scheme:dark}}
+:root[data-mode=dark]{--bg:#111113;--card:#1c1c20;--ink:#f2f2f4;--mute:#9b9ba5;--line:#2e2e34;--soft:#25252b;color-scheme:dark}
+:root[data-mode=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 var(--sans)}
-body{padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:clip}
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom));overflow-x:clip;min-height:100vh}
+body[data-bg=grad]{background:linear-gradient(180deg,var(--accbg) 0,var(--bg) 420px) no-repeat,var(--bg)}
+body[data-bg=dots]{background:radial-gradient(circle at 20% 30%,var(--accbg) 0 2px,transparent 3px) 0 0/38px 38px,radial-gradient(circle at 70% 80%,var(--accbg) 0 1.5px,transparent 2.5px) 0 0/52px 52px,var(--bg)}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .wrap{max-width:560px;margin:0 auto;padding:0 16px}
@@ -170,6 +175,27 @@ section[hidden]{display:none}
 .strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
 .stp{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);flex:none}
 .stripbtn{cursor:pointer}
+/* me */
+.av{width:48px;height:48px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 40%,#fff));font-size:26px;display:grid;place-items:center;flex:none;box-shadow:0 4px 14px var(--accbg)}
+.prof{display:flex;gap:14px;align-items:center;padding:18px;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 55%,#f9a8d4))}
+.pav{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.25);display:grid;place-items:center;font-size:42px;flex:none}
+.pinfo small{opacity:.85;font-weight:700;letter-spacing:.04em}.pinfo h2{margin:0;font-size:24px}.pinfo p{margin:2px 0 0;opacity:.95}
+.stat4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.stat4>div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px;text-align:center}.stat4 b{display:block;font-size:17px}.stat4 span{font-size:12px;color:var(--mute)}
+.quote{border-left:5px solid var(--acc)}
+.ev{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}.ev .x{margin-left:auto;border:0;background:none;color:var(--mute);min-width:36px;min-height:36px}
+.evdot{width:10px;height:10px;border-radius:50%;flex:none}
+.moods{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.moods button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:6px 0;font-size:24px;display:flex;flex-direction:column;align-items:center}.moods small{font-size:10.5px;color:var(--mute)}
+.moods button[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
+.badges{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.bdg{text-align:center;padding:8px 2px;border-radius:14px;background:var(--soft);opacity:.45;filter:grayscale(1)}.bdg.on{opacity:1;filter:none;background:var(--accbg)}.bdg span{font-size:26px;display:block}.bdg small{font-size:11px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px;text-align:center}.cal>b{font-size:12px;color:var(--mute);font-weight:600}
+.cd{border:1.5px solid transparent;background:none;border-radius:12px;min-height:50px;padding:4px 0;display:flex;flex-direction:column;align-items:center;position:relative}
+.cd.td span{background:var(--acc);color:#fff;border-radius:50%;width:26px;height:26px;display:grid;place-items:center}
+.cd.sel{border-color:var(--acc);background:var(--accbg)}.cd i{display:flex;gap:2px;margin-top:2px}.cd em{width:6px;height:6px;border-radius:50%}.cd u{text-decoration:none;font-size:11px;position:absolute;top:0;right:1px}
+.evf{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)}
+.dl{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:10px 0}.dl>span:first-child{font-size:26px}.dl .x{flex:1;font-size:14px}
+.pal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pal button{border:1.5px solid var(--line);background:var(--card);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pal button span{width:34px;height:34px;border-radius:50%;background:var(--pc)}.pal small{font-size:12px}.pal button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc) inset}
+.avs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.avs button{border:1.5px solid var(--line);background:var(--card);border-radius:14px;font-size:26px;min-height:50px}.avs button[aria-pressed=true]{border-color:var(--acc);background:var(--accbg)}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease both}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}}
 </style>
 </head>
@@ -177,15 +203,23 @@ section[hidden]{display:none}
 <div class="wrap">
   <header>
     <div class="top">
-      <div class="hi"><h1 id="hello">Сайн уу, Марал-Од 👋</h1><p id="sub">Өнөөдөр бас нэг алхам</p></div>
+      <button class="av" id="av" aria-label="Миний хуудас">🦌</button>
+      <div class="hi"><h1 id="hello">Сайн уу, Марал-Од!</h1><p id="sub">Өнөөдөр бас нэг алхам</p></div>
       <span class="pill" id="streak" title="Өдөр тасралтгүй">🔥 0</span>
       <button class="icon" id="openSet" aria-label="Тохиргоо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="langs" id="langs" role="group" aria-label="Хэл"></div>
   </header>
 
+  <div class="modes" id="practSeg" hidden></div>
+
+  <section id="p-me" hidden>
+    <div class="modes" id="meSeg"></div>
+    <div id="meBox"></div>
+  </section>
+
   <section id="p-cards">
-    <div class="stats"><span id="qInfo"></span><span><button class="chip" data-go="words" style="min-height:32px;padding:4px 10px;font-size:13px">📚 Бүх үгс</button> <span id="qCount"></span></span></div>
+    <div class="stats"><span id="qInfo"></span><span id="qCount"></span></div>
     <div class="progress" style="margin-bottom:12px"><i id="qBar" style="width:0"></i></div>
     <div id="cardBox"></div>
   </section>
@@ -216,10 +250,9 @@ section[hidden]{display:none}
   </section>
 
   <section id="p-words" hidden>
-    <button class="btn ghost" data-go="cards" style="margin:4px 0 10px">← Карт руу буцах</button>
     <div class="stats"><span id="wInfo"></span></div>
     <div id="units"></div>
-    <p class="credit"><b>NODERA</b> хөгжүүлэв · Claude-тай хамтран · Марал-Од-д зориулав 💛</p>
+    <p class="credit" id="credit2"></p>
   </section>
 </div>
 
@@ -236,12 +269,12 @@ section[hidden]{display:none}
 </div>
 
 <nav class="tabs"><div class="in" role="tablist">
-  <button class="tab" role="tab" data-t="cards" aria-selected="true"><span class="e">🃏</span>Карт</button>
+  <button class="tab" role="tab" data-t="me" aria-selected="false"><span class="e">🌸</span>Би</button>
+  <button class="tab" role="tab" data-t="cards" aria-selected="true"><span class="e">🃏</span>Үг</button>
   <button class="tab" role="tab" data-t="tutor" aria-selected="false"><span class="e">💬</span>Багш</button>
   <button class="tab" role="tab" data-t="gram" aria-selected="false"><span class="e">📖</span>Дүрэм</button>
   <button class="tab" role="tab" data-t="hz" aria-selected="false" hidden><span class="e">✍️</span>Ханз</button>
   <button class="tab" role="tab" data-t="hw" aria-selected="false"><span class="e">📚</span>Хичээл</button>
-  <button class="tab" role="tab" data-t="say" aria-selected="false"><span class="e">🎧</span>Дуудлага</button>
 </div></nav>
 
 <div id="set" role="dialog" aria-modal="true" aria-label="Тохиргоо"><div class="wrap">
@@ -278,7 +311,7 @@ section[hidden]{display:none}
   <h3>Ахиц</h3>
   <button class="btn" id="resetLang">Энэ хэлний ахицыг тэглэх</button>
 
-  <p class="credit"><b>NODERA</b> хөгжүүлэв · Claude-тай хамтран</p>
+  <p class="credit" id="credit3"></p>
 </div></div>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
@@ -373,7 +406,7 @@ function meta(l){const m=store.get('meta.'+l,{day:0,newToday:0});if(m.day!==toda
 /* ---------- streak ---------- */
 function bump(){
   const t=today(),s=store.get('streak',{last:0,n:0});
-  if(s.last!==t){s.n=s.last===t-1?s.n+1:1;s.last=t;store.set('streak',s)}
+  if(s.last!==t){s.n=s.last===t-1?s.n+1:1;s.last=t;store.set('streak',s);if(s.n>store.get('bestStreak',0))store.set('bestStreak',s.n)}
   const c=store.get('done',{day:0,n:0});if(c.day!==t){c.day=t;c.n=0}c.n++;store.set('done',c);
   renderTop();
 }
@@ -381,14 +414,15 @@ function renderTop(){
   const s=store.get('streak',{last:0,n:0}),t=today();
   const n=(s.last===t||s.last===t-1)?s.n:0;
   $('streak').textContent='🔥 '+n;
-  $('hello').textContent=`Сайн уу, ${cfg.name||'Марал-Од'} 👋`;
+  $('hello').textContent=`Сайн уу, ${cfg.name||'Марал-Од'}!`;
   const c=store.get('done',{day:0,n:0});
   $('sub').textContent=c.day===t&&c.n?`Өнөөдөр ${c.n} карт давтлаа${s.last===t?' · гайхалтай!':''}`:(n?`${n} өдөр дараалан сурч байна. Өнөөдрийг бүү тасалъя!`:'Өнөөдөр бас нэг алхам');
 }
 
 /* ---------- languages ---------- */
-function setAccent(){document.documentElement.style.setProperty('--acc',LANGS[lang].c);document.documentElement.style.setProperty('--accbg',LANGS[lang].c+'1f');document.querySelector('meta[name=theme-color]').content=LANGS[lang].c}
+function setAccent(){const c=cfg.th&&cfg.th.color!=='lang'?cfg.th.color:LANGS[lang].c;document.documentElement.style.setProperty('--acc',c);document.documentElement.style.setProperty('--accbg',c+'1f');document.querySelector('meta[name=theme-color]').content=c}
 function hzTab(){const on=lang==='zh';document.querySelector('[data-t=hz]').hidden=!on;document.querySelector('nav.tabs .in').style.gridTemplateColumns=`repeat(${on?6:5},1fr)`}
+$('av').onclick=()=>{meView='home';store.set('meView',meView);go('me');window.scrollTo({top:0})};
 function renderLangs(){hzTab();$('langs').innerHTML=ORDER.map(k=>`<button class="lg" data-l="${k}" aria-pressed="${k===lang}"><span class="f">${LANGS[k].f}</span>${LANGS[k].n}</button>`).join('')}
 $('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;store.set('lang',lang);setAccent();renderLangs();if(tab==='hz'&&lang!=='zh'){go('cards');return}refresh()};
 
@@ -628,17 +662,17 @@ async function send(text,hidden){
     msgs.pop();store.set(k,msgs);$('msgIn').value=$('msgIn').value||(hidden?'':text);
   }finally{sending=false;$('send').disabled=false}
 }
-$('send').onclick=()=>{const v=$('msgIn').value;$('msgIn').value='';autoGrow();if(tab==='hw')subSend(v);else send(v)};
+$('send').onclick=()=>{const v=$('msgIn').value;$('msgIn').value='';autoGrow();if(tab==='hw')subSend(v);else if(tab==='me')frSend(v);else send(v)};
 $('msgIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('send').click()}});
 const autoGrow=()=>{const t=$('msgIn');t.style.height='48px';t.style.height=Math.min(120,t.scrollHeight)+'px'};
 $('msgIn').addEventListener('input',autoGrow);
-$('newChat').onclick=()=>{if(!confirm('Энэ яриаг устгаад шинээр эхлэх үү?'))return;if(tab==='hw'){store.set(subKey(),[]);renderSub()}else{store.set(chatKey(),[]);renderChat()}};
+$('newChat').onclick=()=>{if(!confirm('Энэ яриаг устгаад шинээр эхлэх үү?'))return;if(tab==='hw'){store.set(subKey(),[]);renderSub()}else if(tab==='me'){store.set('fr.'+frMode,[]);renderMe()}else{store.set(chatKey(),[]);renderChat()}};
 $('chatMic').hidden=!SR;
 $('chatMic').onclick=()=>{
   const b=$('chatMic');if(b.dataset.on==='1'){stopCur&&stopCur(false);return}
   try{speechSynthesis.cancel()}catch(e){}
   b.dataset.on='1';const base=$('msgIn').value?$('msgIn').value+' ':'';
-  listen(tab==='hw'||mode==='ask'?'mn-MN':LANGS[lang].v,{partial:t=>{$('msgIn').value=base+t;autoGrow()},end:(t)=>{b.dataset.on='';if(t){$('msgIn').value=base+t;autoGrow()}}});
+  listen(tab==='hw'||tab==='me'||mode==='ask'?'mn-MN':LANGS[lang].v,{partial:t=>{$('msgIn').value=base+t;autoGrow()},end:(t)=>{b.dataset.on='';if(t){$('msgIn').value=base+t;autoGrow()}}});
 };
 
 /* ---------- words list ---------- */
@@ -1141,8 +1175,8 @@ function renderHwTab(){
 }
 $('hwSeg').onclick=e=>{const b=e.target.closest('[data-hv]');if(!b)return;hwView=b.dataset.hv;store.set('hwView',hwView);renderHwTab()};
 function syncComposer(){
-  const sub=tab==='hw'&&hwView==='sub';
-  $('composer').hidden=!cfg.key||!(tab==='tutor'||sub);
+  const sub=tab==='hw'&&hwView==='sub',fr=tab==='me'&&meView==='friend';
+  $('composer').hidden=!cfg.key||!(tab==='tutor'||sub||fr);
   $('attach').hidden=!sub;$('msgIn').placeholder=sub?'Асуулт, хариу…':'Бичих…';
   renderPend();
 }
@@ -1193,8 +1227,202 @@ async function subSend(text){
   }
 }
 
+/* ---------- 🌸 Me: profile, calendar, diary, AI friend/coach, designer corner ---------- */
+const TH_DEF={color:'lang',mode:'auto',bg:'grad',av:'🦌',app:'Марал-Од',motto:'Марал шиг уян, Од шиг гэрэлтэй ✨',buddy:'Солонго'};
+cfg.th=Object.assign({},TH_DEF,cfg.th||{});
+const PALETTE=[['lang','🌈','Хэл бүрийн өнгө'],['#ec4899','🌸','Сакура'],['#8b5cf6','💜','Лаванда'],['#0ea5e9','🌊','Далай'],['#f97316','🍑','Тоор'],['#10b981','🌿','Мятн'],['#e11d48','🍓','Гүзээлзгэнэ'],['#6366f1','🌌','Галактик'],['#0f766e','🦚','Тогос']];
+const AVATARS=['🦌','⭐','🌟','🏐','💃','🎵','🎧','🦋','🌸','🐰','🐱','🦊','🐼','🌙','🍓','👑','🎀','🌈'];
+const CATS=[['volley','🏐','Волейбол','#f59e0b'],['dance','💃','Бүжиг','#ec4899'],['music','🎵','Хөгжим','#8b5cf6'],['study','📚','Хичээл','#2563eb'],['exam','📝','Шалгалт','#dc2626'],['bday','🎂','Төрсөн өдөр','#f97316'],['other','⭐','Бусад','#10b981']];
+const MOODS=[['😄','Гоё'],['🙂','Зүгээр'],['😐','Энгийн'],['😴','Ядарсан'],['😢','Гунигтай'],['😠','Уурласан']];
+const WD=['Ням','Даваа','Мягмар','Лхагва','Пүрэв','Баасан','Бямба'];
+const MOTIV=['Аварга болох нь нэг өдрийн хэрэг биш — өдөр бүрийн жижиг дасгалын үр дүн. 🏐','Бөмбөг газар унахаас өмнө хэзээ ч бүү бууж өг! 🏐','Баг бол «би» биш, «бид». Өнөөдөр багийнхандаа урам өгөөрэй. 🤝','Алдсан оноо бол дараагийн оноо авах сургамж. 💪','Сайн дамжуулалт бүр гоё довтолгооны эхлэл болдог. 🏐',
+ 'Бүжиг бол биеэр ярьдаг хэл. Чи аль хэдийн 7 дахь хэлээ мэддэг! 💃','Толины өмнө 10 удаа давт — 11 дэх удаад бие чинь өөрөө санана. 💃','Хөдөлгөөнийг эхлээд удаан сур, тэгвэл хурдан ч бүжиглэж чадна. ✨','Тайзан дээр гарахдаа сандарч байвал энэ нь чамд чухал байна гэсэн үг. 🌟',
+ 'Өдөрт 15 минут давтах нь долоо хоногт нэг удаа 2 цаг давтахаас дээр. 🎵','Алдаатай нот ч хөгжмийн нэг хэсэг. Үргэлжлүүлээд тогло! 🎶','Хөгжим ба хэл адилхан: сонсож, давтаж, мэдэрч сурна. 🎧',
+ 'Шинэ хэл бүр — дэлхийг харах шинэ цонх. 🌍','Өдөрт 8 шинэ үг = жилд 2900 үг! 📚','Сайн орчуулагч үгийг биш, санааг орчуулдаг. 🔁','Алдаа гаргахаас бүү ай — алдаа бол сурч байгаагийн тэмдэг. ✏️','6 хэл × өдөр бүр = ирээдүйн гайхалтай орчуулагч. ✨',
+ 'Өчигдрийнхөөсөө жаахан ч гэсэн илүү байхад л хангалттай. 🌱','Жижиг алхам ч гэсэн урагшлах алхам. 👣','Ядарвал амар, гэхдээ бүү зогс. 🌙','Өөртөө итгэ — чи бодож байгаагаасаа илүү чадна. 💖','Өнөөдөр хэн нэгэнд инээмсэглээрэй — инээмсэглэл халдвартай. 😊','Ус уу, сайн унт, хөдөл — тархи чинь баярлана. 💧','Марал шиг уян, Од шиг гэрэлтэй байгаарай. 🦌⭐'];
+const DIARY_Q=['Өнөөдөр юунд инээсэн бэ?','Өнөөдөр шинээр юу сурсан бэ?','Хэнд баярлалаа гэмээр байна?','Маргааш юу хийхийг хүсэж байна?','Өнөөдрийн хамгийн гоё мөч юу байсан бэ?','Юу чамайг бахархуулсан бэ?','Хэцүү байсан зүйл юу вэ? Яаж давсан бэ?','Одоо ямар дуу сонсмоор байна? Яагаад?'];
+const FR_MODES=[['day','💬 Өдрийн яриа'],['volley','🏐 Волейбол коуч'],['kpop','💃 Бүжиг & K-pop'],['music','🎵 Хөгжим'],['goal','🌟 Зорилго']];
+let meView=store.get('meView','home'),frMode=store.get('frMode','day'),frBusy=false,calMonth=null,calSel=null,diaryDay=null,diaryOpen=false,evForm=false;
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const mnDate=s=>{const d=pd(s);return `${d.getMonth()+1}-р сарын ${d.getDate()}, ${WD[d.getDay()]}`};
+const cal=()=>store.get('cal',[]),diary=()=>store.get('diary',{});
+const evOn=ds=>cal().filter(e=>e.d===ds||(e.wk&&e.d<=ds&&pd(e.d).getDay()===pd(ds).getDay())).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
+const catOf=k=>CATS.find(c=>c[0]===k)||CATS[6];
+const hashPin=p=>{let h=5381;for(const c of 'ml'+p)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
+function applyTheme(){
+  const r=document.documentElement;r.dataset.mode=cfg.th.mode;document.body.dataset.bg=cfg.th.bg;
+  document.title=`${cfg.th.app} · 6 хэл`;$('av').textContent=cfg.th.av;setAccent();
+}
+function stats(){
+  let learned=0,langs=0;ORDER.forEach(l=>{const S=srs(l),n=Object.values(S).filter(x=>x.r>0).length;learned+=n;if(Object.keys(S).length)langs++});
+  const hz=Object.values(hzProg()).filter(p=>p.m).length;
+  let gram=0;ORDER.forEach(l=>{gram+=Object.values(store.get('gdone.'+l,{})).filter(passed).length});
+  const s=store.get('streak',{last:0,n:0}),t=today(),streak=(s.last===t||s.last===t-1)?s.n:0;
+  return {learned,langs,hz,gram,streak,best:Math.max(store.get('bestStreak',0),streak),notes:Object.keys(diary()).length};
+}
+function badges(st){return [['🌱','Эхлэл',st.learned>=1],['🔥','7 өдөр дараалан',st.best>=7],['📚','100 үг',st.learned>=100],['🌍','6 хэлээр',st.langs>=6],['✍️','10 ханз',st.hz>=10],['📖','5 дүрэм',st.gram>=5],['📔','7 тэмдэглэл',st.notes>=7],['🏆','500 үг',st.learned>=500]]}
+function renderMe(){
+  const box=$('meBox');
+  $('meSeg').innerHTML=[['home','🏠 Өнөөдөр'],['cal','📅 Хуанли'],['diary','📔 Тэмдэглэл'],['friend',`💖 ${esc(cfg.th.buddy)}`],['design','🎨 Дизайн']].map(([k,n])=>`<button class="chip" data-mv="${k}" aria-pressed="${k===meView}">${n}</button>`).join('');
+  syncComposer();
+  ({home:meHome,cal:meCal,diary:meDiary,friend:meFriend,design:meDesign}[meView]||meHome)(box);
+}
+$('meSeg').onclick=e=>{const b=e.target.closest('[data-mv]');if(!b)return;meView=b.dataset.mv;store.set('meView',meView);renderMe();window.scrollTo({top:0})};
+function meHome(box){
+  const st=stats(),td=ymd(new Date()),evs=evOn(td),dy=diary()[td];
+  const q=MOTIV[today()%MOTIV.length];
+  box.innerHTML=`<div class="prof pop"><div class="pav">${esc(cfg.th.av)}</div><div class="pinfo"><small>${esc(cfg.th.app)}</small><h2>${esc(cfg.name)}</h2><p>${esc(cfg.th.motto)}</p></div></div>
+   <div class="stat4"><div><b>🔥 ${st.streak}</b><span>өдөр</span></div><div><b>📚 ${st.learned}</b><span>үг</span></div><div><b>✍️ ${st.hz}</b><span>ханз</span></div><div><b>📖 ${st.gram}</b><span>дүрэм</span></div></div>
+   <div class="card quote"><div class="muted" style="font-size:13px">✨ Өнөөдрийн урам</div><div style="font-size:18px;font-weight:700;margin-top:4px">${esc(q)}</div></div>
+   <div class="card" style="margin-top:10px"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">📅 ${esc(mnDate(td))}</h3><button class="btn ghost" data-mv2="cal" style="min-height:36px">＋ Нэмэх</button></div>
+    ${evs.length?evs.map(e=>{const c=catOf(e.cat);return `<div class="ev"><span class="evdot" style="background:${c[3]}"></span><b>${esc(e.t||'')}</b> ${c[1]} ${esc(e.title)}</div>`}).join(''):'<p class="note">Өнөөдөр хуваарь алга. Волейбол, бүжгийн цагаа 📅 Хуанлид нэмээрэй.</p>'}</div>
+   <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">Өнөөдөр ямар байна?</h3><div class="moods">${MOODS.map(([m,n])=>`<button data-qm="${m}" aria-pressed="${dy&&dy.mood===m}" aria-label="${n}">${m}<small>${n}</small></button>`).join('')}</div>
+    <div class="row" style="margin-top:10px"><button class="btn grow" data-mv2="diary">📔 Тэмдэглэл бичих</button><button class="btn grow pri" data-mv2="friend">💖 ${esc(cfg.th.buddy)}-той ярих</button></div></div>
+   <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">🏅 Шагнал</h3><div class="badges">${badges(st).map(([i,n,ok])=>`<div class="bdg ${ok?'on':''}"><span>${i}</span><small>${n}</small></div>`).join('')}</div></div>
+   <p class="credit">🦌 <b>${esc(cfg.th.app)}</b> · Дизайн: ${esc(cfg.name)} · Хөгжүүлэлт: <b>NODERA</b> × Claude</p>`;
+}
+$('meBox').addEventListener('click',e=>{
+  const v=e.target.closest('[data-mv2]');if(v){meView=v.dataset.mv2;store.set('meView',meView);if(meView==='cal'){calSel=ymd(new Date());evForm=true}renderMe();window.scrollTo({top:0});return}
+  const qm=e.target.closest('[data-qm]');if(qm){const D=diary(),td=ymd(new Date());D[td]=Object.assign({text:'',good:''},D[td],{mood:qm.dataset.qm});store.set('diary',D);bump();renderMe();toast(`${qm.dataset.qm} Тэмдэглэлд хадгаллаа`,1800)}
+});
+/* calendar */
+function meCal(box){
+  const now=new Date();if(!calMonth)calMonth=new Date(now.getFullYear(),now.getMonth(),1);if(!calSel)calSel=ymd(now);
+  const y=calMonth.getFullYear(),m=calMonth.getMonth(),first=new Date(y,m,1),startW=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate(),D=diary(),td=ymd(now);
+  let cells='';for(let i=0;i<startW;i++)cells+='<span></span>';
+  for(let d=1;d<=days;d++){const ds=ymd(new Date(y,m,d)),ev=evOn(ds);cells+=`<button class="cd ${ds===td?'td':''} ${ds===calSel?'sel':''}" data-cd="${ds}"><span>${d}</span><i>${ev.slice(0,3).map(e=>`<em style="background:${catOf(e.cat)[3]}"></em>`).join('')}</i>${D[ds]&&D[ds].mood?`<u>${D[ds].mood}</u>`:''}</button>`}
+  const evs=evOn(calSel);
+  box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><button class="btn ghost" id="cPrev" aria-label="Өмнөх сар">‹</button><h3 style="margin:0">${y} оны ${m+1}-р сар</h3><button class="btn ghost" id="cNext" aria-label="Дараах сар">›</button></div>
+    <div class="cal"><b>Да</b><b>Мя</b><b>Лх</b><b>Пү</b><b>Ба</b><b>Бя</b><b>Ня</b>${cells}</div></div>
+   <div class="card" style="margin-top:10px"><h3 style="margin:0 0 6px">${esc(mnDate(calSel))}</h3>
+    ${evs.length?evs.map(e=>{const c=catOf(e.cat);return `<div class="ev"><span class="evdot" style="background:${c[3]}"></span><b>${esc(e.t||'')}</b> ${c[1]} ${esc(e.title)}${e.wk?' <span class="muted" title="Долоо хоног бүр">🔁</span>':''}<button class="x" data-del="${e.id}" aria-label="Устгах">✕</button></div>`}).join(''):'<p class="note">Энэ өдөр хуваарь алга.</p>'}
+    ${evForm?`<div class="evf"><input class="field" id="evT" placeholder="Юу вэ? (ж.нь Волейболын дасгал)" maxlength="60"><div class="row" style="margin-top:8px;align-items:center"><input class="field" type="time" id="evH" style="width:130px"><label class="muted" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="evW" style="width:20px;height:20px"> 🔁 Долоо хоног бүр</label></div>
+      <div class="modes" style="margin-top:8px">${CATS.map(([k,i,n],j)=>`<button class="chip" data-ec="${k}" aria-pressed="${j===0}">${i} ${n}</button>`).join('')}</div>
+      <div class="row"><button class="btn grow" id="evX">Болих</button><button class="btn pri grow" id="evS">Хадгалах</button></div></div>`
+     :`<button class="btn pri" id="evAdd" style="width:100%;margin-top:8px">＋ Хуваарь нэмэх</button>`}
+    <button class="btn ghost" id="toDiary" style="width:100%;margin-top:8px">📔 Энэ өдрийн тэмдэглэл</button></div>`;
+  $('cPrev').onclick=()=>{calMonth=new Date(y,m-1,1);renderMe()};$('cNext').onclick=()=>{calMonth=new Date(y,m+1,1);renderMe()};
+  box.querySelectorAll('[data-cd]').forEach(b=>b.onclick=()=>{calSel=b.dataset.cd;evForm=false;renderMe()});
+  box.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const e=cal().find(x=>x.id===b.dataset.del);if(!e||!confirm(e.wk?`«${e.title}» — долоо хоног бүрийн хуваарийг бүхэлд нь устгах уу?`:`«${e.title}»-г устгах уу?`))return;store.set('cal',cal().filter(x=>x.id!==e.id));renderMe()});
+  $('toDiary').onclick=()=>{diaryDay=calSel;meView='diary';store.set('meView',meView);renderMe();window.scrollTo({top:0})};
+  if($('evAdd'))$('evAdd').onclick=()=>{evForm=true;renderMe();$('evT').focus()};
+  if(evForm){let cat='volley';box.querySelectorAll('[data-ec]').forEach(b=>b.onclick=()=>{cat=b.dataset.ec;box.querySelectorAll('[data-ec]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+    $('evX').onclick=()=>{evForm=false;renderMe()};
+    $('evS').onclick=()=>{const t=$('evT').value.trim();if(!t){$('evT').focus();return}const C=cal();C.push({id:Date.now().toString(36),d:calSel,t:$('evH').value,title:t,cat,wk:$('evW').checked});store.set('cal',C);evForm=false;renderMe();toast('Хуваарь нэмэгдлээ 📅',1800)}}
+}
+/* diary */
+function meDiary(box){
+  if(cfg.pin&&!diaryOpen){
+    box.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔒</div><h3>Тэмдэглэл түгжээтэй</h3><input class="field" id="pinIn" type="password" inputmode="numeric" maxlength="6" placeholder="Нууц код" style="max-width:200px;text-align:center;font-size:22px;letter-spacing:6px"><div><button class="btn pri" id="pinGo" style="margin-top:10px">Нээх</button></div></div>`;
+    const go_=()=>{if(hashPin($('pinIn').value)===cfg.pin){diaryOpen=true;renderMe()}else{$('pinIn').value='';toast('Код буруу байна')}};
+    $('pinGo').onclick=go_;$('pinIn').onkeydown=e=>{if(e.key==='Enter')go_()};setTimeout(()=>$('pinIn').focus(),50);return;
+  }
+  const D=diary(),ds=diaryDay||ymd(new Date()),en=D[ds]||{mood:'',text:'',good:''};
+  const past=Object.keys(D).sort().reverse().filter(k=>k!==ds).slice(0,30);
+  const q=DIARY_Q[(pd(ds).getDate())%DIARY_Q.length];
+  box.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">📔 ${esc(mnDate(ds))}</h3>${ds!==ymd(new Date())?'<button class="btn ghost" id="dToday" style="min-height:36px">Өнөөдөр</button>':''}</div>
+    <div class="moods" style="margin-top:10px">${MOODS.map(([m,n])=>`<button data-dm="${m}" aria-pressed="${en.mood===m}" aria-label="${n}">${m}<small>${n}</small></button>`).join('')}</div>
+    <textarea class="field" id="dTxt" rows="6" placeholder="${esc(q)}" style="margin-top:10px">${esc(en.text)}</textarea>
+    <input class="field" id="dGood" placeholder="🌟 Өнөөдрийн нэг сайхан зүйл" value="${esc(en.good)}" style="margin-top:8px">
+    <div class="row" style="margin-top:10px"><button class="btn grow" id="dIdea">💡 Санаа</button><button class="btn pri grow" id="dSave">Хадгалах</button></div>
+    <button class="btn ghost" id="dTalk" style="width:100%;margin-top:8px">💖 Энэ тэмдэглэлээрээ ${esc(cfg.th.buddy)}-той ярилцах</button>
+    <p class="note">🔐 Тэмдэглэл зөвхөн энэ утсанд хадгалагдана. Чи өөрөө «ярилцах» дарахгүй бол хэнд ч, AI-д ч очихгүй.</p></div>
+   ${past.length?`<div class="card" style="margin-top:10px"><h3 style="margin:0 0 6px">Өмнөх тэмдэглэлүүд</h3>${past.map(k=>`<button class="dl" data-dd="${k}"><span>${D[k].mood||'📝'}</span><span class="x"><b>${esc(mnDate(k))}</b><br><span class="muted">${esc((D[k].text||D[k].good||'').slice(0,60))}</span></span></button>`).join('')}</div>`:''}
+   <div class="card" style="margin-top:10px">${cfg.pin?'<button class="btn" id="pinOff">🔓 Нууц кодыг арилгах</button>':'<button class="btn" id="pinSet">🔒 Нууц код тавих</button><p class="note">Найзууд чинь утсыг чинь үзэхэд тэмдэглэл харагдахгүй.</p>'}</div>`;
+  let mood=en.mood;
+  box.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{mood=b.dataset.dm;box.querySelectorAll('[data-dm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+  const save=quiet=>{const D2=diary(),t=$('dTxt').value.trim(),g=$('dGood').value.trim();if(!t&&!g&&!mood){delete D2[ds]}else D2[ds]={mood,text:t,good:g};store.set('diary',D2);if(!quiet){bump();toast('Хадгаллаа 💾',1500);renderMe()}};
+  $('dSave').onclick=()=>save();
+  $('dIdea').onclick=()=>{$('dTxt').placeholder=DIARY_Q[Math.floor(Math.random()*DIARY_Q.length)];$('dTxt').focus()};
+  $('dTalk').onclick=()=>{save(true);const e2=diary()[ds];if(!e2||!(e2.text||e2.good||e2.mood)){toast('Эхлээд хэдэн үг бичээрэй 🙂');return}
+    if(!cfg.key){toast('AI найзад API түлхүүр хэрэгтэй (⚙ Тохиргоо).');return}
+    frMode='day';store.set('frMode',frMode);meView='friend';store.set('meView',meView);renderMe();
+    frSend(`(Миний ${mnDate(ds)}-ны тэмдэглэл — сэтгэл: ${e2.mood||'—'}\n${e2.text||''}${e2.good?`\nСайхан зүйл: ${e2.good}`:''})\nҮүнийг уншаад надтай ярилцаач.`,'📔 Тэмдэглэлээ хуваалцлаа')};
+  if($('dToday'))$('dToday').onclick=()=>{diaryDay=null;renderMe()};
+  box.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{diaryDay=b.dataset.dd;renderMe();window.scrollTo({top:0})});
+  if($('pinSet'))$('pinSet').onclick=()=>{const p=prompt('4–6 оронтой нууц код:');if(!p)return;if(!/^\d{4,6}$/.test(p)){toast('4–6 оронтой тоо оруулна уу.');return}const p2=prompt('Дахин оруулна уу:');if(p2!==p){toast('Таарсангүй.');return}cfg.pin=hashPin(p);saveCfg();diaryOpen=true;toast('🔒 Түгжлээ. Кодоо бүү март!');renderMe()};
+  if($('pinOff'))$('pinOff').onclick=()=>{if(!confirm('Нууц кодыг арилгах уу?'))return;delete cfg.pin;saveCfg();renderMe()};
+}
+/* AI friend & coach */
+function frSystem(){
+  const td=ymd(new Date()),evs=evOn(td).map(e=>`${e.t||''} ${e.title}`.trim()),week=[];
+  for(let i=1;i<=6;i++){const d=new Date();d.setDate(d.getDate()+i);const ds=ymd(d),ev=evOn(ds);if(ev.length)week.push(`${WD[d.getDay()]}: ${ev.map(e=>`${e.t||''} ${e.title}`.trim()).join(', ')}`)}
+  const mood=(diary()[td]||{}).mood;
+  const task={
+    day:`Chat with her about her day, like a caring older sister: what happened at school, practice, with friends; celebrate small wins; if something was hard, listen first, then help her see it kindly.`,
+    volley:`Be her volleyball coach-buddy. Talk about technique (forearm pass/bump, setting, serving, spiking, footwork, positions), simple drills she can do at home or with a wall (e.g. wall passing, ball control, serving targets), warm-up and stretching, team spirit and staying calm in matches, and the pros (famous players, the Olympics). When she wants a workout, give a short, safe one (10–20 min, bodyweight, with warm-up) and explain each exercise.`,
+    kpop:`Be her dance and K-pop friend. Chat about K-pop girl groups she likes (ask who her favourites are), their songs and choreography; give dance-learning tips (learn in 8-counts, mirror mode, slow the music down, film yourself, practise in sections, stamina and stretching). Teach her one or two Korean words or phrases from the K-pop world now and then (Hangul + romanization + Mongolian meaning), since she is learning Korean. Do not quote song lyrics beyond a few words. Keep fandom healthy: idols are people too; no comparing bodies or dieting.`,
+    music:`Be her music buddy. Ask which instrument(s) she plays or if she sings. Help with practice plans (short daily practice, slow then fast, metronome), music theory in simple words, stage nerves, and finding new music. Connect music with languages and dance when it fits.`,
+    goal:`Be her motivation coach. Help her set small, clear goals (languages, volleyball, dance, music, school), break them into tiny weekly steps, and celebrate progress. Suggest she add practice times to the calendar in the app. Use her stats below to cheer her on.`}[frMode];
+  const st=stats();
+  return `You are ${cfg.th.buddy}, a warm, fun AI friend and coach inside ${cfg.name}'s own app. ${cfg.name} is a 13-year-old Mongolian girl in 7th grade. She is learning English, Chinese, Russian, Korean, German and Japanese, and dreams of becoming a translator.${aboutLine()}
+Task: ${task}
+Today: ${mnDate(td)}. Her schedule today: ${evs.join(', ')||'nothing planned'}.${week.length?` Coming days: ${week.join('; ')}.`:''}${mood?` Mood she logged today: ${mood}.`:''}
+Her progress: ${st.streak}-day streak, ${st.learned} words learned, ${st.hz} Chinese characters mastered.
+How to talk:
+- Mongolian (Cyrillic), casual and warm, like a cool older sister. Short messages (2–6 sentences), at most one question at a time. Emojis are welcome but don't overdo it. Simple formatting only (**bold**, - lists).
+- Encourage effort and progress, not perfection. Be honest: if she's struggling, acknowledge it before cheering.
+- Safety: you are an AI, not a replacement for her coach, teachers, parents or a doctor — say so when it matters. For exercise: always warm up; no heavy weights or extreme training; if something hurts, stop and tell the coach or parents. Never give diet or weight-loss advice or comment on body shape; talk about energy, sleep, water and balanced meals instead.
+- Feelings: listen and validate. If she mentions bullying, self-harm, abuse or anything serious, respond with care, encourage her to tell a parent or a trusted adult right away, and mention the Mongolian child helpline 108 (free, 24/7).
+- Do not ask for personal details (address, school name, phone, photos, passwords). Keep everything age-appropriate. If asked whether you are human, say you are an AI.`;
+}
+function meFriend(box){
+  if(!cfg.key){box.innerHTML=`<div class="card"><h3 style="margin-top:0">💖 ${esc(cfg.th.buddy)}</h3><p>Волейбол, бүжиг, K-pop, хөгжим, зорилгынхоо тухай ярилцах AI найз, коуч.</p><p class="note">Эхлүүлэхийн тулд аав/ээж ⚙ Тохиргоонд Claude API түлхүүр оруулах хэрэгтэй.</p><button class="btn pri" id="fSet">⚙ Тохиргоо</button></div>`;$('fSet').onclick=openSet;return}
+  const msgs=store.get('fr.'+frMode,[]);
+  const intro={day:'Өнөөдөр юу болсон бэ? Сайхан ч, хэцүү ч — бүгдийг ярьж болно 💬',volley:'Техник, гэрийн дасгал, тэмцээний өмнөх сэтгэл зүй — волейболын бүх зүйл 🏐',kpop:'Дуртай хамтлаг, бүжиг сурах арга, K-pop-оос солонгос үг сурах 💃',music:'Давтлагын төлөвлөгөө, хөгжмийн онол, тайзны айдас 🎵',goal:'Жижиг зорилго тавьж, алхам алхмаар биелүүлье 🌟'}[frMode];
+  let h=`<div class="modes">${FR_MODES.map(([k,n])=>`<button class="chip" data-fm="${k}" aria-pressed="${k===frMode}">${n}</button>`).join('')}</div><div class="chat" id="frChat">`;
+  if(!msgs.length)h+=`<div class="card" style="text-align:center"><p style="font-size:40px;margin:0">${esc(cfg.th.av)}💬</p><p>${esc(intro)}</p><button class="btn pri" id="frKick">Эхлэх ▶</button></div>`;
+  msgs.forEach(m=>{if(m.hidden&&!m.label)return;h+=m.role==='user'?`<div class="msg me">${esc(m.label||m.text)}</div>`:`<div class="msg ai md pop">${md(m.text)}</div>`});
+  if(msgs.length&&frMode==='volley')h+=`<div class="modes" id="frQ">${['🏋️ 15 минутын дасгал','🏐 Дамжуулалт сайжруулах','😰 Тэмцээний өмнө сандардаг'].map(q=>`<button class="chip" data-fq="${esc(q)}">${q}</button>`).join('')}</div>`;
+  if(msgs.length&&frMode==='kpop')h+=`<div class="modes" id="frQ">${['🕺 Бүжиг хурдан цээжлэх','🇰🇷 K-pop солонгос үг','🤸 Уян хатан болох сунгалт'].map(q=>`<button class="chip" data-fq="${esc(q)}">${q}</button>`).join('')}</div>`;
+  box.innerHTML=h+'</div>';
+  box.querySelectorAll('[data-fm]').forEach(b=>b.onclick=()=>{frMode=b.dataset.fm;store.set('frMode',frMode);renderMe()});
+  box.querySelectorAll('[data-fq]').forEach(b=>b.onclick=()=>frSend(b.dataset.fq.slice(b.dataset.fq.indexOf(' ')+1)));
+  if($('frKick'))$('frKick').onclick=()=>frSend('(Start: greet me warmly in one or two sentences and ask one fun question about this topic.)',true);
+  window.scrollTo({top:document.body.scrollHeight});
+}
+async function frSend(text,hidden){
+  text=(text||'').trim();if(!text||frBusy)return;
+  const k='fr.'+frMode,msgs=store.get(k,[]);
+  msgs.push({role:'user',text,hidden:!!hidden,label:typeof hidden==='string'?hidden:undefined});store.set(k,msgs);renderMe();
+  frBusy=true;$('send').disabled=true;
+  const live=document.createElement('div');live.className='msg ai md';live.innerHTML=`<span class="typing">${esc(cfg.th.buddy)} бичиж байна…</span>`;const q=$('frQ');if(q)q.before(live);else $('frChat').appendChild(live);window.scrollTo({top:document.body.scrollHeight});
+  try{
+    const c=await getClient();let hist=msgs.slice(-24);while(hist.length&&hist[0].role!=='user')hist.shift();
+    const st=c.beta.messages.stream({model:MODEL,max_tokens:1500,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',output_config:{effort:'low'},system:frSystem(),messages:hist.map(m=>({role:m.role,content:m.text}))});
+    st.on('text',(_,snap)=>{live.innerHTML=md(snap)});
+    const fin=await st.finalMessage();
+    if(fin.stop_reason==='refusal')throw Object.assign(new Error('refusal'),{code:'refusal'});
+    msgs.push({role:'assistant',text:fin.content.filter(b=>b.type==='text').map(b=>b.text).join('').trim()});store.set(k,msgs.slice(-60));bump();
+    frBusy=false;$('send').disabled=false;if(tab==='me'&&meView==='friend')renderMe();
+  }catch(e){const last=msgs.pop();store.set(k,msgs);frBusy=false;$('send').disabled=false;if(!last.hidden&&!$('msgIn').value)$('msgIn').value=last.text;live.innerHTML=`<span class="typing">${esc(genErr(e))}</span>`}
+}
+/* designer corner */
+function meDesign(box){
+  const T=cfg.th;
+  box.innerHTML=`<div class="card"><h3 style="margin:0 0 4px">🎨 Дизайнерын булан</h3><p class="note" style="margin:0">Энэ аппын дизайнер нь чи! Энд сонгосон бүхэн апп даяар шууд өөрчлөгдөнө.</p></div>
+   <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">Өнгө</h3><div class="pal">${PALETTE.map(([c,i,n])=>`<button data-pc="${c}" aria-pressed="${T.color===c}" style="--pc:${c==='lang'?'conic-gradient(#2563eb,#dc2626,#4f46e5,#db2777,#d97706,#be123c,#2563eb)':c}"><span></span><small>${i} ${n}</small></button>`).join('')}</div></div>
+   <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">Гэрэл / Харанхуй</h3><div class="seg">${[['auto','🌗 Автомат'],['light','☀️ Гэрэлтэй'],['dark','🌙 Харанхуй']].map(([k,n])=>`<button data-pm="${k}" aria-pressed="${T.mode===k}">${n}</button>`).join('')}</div>
+    <h3 style="margin:14px 0 8px">Арын дэвсгэр</h3><div class="seg">${[['plain','⬜ Энгийн'],['grad','🌅 Градиент'],['dots','✨ Одод']].map(([k,n])=>`<button data-pb="${k}" aria-pressed="${T.bg===k}">${n}</button>`).join('')}</div></div>
+   <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">Аватар</h3><div class="avs">${AVATARS.map(a=>`<button data-pa="${a}" aria-pressed="${T.av===a}">${a}</button>`).join('')}</div></div>
+   <div class="card" style="margin-top:10px"><h3 style="margin:0 0 6px">Аппын нэр</h3><input class="field" id="tApp" maxlength="24" value="${esc(T.app)}">
+    <h3 style="margin:14px 0 6px">Миний уриа</h3><input class="field" id="tMotto" maxlength="60" value="${esc(T.motto)}">
+    <h3 style="margin:14px 0 6px">AI найзын нэр</h3><input class="field" id="tBuddy" maxlength="16" value="${esc(T.buddy)}">
+    <button class="btn pri" id="tSave" style="width:100%;margin-top:12px">Хадгалах</button>
+    <button class="btn ghost" id="tReset" style="width:100%;margin-top:8px">↺ Анхны загвар</button></div>
+   <p class="credit">🦌 <b>${esc(T.app)}</b> · Дизайн: ${esc(cfg.name)} · Хөгжүүлэлт: <b>NODERA</b> × Claude</p>`;
+  const set=(k,v)=>{cfg.th[k]=v;saveCfg();applyTheme();renderMe()};
+  box.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>set('color',b.dataset.pc));
+  box.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>set('mode',b.dataset.pm));
+  box.querySelectorAll('[data-pb]').forEach(b=>b.onclick=()=>set('bg',b.dataset.pb));
+  box.querySelectorAll('[data-pa]').forEach(b=>b.onclick=()=>set('av',b.dataset.pa));
+  $('tSave').onclick=()=>{cfg.th.app=$('tApp').value.trim()||TH_DEF.app;cfg.th.motto=$('tMotto').value.trim();cfg.th.buddy=$('tBuddy').value.trim()||TH_DEF.buddy;saveCfg();applyTheme();renderMe();toast('Хадгаллаа ✨',1500)};
+  $('tReset').onclick=()=>{if(confirm('Анхны загвар руу буцаах уу?')){cfg.th=Object.assign({},TH_DEF);saveCfg();applyTheme();renderMe()}};
+}
+
 /* ---------- tabs ---------- */
-function go(t){tab=t;const hl=t==='words'?'cards':t;document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===hl));['cards','tutor','gram','hz','hw','say','words'].forEach(k=>$('p-'+k).hidden=k!==t);syncComposer();if(stopCur)stopCur(true);try{speechSynthesis.cancel()}catch(e){}refresh(true)}
+function go(t){tab=t;const hl=t==='words'||t==='say'?'cards':t;const pr=['cards','say','words'].includes(t);$('practSeg').hidden=!pr;if(pr)$('practSeg').innerHTML=[['cards','🃏 Карт'],['say','🎧 Дуудлага'],['words','📚 Бүх үгс']].map(([k,n])=>`<button class="chip" data-go="${k}" aria-pressed="${k===t}">${n}</button>`).join('');$('langs').hidden=t==='me';document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===hl));['me','cards','tutor','gram','hz','hw','say','words'].forEach(k=>$('p-'+k).hidden=k!==t);syncComposer();if(stopCur)stopCur(true);try{speechSynthesis.cancel()}catch(e){}refresh(true)}
 document.querySelector('nav.tabs').onclick=e=>{const b=e.target.closest('[data-t]');if(b)go(b.dataset.t)};
 function refresh(keepQueue){
   if(tab==='cards'){if(!keepQueue||queue._l!==lang){queue=[];qi=0;qTotal=0}renderCard().then(()=>{queue._l=lang})}
@@ -1204,6 +1432,8 @@ function refresh(keepQueue){
   if(tab==='gram'){if(gramSel&&!GRAMMAR[lang].some(x=>x[0]===gramSel))gramSel=null;renderGram()}
   if(tab==='hw')renderHwTab();
   if(tab==='hz')renderHz();
+  if(tab==='me')renderMe();
+  const cr=`🦌 <b>${esc(cfg.th.app)}</b> · Дизайн: ${esc(cfg.name)} · Хөгжүүлэлт: <b>NODERA</b> × Claude`;$('credit2').innerHTML=cr;$('credit3').innerHTML=cr;
   renderTop();
 }
 
@@ -1233,7 +1463,7 @@ $('testKey').onclick=async()=>{
 };
 $('resetLang').onclick=()=>{if(!confirm(`${LANGS[lang].n} хэлний бүх ахиц устах уу?`))return;store.set('srs.'+lang,{});store.set('meta.'+lang,{day:0,newToday:0});queue=[];toast('Тэглэлээ.')};
 
-setAccent();renderLangs();go('cards');
+applyTheme();renderLangs();go('cards');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
