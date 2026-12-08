@@ -699,7 +699,7 @@ function renderChat(){
 }
 $('chat').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const m=store.get(chatKey(),[])[+b.dataset.sp];if(m)speak(splitReply(m.content)[0],lang)});
 let sdk=null,client=null,clientKey='';
-async function getClient(){if(!sdk)sdk=(await import('./sdk.js')).default;if(!client||clientKey!==cfg.key){client=new sdk({apiKey:cfg.key,dangerouslyAllowBrowser:true,maxRetries:1,timeout:60000});clientKey=cfg.key}return client}
+async function getClient(){if(!sdk)sdk=(await import('./sdk.js')).default;if(!client||clientKey!==cfg.key){client=new sdk({apiKey:cfg.key,defaultHeaders:{'x-api-key':cfg.key,authorization:null},dangerouslyAllowBrowser:true,maxRetries:1,timeout:60000});clientKey=cfg.key}return client}
 function errText(e){
   if(e?.status===401)return'API түлхүүр буруу байна (⚙ Тохиргоо).';
   if(e?.status===429)return'Түр хүлээгээд дахин оролдоорой.';
