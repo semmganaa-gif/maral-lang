@@ -1,5 +1,5 @@
 // Offline cache: app shell and word decks, so cards and pronunciation work without internet.
-const C='ml-v6';
+const C='ml-v7';
 const SHELL=['./','index.html','sdk.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png',
   'data/en.json','data/zh.json','data/ru.json','data/ko.json','data/de.json','data/ja.json','hanzi-writer.min.js','data/hz/index.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});

@@ -1,7 +1,7 @@
 {
-  "name": "Марал-Од · 6 хэл",
-  "short_name": "Марал-Од",
-  "description": "Марал-Од-д зориулсан хэл сурах апп. NODERA хөгжүүлэв.",
+  "name": "6 хэл · охидын апп",
+  "short_name": "6 хэл",
+  "description": "Охидод зориулсан хэл сурах, хичээл, хуанли, тэмдэглэлийн апп. NODERA хөгжүүлэв.",
   "lang": "mn",
   "start_url": "./",
   "scope": "./",
@@ -10,8 +10,23 @@
   "background_color": "#f6f5f2",
   "theme_color": "#2563eb",
   "icons": [
-    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
