@@ -1,0 +1,2495 @@
+{
+ "lang": "de",
+ "units": [
+  {
+   "id": "u01",
+   "name": "Мэндчилгээ",
+   "words": [
+    [
+     "Hallo",
+     "/haˈloː/",
+     "Сайн уу",
+     "Hallo, ich bin Maral.",
+     "",
+     "Сайн уу, би Марал байна."
+    ],
+    [
+     "Danke",
+     "/ˈdaŋkə/",
+     "Баярлалаа",
+     "Danke für das Geschenk!",
+     "",
+     "Бэлэг өгсөнд баярлалаа!"
+    ],
+    [
+     "Bitte",
+     "/ˈbɪtə/",
+     "Гуйя; Зүгээр зүгээр",
+     "Ein Wasser, bitte.",
+     "",
+     "Нэг ус өгөөч."
+    ],
+    [
+     "Ja",
+     "/jaː/",
+     "Тийм",
+     "Ja, das ist richtig.",
+     "",
+     "Тийм, энэ зөв."
+    ],
+    [
+     "Nein",
+     "/naɪ̯n/",
+     "Үгүй",
+     "Nein, danke.",
+     "",
+     "Үгүй ээ, баярлалаа."
+    ],
+    [
+     "Tschüss",
+     "/tʃʏs/",
+     "Баяртай",
+     "Tschüss, bis später!",
+     "",
+     "Баяртай, дараа уулзъя!"
+    ],
+    [
+     "Guten Morgen",
+     "/ˈɡuːtn̩ ˈmɔʁɡn̩/",
+     "Өглөөний мэнд",
+     "Guten Morgen, Mama!",
+     "",
+     "Өглөөний мэнд, ээж ээ!"
+    ],
+    [
+     "Guten Tag",
+     "/ˈɡuːtn̩ ˈtaːk/",
+     "Өдрийн мэнд",
+     "Guten Tag, Frau Müller!",
+     "",
+     "Өдрийн мэнд, хатагтай Мюллер!"
+    ],
+    [
+     "Entschuldigung",
+     "/ɛntˈʃʊldɪɡʊŋ/",
+     "Уучлаарай",
+     "Entschuldigung, wo ist die Schule?",
+     "",
+     "Уучлаарай, сургууль хаана байдаг вэ?"
+    ],
+    [
+     "Wie geht's?",
+     "/viː ˈɡeːts/",
+     "Ямар байна?",
+     "Hallo Lena, wie geht's?",
+     "",
+     "Сайн уу Лена, ямар байна?"
+    ],
+    [
+     "Mir geht's gut",
+     "/miːɐ̯ ɡeːts ˈɡuːt/",
+     "Би сайн байна",
+     "Mir geht's gut, und dir?",
+     "",
+     "Би сайн байна, чи?"
+    ],
+    [
+     "Wie heißt du?",
+     "/viː ˈhaɪ̯st duː/",
+     "Чамайг хэн гэдэг вэ?",
+     "Hallo! Wie heißt du?",
+     "",
+     "Сайн уу! Чамайг хэн гэдэг вэ?"
+    ],
+    [
+     "Ich heiße …",
+     "/ɪç ˈhaɪ̯sə/",
+     "Намайг … гэдэг",
+     "Ich heiße Maral.",
+     "",
+     "Намайг Марал гэдэг."
+    ],
+    [
+     "Freut mich!",
+     "/ˈfʁɔɪ̯t mɪç/",
+     "Танилцсандаа баяртай байна",
+     "Ich bin Lena. Freut mich!",
+     "",
+     "Би Лена. Танилцсандаа баяртай байна!"
+    ],
+    [
+     "Auf Wiedersehen",
+     "/aʊ̯f ˈviːdɐˌzeːən/",
+     "Баяртай (эелдэг)",
+     "Auf Wiedersehen, Frau Schmidt!",
+     "",
+     "Баяртай, хатагтай Шмидт!"
+    ],
+    [
+     "Vielen Dank",
+     "/ˈfiːlən ˈdaŋk/",
+     "Их баярлалаа",
+     "Vielen Dank für deine Hilfe!",
+     "",
+     "Тусалсанд чинь их баярлалаа!"
+    ],
+    [
+     "Es tut mir leid",
+     "/ɛs tuːt miːɐ̯ ˈlaɪ̯t/",
+     "Уучлаарай, харамсаж байна",
+     "Es tut mir leid, ich komme zu spät.",
+     "",
+     "Уучлаарай, би хоцорлоо."
+    ],
+    [
+     "Gute Nacht",
+     "/ˈɡuːtə ˈnaxt/",
+     "Сайхан нойрсоорой",
+     "Gute Nacht, bis morgen!",
+     "",
+     "Сайхан нойрсоорой, маргааш уулзъя!"
+    ],
+    [
+     "Guten Abend",
+     "/ˈɡuːtn̩ ˈaːbn̩t/",
+     "Оройн мэнд",
+     "Guten Abend, Herr Schmidt!",
+     "",
+     "Оройн мэнд, ноён Шмидт!"
+    ],
+    [
+     "Herzlich willkommen!",
+     "/ˈhɛʁtslɪç vɪlˈkɔmən/",
+     "Тавтай морил!",
+     "Herzlich willkommen in Deutschland!",
+     "",
+     "Германд тавтай морил!"
+    ]
+   ]
+  },
+  {
+   "id": "u02",
+   "name": "Тоо",
+   "words": [
+    [
+     "eins",
+     "/aɪ̯ns/",
+     "нэг",
+     "Eins, zwei, drei – los!",
+     "",
+     "Нэг, хоёр, гурав – эхэл!"
+    ],
+    [
+     "zwei",
+     "/tsvaɪ̯/",
+     "хоёр",
+     "Ich habe zwei Katzen.",
+     "",
+     "Би хоёр мууртай."
+    ],
+    [
+     "drei",
+     "/dʁaɪ̯/",
+     "гурав",
+     "Wir sind drei Freunde.",
+     "",
+     "Бид гурван найз."
+    ],
+    [
+     "vier",
+     "/fiːɐ̯/",
+     "дөрөв",
+     "Mein Bruder ist vier.",
+     "",
+     "Миний дүү дөрвөн настай."
+    ],
+    [
+     "fünf",
+     "/fʏnf/",
+     "тав",
+     "Heute haben wir fünf Stunden.",
+     "",
+     "Өнөөдөр бид таван цаг хичээлтэй."
+    ],
+    [
+     "sechs",
+     "/zɛks/",
+     "зургаа",
+     "Ich stehe um sechs auf.",
+     "",
+     "Би зургаан цагт босдог."
+    ],
+    [
+     "sieben",
+     "/ˈziːbn̩/",
+     "долоо",
+     "Eine Woche hat sieben Tage.",
+     "",
+     "Нэг долоо хоног долоон өдөртэй."
+    ],
+    [
+     "acht",
+     "/axt/",
+     "найм",
+     "Der Film beginnt um acht.",
+     "",
+     "Кино найман цагт эхэлнэ."
+    ],
+    [
+     "neun",
+     "/nɔɪ̯n/",
+     "ес",
+     "Meine Katze ist neun Jahre alt.",
+     "",
+     "Миний муур есөн настай."
+    ],
+    [
+     "zehn",
+     "/tseːn/",
+     "арав",
+     "Ich habe zehn Bücher.",
+     "",
+     "Би арван номтой."
+    ],
+    [
+     "hundert",
+     "/ˈhʊndɐt/",
+     "зуу",
+     "Ich habe hundert Punkte!",
+     "",
+     "Би зуун оноо авлаа!"
+    ],
+    [
+     "wie viel",
+     "/viː ˈfiːl/",
+     "хэд; хэдий хэмжээ",
+     "Wie viel kostet das?",
+     "",
+     "Энэ хэд вэ?"
+    ],
+    [
+     "null",
+     "/nʊl/",
+     "тэг",
+     "Heute sind es null Grad.",
+     "",
+     "Өнөөдөр тэг градус байна."
+    ],
+    [
+     "elf",
+     "/ɛlf/",
+     "арван нэг",
+     "Ein Fußballteam hat elf Spieler.",
+     "",
+     "Хөл бөмбөгийн баг арван нэгэн тоглогчтой."
+    ],
+    [
+     "zwölf",
+     "/tsvœlf/",
+     "арван хоёр",
+     "Ein Jahr hat zwölf Monate.",
+     "",
+     "Нэг жил арван хоёр сартай."
+    ],
+    [
+     "dreizehn",
+     "/ˈdʁaɪ̯tseːn/",
+     "арван гурав",
+     "Maral ist dreizehn.",
+     "",
+     "Марал арван гуравтай."
+    ],
+    [
+     "zwanzig",
+     "/ˈtsvantsɪç/",
+     "хорь",
+     "In meiner Klasse sind zwanzig Schüler.",
+     "",
+     "Манай ангид хорин сурагч байдаг."
+    ],
+    [
+     "dreißig",
+     "/ˈdʁaɪ̯sɪç/",
+     "гуч",
+     "Das kostet dreißig Euro.",
+     "",
+     "Энэ гучин евро."
+    ],
+    [
+     "tausend",
+     "/ˈtaʊ̯zn̩t/",
+     "мянга",
+     "Das Buch hat tausend Seiten.",
+     "",
+     "Энэ ном мянган хуудастай."
+    ],
+    [
+     "die Zahl",
+     "/tsaːl/",
+     "тоо",
+     "Schreib die Zahl an die Tafel.",
+     "",
+     "Тоог самбар дээр бич."
+    ]
+   ]
+  },
+  {
+   "id": "u03",
+   "name": "Би, чи, асуулт",
+   "words": [
+    [
+     "ich",
+     "/ɪç/",
+     "би",
+     "Ich bin dreizehn Jahre alt.",
+     "",
+     "Би арван гурван настай."
+    ],
+    [
+     "du",
+     "/duː/",
+     "чи",
+     "Du bist meine beste Freundin.",
+     "",
+     "Чи миний хамгийн дотны найз."
+    ],
+    [
+     "er",
+     "/eːɐ̯/",
+     "тэр (эрэгтэй)",
+     "Er ist mein Bruder.",
+     "",
+     "Тэр бол миний ах."
+    ],
+    [
+     "sie",
+     "/ziː/",
+     "тэр (эмэгтэй); тэд",
+     "Sie ist meine Schwester.",
+     "",
+     "Тэр бол миний эгч."
+    ],
+    [
+     "wir",
+     "/viːɐ̯/",
+     "бид",
+     "Wir lernen Deutsch.",
+     "",
+     "Бид герман хэл сурч байна."
+    ],
+    [
+     "ihr",
+     "/iːɐ̯/",
+     "та нар",
+     "Ihr seid sehr nett.",
+     "",
+     "Та нар их сайхан сэтгэлтэй юм."
+    ],
+    [
+     "es",
+     "/ɛs/",
+     "энэ, тэр (саармаг)",
+     "Heute ist es kalt.",
+     "",
+     "Өнөөдөр хүйтэн байна."
+    ],
+    [
+     "mein",
+     "/maɪ̯n/",
+     "миний",
+     "Das ist mein Hund.",
+     "",
+     "Энэ бол миний нохой."
+    ],
+    [
+     "dein",
+     "/daɪ̯n/",
+     "чиний",
+     "Ist das dein Handy?",
+     "",
+     "Энэ чиний утас уу?"
+    ],
+    [
+     "das",
+     "/das/",
+     "энэ, тэр",
+     "Was ist das?",
+     "",
+     "Энэ юу вэ?"
+    ],
+    [
+     "was",
+     "/vas/",
+     "юу",
+     "Was machst du?",
+     "",
+     "Чи юу хийж байна?"
+    ],
+    [
+     "wer",
+     "/veːɐ̯/",
+     "хэн",
+     "Wer ist das?",
+     "",
+     "Энэ хэн бэ?"
+    ],
+    [
+     "wo",
+     "/voː/",
+     "хаана",
+     "Wo wohnst du?",
+     "",
+     "Чи хаана амьдардаг вэ?"
+    ],
+    [
+     "wie",
+     "/viː/",
+     "яаж; ямар",
+     "Wie alt bist du?",
+     "",
+     "Чи хэдэн настай вэ?"
+    ],
+    [
+     "wann",
+     "/van/",
+     "хэзээ",
+     "Wann kommst du?",
+     "",
+     "Чи хэзээ ирэх вэ?"
+    ],
+    [
+     "warum",
+     "/vaˈʁʊm/",
+     "яагаад",
+     "Warum lachst du?",
+     "",
+     "Чи яагаад инээгээд байгаа юм?"
+    ],
+    [
+     "woher",
+     "/voˈheːɐ̯/",
+     "хаанаас",
+     "Woher kommst du?",
+     "",
+     "Чи хаанахын хүн бэ?"
+    ],
+    [
+     "und",
+     "/ʊnt/",
+     "ба, болон",
+     "Ich mag Katzen und Hunde.",
+     "",
+     "Би муур, нохойд дуртай."
+    ],
+    [
+     "aber",
+     "/ˈaːbɐ/",
+     "гэхдээ",
+     "Ich bin müde, aber glücklich.",
+     "",
+     "Би ядарсан ч баяртай байна."
+    ],
+    [
+     "nicht",
+     "/nɪçt/",
+     "биш; -гүй",
+     "Ich bin nicht müde.",
+     "",
+     "Би ядраагүй байна."
+    ]
+   ]
+  },
+  {
+   "id": "u04",
+   "name": "Гэр бүл, хүмүүс",
+   "words": [
+    [
+     "die Familie",
+     "/faˈmiːli̯ə/",
+     "гэр бүл",
+     "Meine Familie ist groß.",
+     "",
+     "Манай гэр бүл том."
+    ],
+    [
+     "die Mutter",
+     "/ˈmʊtɐ/",
+     "ээж",
+     "Meine Mutter kocht gern.",
+     "",
+     "Ээж маань хоол хийх дуртай."
+    ],
+    [
+     "der Vater",
+     "/ˈfaːtɐ/",
+     "аав",
+     "Mein Vater arbeitet viel.",
+     "",
+     "Аав маань их ажилладаг."
+    ],
+    [
+     "der Bruder",
+     "/ˈbʁuːdɐ/",
+     "ах; эрэгтэй дүү",
+     "Mein Bruder spielt Fußball.",
+     "",
+     "Ах маань хөл бөмбөг тоглодог."
+    ],
+    [
+     "die Schwester",
+     "/ˈʃvɛstɐ/",
+     "эгч; эмэгтэй дүү",
+     "Meine Schwester ist zehn.",
+     "",
+     "Миний дүү арван настай."
+    ],
+    [
+     "die Eltern",
+     "/ˈɛltɐn/",
+     "аав ээж, эцэг эх",
+     "Meine Eltern sind sehr nett.",
+     "",
+     "Аав ээж минь их сайхан сэтгэлтэй."
+    ],
+    [
+     "der Freund",
+     "/fʁɔɪ̯nt/",
+     "найз (эрэгтэй)",
+     "Tom ist mein bester Freund.",
+     "",
+     "Том бол миний хамгийн дотны найз."
+    ],
+    [
+     "die Freundin",
+     "/ˈfʁɔɪ̯ndɪn/",
+     "найз (эмэгтэй)",
+     "Meine Freundin heißt Saraa.",
+     "",
+     "Миний найзыг Сараа гэдэг."
+    ],
+    [
+     "die Oma",
+     "/ˈoːma/",
+     "эмээ",
+     "Meine Oma backt Kuchen.",
+     "",
+     "Эмээ маань бялуу жигнэдэг."
+    ],
+    [
+     "der Opa",
+     "/ˈoːpa/",
+     "өвөө",
+     "Mein Opa erzählt Geschichten.",
+     "",
+     "Өвөө маань үлгэр ярьдаг."
+    ],
+    [
+     "das Kind",
+     "/kɪnt/",
+     "хүүхэд",
+     "Das Kind spielt im Garten.",
+     "",
+     "Хүүхэд цэцэрлэгт тоглож байна."
+    ],
+    [
+     "die Geschwister",
+     "/ɡəˈʃvɪstɐ/",
+     "ах эгч дүүс",
+     "Hast du Geschwister?",
+     "",
+     "Чи ах эгч дүүтэй юу?"
+    ],
+    [
+     "der Mann",
+     "/man/",
+     "эрэгтэй хүн; нөхөр",
+     "Der Mann trinkt Kaffee.",
+     "",
+     "Тэр эрэгтэй кофе ууж байна."
+    ],
+    [
+     "die Frau",
+     "/fʁaʊ̯/",
+     "эмэгтэй хүн; эхнэр",
+     "Die Frau liest ein Buch.",
+     "",
+     "Тэр эмэгтэй ном уншиж байна."
+    ],
+    [
+     "der Sohn",
+     "/zoːn/",
+     "хүү",
+     "Sie haben einen Sohn.",
+     "",
+     "Тэд нэг хүүтэй."
+    ],
+    [
+     "die Tochter",
+     "/ˈtɔxtɐ/",
+     "охин",
+     "Ihre Tochter heißt Anna.",
+     "",
+     "Түүний охиныг Анна гэдэг."
+    ],
+    [
+     "der Onkel",
+     "/ˈɔŋkl̩/",
+     "авга ах, нагац ах",
+     "Mein Onkel wohnt in Berlin.",
+     "",
+     "Миний авга ах Берлинд амьдардаг."
+    ],
+    [
+     "die Tante",
+     "/ˈtantə/",
+     "авга эгч, нагац эгч",
+     "Meine Tante ist Ärztin.",
+     "",
+     "Нагац эгч маань эмч."
+    ],
+    [
+     "der Cousin",
+     "/kuˈzɛ̃ː/",
+     "үеэл (эрэгтэй)",
+     "Mein Cousin ist sehr lustig.",
+     "",
+     "Миний үеэл их хөгжилтэй."
+    ],
+    [
+     "die Cousine",
+     "/kuˈziːnə/",
+     "үеэл (эмэгтэй)",
+     "Meine Cousine wohnt in Ulaanbaatar.",
+     "",
+     "Миний үеэл эгч Улаанбаатарт амьдардаг."
+    ]
+   ]
+  },
+  {
+   "id": "u05",
+   "name": "Сургууль",
+   "words": [
+    [
+     "die Schule",
+     "/ˈʃuːlə/",
+     "сургууль",
+     "Die Schule beginnt um acht.",
+     "",
+     "Хичээл найман цагт эхэлдэг."
+    ],
+    [
+     "der Lehrer",
+     "/ˈleːʁɐ/",
+     "багш (эрэгтэй)",
+     "Unser Lehrer ist sehr nett.",
+     "",
+     "Манай багш их сайхан сэтгэлтэй."
+    ],
+    [
+     "die Lehrerin",
+     "/ˈleːʁəʁɪn/",
+     "багш (эмэгтэй)",
+     "Die Lehrerin erklärt die Aufgabe.",
+     "",
+     "Багш даалгаврыг тайлбарлаж байна."
+    ],
+    [
+     "der Schüler",
+     "/ˈʃyːlɐ/",
+     "сурагч (эрэгтэй)",
+     "Der Schüler lernt fleißig.",
+     "",
+     "Сурагч хичээнгүй сурдаг."
+    ],
+    [
+     "die Schülerin",
+     "/ˈʃyːləʁɪn/",
+     "сурагч (эмэгтэй)",
+     "Ich bin Schülerin in Ulaanbaatar.",
+     "",
+     "Би Улаанбаатарт сурдаг сурагч."
+    ],
+    [
+     "die Klasse",
+     "/ˈklasə/",
+     "анги",
+     "Ich bin in der siebten Klasse.",
+     "",
+     "Би долдугаар ангид сурдаг."
+    ],
+    [
+     "das Buch",
+     "/buːx/",
+     "ном",
+     "Das Buch ist spannend.",
+     "",
+     "Энэ ном сонирхолтой."
+    ],
+    [
+     "das Heft",
+     "/hɛft/",
+     "дэвтэр",
+     "Mein Heft ist blau.",
+     "",
+     "Миний дэвтэр цэнхэр."
+    ],
+    [
+     "der Stift",
+     "/ʃtɪft/",
+     "үзэг, харандаа",
+     "Hast du einen Stift?",
+     "",
+     "Чамд үзэг байна уу?"
+    ],
+    [
+     "die Tasche",
+     "/ˈtaʃə/",
+     "цүнх",
+     "Meine Tasche ist schwer.",
+     "",
+     "Миний цүнх хүнд."
+    ],
+    [
+     "der Tisch",
+     "/tɪʃ/",
+     "ширээ",
+     "Das Buch liegt auf dem Tisch.",
+     "",
+     "Ном ширээн дээр байна."
+    ],
+    [
+     "der Stuhl",
+     "/ʃtuːl/",
+     "сандал",
+     "Der Stuhl ist bequem.",
+     "",
+     "Энэ сандал тухтай."
+    ],
+    [
+     "die Tafel",
+     "/ˈtaːfl̩/",
+     "самбар",
+     "Der Lehrer schreibt an die Tafel.",
+     "",
+     "Багш самбар дээр бичиж байна."
+    ],
+    [
+     "die Hausaufgaben",
+     "/ˈhaʊ̯sʔaʊ̯fˌɡaːbn̩/",
+     "гэрийн даалгавар",
+     "Ich mache meine Hausaufgaben.",
+     "",
+     "Би гэрийн даалгавраа хийж байна."
+    ],
+    [
+     "die Prüfung",
+     "/ˈpʁyːfʊŋ/",
+     "шалгалт",
+     "Morgen haben wir eine Prüfung.",
+     "",
+     "Маргааш бид шалгалттай."
+    ],
+    [
+     "die Pause",
+     "/ˈpaʊ̯zə/",
+     "завсарлага",
+     "In der Pause essen wir.",
+     "",
+     "Завсарлагаар бид хоол иддэг."
+    ],
+    [
+     "das Fach",
+     "/fax/",
+     "хичээл (сэдэв)",
+     "Welches Fach magst du?",
+     "",
+     "Чи ямар хичээлд дуртай вэ?"
+    ],
+    [
+     "die Mathematik",
+     "/matemaˈtiːk/",
+     "математик",
+     "Mathematik ist mein Lieblingsfach.",
+     "",
+     "Математик бол миний дуртай хичээл."
+    ],
+    [
+     "die Sprache",
+     "/ˈʃpʁaːxə/",
+     "хэл",
+     "Deutsch ist eine schöne Sprache.",
+     "",
+     "Герман хэл бол сайхан хэл."
+    ],
+    [
+     "das Wort",
+     "/vɔʁt/",
+     "үг",
+     "Was bedeutet dieses Wort?",
+     "",
+     "Энэ үг юу гэсэн утгатай вэ?"
+    ]
+   ]
+  },
+  {
+   "id": "u06",
+   "name": "Хоол, ундаа",
+   "words": [
+    [
+     "das Wasser",
+     "/ˈvasɐ/",
+     "ус",
+     "Ich trinke viel Wasser.",
+     "",
+     "Би их ус уудаг."
+    ],
+    [
+     "das Essen",
+     "/ˈɛsn̩/",
+     "хоол",
+     "Das Essen ist lecker!",
+     "",
+     "Хоол амттай байна!"
+    ],
+    [
+     "das Brot",
+     "/bʁoːt/",
+     "талх",
+     "Ich esse Brot mit Käse.",
+     "",
+     "Би бяслагтай талх иддэг."
+    ],
+    [
+     "die Milch",
+     "/mɪlç/",
+     "сүү",
+     "Die Milch ist kalt.",
+     "",
+     "Сүү хүйтэн байна."
+    ],
+    [
+     "der Tee",
+     "/teː/",
+     "цай",
+     "Möchtest du Tee?",
+     "",
+     "Чи цай уух уу?"
+    ],
+    [
+     "der Hunger",
+     "/ˈhʊŋɐ/",
+     "өлсгөлөн",
+     "Ich habe Hunger.",
+     "",
+     "Би өлсөж байна."
+    ],
+    [
+     "der Apfel",
+     "/ˈapfl̩/",
+     "алим",
+     "Der Apfel ist rot.",
+     "",
+     "Алим улаан."
+    ],
+    [
+     "das Fleisch",
+     "/flaɪ̯ʃ/",
+     "мах",
+     "Mongolen essen gern Fleisch.",
+     "",
+     "Монголчууд мах идэх дуртай."
+    ],
+    [
+     "der Reis",
+     "/ʁaɪ̯s/",
+     "будаа",
+     "Ich esse Reis mit Gemüse.",
+     "",
+     "Би ногоотой будаа идэж байна."
+    ],
+    [
+     "das Ei",
+     "/aɪ̯/",
+     "өндөг",
+     "Ich esse ein Ei zum Frühstück.",
+     "",
+     "Би өглөөний цайндаа нэг өндөг иддэг."
+    ],
+    [
+     "das Frühstück",
+     "/ˈfʁyːʃtʏk/",
+     "өглөөний цай",
+     "Das Frühstück ist fertig!",
+     "",
+     "Өглөөний цай бэлэн боллоо!"
+    ],
+    [
+     "das Mittagessen",
+     "/ˈmɪtaːkˌʔɛsn̩/",
+     "өдрийн хоол",
+     "Das Mittagessen ist um zwölf.",
+     "",
+     "Өдрийн хоол арван хоёр цагт."
+    ],
+    [
+     "das Abendessen",
+     "/ˈaːbn̩tˌʔɛsn̩/",
+     "оройн хоол",
+     "Mama kocht das Abendessen.",
+     "",
+     "Ээж оройн хоол хийж байна."
+    ],
+    [
+     "das Obst",
+     "/oːpst/",
+     "жимс",
+     "Obst ist gesund.",
+     "",
+     "Жимс эрүүл мэндэд тустай."
+    ],
+    [
+     "das Gemüse",
+     "/ɡəˈmyːzə/",
+     "ногоо",
+     "Ich esse jeden Tag Gemüse.",
+     "",
+     "Би өдөр бүр ногоо иддэг."
+    ],
+    [
+     "der Käse",
+     "/ˈkɛːzə/",
+     "бяслаг",
+     "Ich mag Pizza mit Käse.",
+     "",
+     "Би бяслагтай пиццад дуртай."
+    ],
+    [
+     "der Saft",
+     "/zaft/",
+     "шүүс",
+     "Der Saft ist sehr süß.",
+     "",
+     "Шүүс их чихэрлэг."
+    ],
+    [
+     "die Suppe",
+     "/ˈzʊpə/",
+     "шөл",
+     "Die Suppe ist heiß.",
+     "",
+     "Шөл халуун байна."
+    ],
+    [
+     "der Kuchen",
+     "/ˈkuːxn̩/",
+     "бялуу",
+     "Der Kuchen schmeckt gut.",
+     "",
+     "Бялуу амттай байна."
+    ],
+    [
+     "die Schokolade",
+     "/ʃokoˈlaːdə/",
+     "шоколад",
+     "Ich liebe Schokolade!",
+     "",
+     "Би шоколадад их дуртай!"
+    ]
+   ]
+  },
+  {
+   "id": "u07",
+   "name": "Үйл үг",
+   "words": [
+    [
+     "sein",
+     "/zaɪ̯n/",
+     "байх",
+     "Wir sind Freunde.",
+     "",
+     "Бид найзууд."
+    ],
+    [
+     "haben",
+     "/ˈhaːbn̩/",
+     "байх, эзэмших",
+     "Ich habe einen Hund.",
+     "",
+     "Би нэг нохойтой."
+    ],
+    [
+     "machen",
+     "/ˈmaxn̩/",
+     "хийх",
+     "Was machst du heute?",
+     "",
+     "Чи өнөөдөр юу хийх вэ?"
+    ],
+    [
+     "gehen",
+     "/ˈɡeːən/",
+     "явах",
+     "Ich gehe zur Schule.",
+     "",
+     "Би сургууль руугаа явж байна."
+    ],
+    [
+     "kommen",
+     "/ˈkɔmən/",
+     "ирэх",
+     "Mein Freund kommt heute.",
+     "",
+     "Найз маань өнөөдөр ирнэ."
+    ],
+    [
+     "essen",
+     "/ˈɛsn̩/",
+     "идэх",
+     "Wir essen zusammen.",
+     "",
+     "Бид хамтдаа хооллож байна."
+    ],
+    [
+     "trinken",
+     "/ˈtʁɪŋkn̩/",
+     "уух",
+     "Ich trinke gern Tee.",
+     "",
+     "Би цай уух дуртай."
+    ],
+    [
+     "mögen",
+     "/ˈmøːɡn̩/",
+     "дуртай байх",
+     "Ich mag Musik.",
+     "",
+     "Би хөгжимд дуртай."
+    ],
+    [
+     "wollen",
+     "/ˈvɔlən/",
+     "хүсэх",
+     "Ich will ein Eis.",
+     "",
+     "Би зайрмаг идмээр байна."
+    ],
+    [
+     "können",
+     "/ˈkœnən/",
+     "чадах",
+     "Ich kann gut singen.",
+     "",
+     "Би сайн дуулж чадна."
+    ],
+    [
+     "sprechen",
+     "/ˈʃpʁɛçn̩/",
+     "ярих",
+     "Ich spreche ein bisschen Deutsch.",
+     "",
+     "Би бага зэрэг герман хэлээр ярьдаг."
+    ],
+    [
+     "lernen",
+     "/ˈlɛʁnən/",
+     "сурах",
+     "Ich lerne Deutsch.",
+     "",
+     "Би герман хэл сурч байна."
+    ],
+    [
+     "verstehen",
+     "/fɛɐ̯ˈʃteːən/",
+     "ойлгох",
+     "Ich verstehe das nicht.",
+     "",
+     "Би үүнийг ойлгохгүй байна."
+    ],
+    [
+     "wohnen",
+     "/ˈvoːnən/",
+     "амьдрах (оршин суух)",
+     "Ich wohne in Ulaanbaatar.",
+     "",
+     "Би Улаанбаатарт амьдардаг."
+    ],
+    [
+     "spielen",
+     "/ˈʃpiːlən/",
+     "тоглох",
+     "Wir spielen Basketball.",
+     "",
+     "Бид сагсан бөмбөг тоглодог."
+    ],
+    [
+     "lesen",
+     "/ˈleːzn̩/",
+     "унших",
+     "Ich lese gern Bücher.",
+     "",
+     "Би ном унших дуртай."
+    ],
+    [
+     "schreiben",
+     "/ˈʃʁaɪ̯bn̩/",
+     "бичих",
+     "Ich schreibe eine Nachricht.",
+     "",
+     "Би мессеж бичиж байна."
+    ],
+    [
+     "sehen",
+     "/ˈzeːən/",
+     "харах",
+     "Ich sehe einen Vogel.",
+     "",
+     "Би шувуу харж байна."
+    ],
+    [
+     "hören",
+     "/ˈhøːʁən/",
+     "сонсох",
+     "Ich höre gern Musik.",
+     "",
+     "Би хөгжим сонсох дуртай."
+    ],
+    [
+     "schlafen",
+     "/ˈʃlaːfn̩/",
+     "унтах",
+     "Die Katze schläft viel.",
+     "",
+     "Муур их унтдаг."
+    ]
+   ]
+  },
+  {
+   "id": "u08",
+   "name": "Цаг, өдөр",
+   "words": [
+    [
+     "heute",
+     "/ˈhɔɪ̯tə/",
+     "өнөөдөр",
+     "Heute habe ich Sport.",
+     "",
+     "Өнөөдөр би биеийн тамирын хичээлтэй."
+    ],
+    [
+     "morgen",
+     "/ˈmɔʁɡn̩/",
+     "маргааш",
+     "Morgen habe ich Geburtstag.",
+     "",
+     "Маргааш миний төрсөн өдөр."
+    ],
+    [
+     "gestern",
+     "/ˈɡɛstɐn/",
+     "өчигдөр",
+     "Gestern war ich im Kino.",
+     "",
+     "Өчигдөр би кинонд явсан."
+    ],
+    [
+     "der Tag",
+     "/taːk/",
+     "өдөр",
+     "Heute ist ein schöner Tag.",
+     "",
+     "Өнөөдөр сайхан өдөр байна."
+    ],
+    [
+     "jetzt",
+     "/jɛtst/",
+     "одоо",
+     "Ich habe jetzt keine Zeit.",
+     "",
+     "Надад одоо зав алга."
+    ],
+    [
+     "die Woche",
+     "/ˈvɔxə/",
+     "долоо хоног",
+     "Nächste Woche haben wir Ferien.",
+     "",
+     "Ирэх долоо хоногт бид амралттай."
+    ],
+    [
+     "der Montag",
+     "/ˈmoːntaːk/",
+     "даваа гараг",
+     "Am Montag habe ich Mathe.",
+     "",
+     "Даваа гарагт би математикийн хичээлтэй."
+    ],
+    [
+     "der Dienstag",
+     "/ˈdiːnstaːk/",
+     "мягмар гараг",
+     "Am Dienstag spiele ich Fußball.",
+     "",
+     "Мягмар гарагт би хөл бөмбөг тоглодог."
+    ],
+    [
+     "der Mittwoch",
+     "/ˈmɪtvɔx/",
+     "лхагва гараг",
+     "Am Mittwoch gehe ich schwimmen.",
+     "",
+     "Лхагва гарагт би усанд сэлэхээр явдаг."
+    ],
+    [
+     "der Donnerstag",
+     "/ˈdɔnɐstaːk/",
+     "пүрэв гараг",
+     "Am Donnerstag habe ich Kunst.",
+     "",
+     "Пүрэв гарагт би зургийн хичээлтэй."
+    ],
+    [
+     "der Freitag",
+     "/ˈfʁaɪ̯taːk/",
+     "баасан гараг",
+     "Am Freitag sehen wir einen Film.",
+     "",
+     "Баасан гарагт бид кино үзнэ."
+    ],
+    [
+     "der Samstag",
+     "/ˈzamstaːk/",
+     "бямба гараг",
+     "Am Samstag besuche ich Oma.",
+     "",
+     "Бямба гарагт би эмээ дээрээ очдог."
+    ],
+    [
+     "der Sonntag",
+     "/ˈzɔntaːk/",
+     "ням гараг",
+     "Am Sonntag schlafe ich lange.",
+     "",
+     "Ням гарагт би удаан унтдаг."
+    ],
+    [
+     "die Uhr",
+     "/uːɐ̯/",
+     "цаг",
+     "Es ist drei Uhr.",
+     "",
+     "Гурван цаг болж байна."
+    ],
+    [
+     "die Stunde",
+     "/ˈʃtʊndə/",
+     "цаг (60 минут)",
+     "Der Film dauert zwei Stunden.",
+     "",
+     "Кино хоёр цаг үргэлжилнэ."
+    ],
+    [
+     "der Morgen",
+     "/ˈmɔʁɡn̩/",
+     "өглөө",
+     "Am Morgen trinke ich Tee.",
+     "",
+     "Өглөө би цай уудаг."
+    ],
+    [
+     "der Abend",
+     "/ˈaːbn̩t/",
+     "орой",
+     "Am Abend lese ich.",
+     "",
+     "Орой би ном уншдаг."
+    ],
+    [
+     "die Nacht",
+     "/naxt/",
+     "шөнө",
+     "In der Nacht ist es still.",
+     "",
+     "Шөнө нам гүм байдаг."
+    ],
+    [
+     "der Monat",
+     "/ˈmoːnat/",
+     "сар",
+     "Mein Geburtstag ist nächsten Monat.",
+     "",
+     "Миний төрсөн өдөр ирэх сард."
+    ],
+    [
+     "das Jahr",
+     "/jaːɐ̯/",
+     "жил",
+     "Ich lerne seit einem Jahr Deutsch.",
+     "",
+     "Би нэг жил герман хэл сурч байна."
+    ]
+   ]
+  },
+  {
+   "id": "u09",
+   "name": "Өнгө, хэлбэр",
+   "words": [
+    [
+     "die Farbe",
+     "/ˈfaʁbə/",
+     "өнгө",
+     "Welche Farbe magst du?",
+     "",
+     "Чи ямар өнгөнд дуртай вэ?"
+    ],
+    [
+     "rot",
+     "/ʁoːt/",
+     "улаан",
+     "Die Rose ist rot.",
+     "",
+     "Сарнай улаан."
+    ],
+    [
+     "blau",
+     "/blaʊ̯/",
+     "цэнхэр",
+     "Der Himmel ist blau.",
+     "",
+     "Тэнгэр цэнхэр байна."
+    ],
+    [
+     "grün",
+     "/ɡʁyːn/",
+     "ногоон",
+     "Das Gras ist grün.",
+     "",
+     "Өвс ногоон."
+    ],
+    [
+     "gelb",
+     "/ɡɛlp/",
+     "шар",
+     "Die Banane ist gelb.",
+     "",
+     "Гадил шар."
+    ],
+    [
+     "schwarz",
+     "/ʃvaʁts/",
+     "хар",
+     "Meine Katze ist schwarz.",
+     "",
+     "Миний муур хар."
+    ],
+    [
+     "weiß",
+     "/vaɪ̯s/",
+     "цагаан",
+     "Der Schnee ist weiß.",
+     "",
+     "Цас цагаан."
+    ],
+    [
+     "braun",
+     "/bʁaʊ̯n/",
+     "бор",
+     "Der Hund ist braun.",
+     "",
+     "Нохой бор өнгөтэй."
+    ],
+    [
+     "grau",
+     "/ɡʁaʊ̯/",
+     "саарал",
+     "Die Maus ist grau.",
+     "",
+     "Хулгана саарал."
+    ],
+    [
+     "rosa",
+     "/ˈʁoːza/",
+     "ягаан",
+     "Ich habe ein rosa Kleid.",
+     "",
+     "Надад ягаан даашинз бий."
+    ],
+    [
+     "lila",
+     "/ˈliːla/",
+     "нил ягаан",
+     "Ihr Rucksack ist lila.",
+     "",
+     "Түүний үүргэвч нил ягаан."
+    ],
+    [
+     "orange",
+     "/oˈʁãːʒə/",
+     "улбар шар",
+     "Die Karotte ist orange.",
+     "",
+     "Лууван улбар шар."
+    ],
+    [
+     "bunt",
+     "/bʊnt/",
+     "алаг, өнгө өнгийн",
+     "Der Regenbogen ist bunt.",
+     "",
+     "Солонго өнгө өнгийн."
+    ],
+    [
+     "hell",
+     "/hɛl/",
+     "гэгээтэй, цайвар",
+     "Mein Zimmer ist hell.",
+     "",
+     "Миний өрөө гэгээтэй."
+    ],
+    [
+     "dunkel",
+     "/ˈdʊŋkl̩/",
+     "харанхуй, бараан",
+     "Es ist schon dunkel.",
+     "",
+     "Аль хэдийн харанхуй болжээ."
+    ],
+    [
+     "die Form",
+     "/fɔʁm/",
+     "хэлбэр",
+     "Welche Form hat das?",
+     "",
+     "Энэ ямар хэлбэртэй вэ?"
+    ],
+    [
+     "rund",
+     "/ʁʊnt/",
+     "дугуй (хэлбэртэй)",
+     "Der Ball ist rund.",
+     "",
+     "Бөмбөг дугуй."
+    ],
+    [
+     "der Kreis",
+     "/kʁaɪ̯s/",
+     "дугуй, тойрог",
+     "Zeichne einen Kreis!",
+     "",
+     "Дугуй зур!"
+    ],
+    [
+     "das Quadrat",
+     "/kvaˈdʁaːt/",
+     "дөрвөлжин",
+     "Ein Quadrat hat vier Ecken.",
+     "",
+     "Дөрвөлжин дөрвөн өнцөгтэй."
+    ],
+    [
+     "das Dreieck",
+     "/ˈdʁaɪ̯ʔɛk/",
+     "гурвалжин",
+     "Das Dreieck ist rot.",
+     "",
+     "Гурвалжин улаан."
+    ]
+   ]
+  },
+  {
+   "id": "u10",
+   "name": "Амьтан",
+   "words": [
+    [
+     "das Tier",
+     "/tiːɐ̯/",
+     "амьтан",
+     "Ich liebe Tiere.",
+     "",
+     "Би амьтдад хайртай."
+    ],
+    [
+     "der Hund",
+     "/hʊnt/",
+     "нохой",
+     "Der Hund bellt laut.",
+     "",
+     "Нохой чанга хуцаж байна."
+    ],
+    [
+     "die Katze",
+     "/ˈkatsə/",
+     "муур",
+     "Die Katze schläft auf dem Sofa.",
+     "",
+     "Муур буйдан дээр унтаж байна."
+    ],
+    [
+     "das Pferd",
+     "/pfeːɐ̯t/",
+     "морь",
+     "In der Mongolei gibt es viele Pferde.",
+     "",
+     "Монголд олон морь бий."
+    ],
+    [
+     "der Vogel",
+     "/ˈfoːɡl̩/",
+     "шувуу",
+     "Der Vogel singt schön.",
+     "",
+     "Шувуу сайхан жиргэж байна."
+    ],
+    [
+     "der Fisch",
+     "/fɪʃ/",
+     "загас",
+     "Der Fisch schwimmt im Wasser.",
+     "",
+     "Загас усанд сэлж байна."
+    ],
+    [
+     "die Kuh",
+     "/kuː/",
+     "үнээ",
+     "Die Kuh gibt Milch.",
+     "",
+     "Үнээ сүү өгдөг."
+    ],
+    [
+     "das Schaf",
+     "/ʃaːf/",
+     "хонь",
+     "Das Schaf ist weiß.",
+     "",
+     "Хонь цагаан."
+    ],
+    [
+     "die Ziege",
+     "/ˈtsiːɡə/",
+     "ямаа",
+     "Die Ziege frisst Gras.",
+     "",
+     "Ямаа өвс идэж байна."
+    ],
+    [
+     "das Kamel",
+     "/kaˈmeːl/",
+     "тэмээ",
+     "Das Kamel lebt in der Wüste.",
+     "",
+     "Тэмээ цөлд амьдардаг."
+    ],
+    [
+     "die Maus",
+     "/maʊ̯s/",
+     "хулгана",
+     "Die Maus ist sehr klein.",
+     "",
+     "Хулгана маш жижиг."
+    ],
+    [
+     "das Kaninchen",
+     "/kaˈniːnçən/",
+     "туулай",
+     "Mein Kaninchen frisst Karotten.",
+     "",
+     "Миний туулай лууван иддэг."
+    ],
+    [
+     "das Huhn",
+     "/huːn/",
+     "тахиа",
+     "Das Huhn legt Eier.",
+     "",
+     "Тахиа өндөглөдөг."
+    ],
+    [
+     "das Schwein",
+     "/ʃvaɪ̯n/",
+     "гахай",
+     "Das Schwein ist rosa.",
+     "",
+     "Гахай ягаан өнгөтэй."
+    ],
+    [
+     "der Bär",
+     "/bɛːɐ̯/",
+     "баавгай",
+     "Der Bär ist groß und stark.",
+     "",
+     "Баавгай том, хүчтэй."
+    ],
+    [
+     "der Wolf",
+     "/vɔlf/",
+     "чоно",
+     "Der Wolf lebt im Wald.",
+     "",
+     "Чоно ойд амьдардаг."
+    ],
+    [
+     "der Löwe",
+     "/ˈløːvə/",
+     "арслан",
+     "Der Löwe ist der König der Tiere.",
+     "",
+     "Арслан бол амьтдын хаан."
+    ],
+    [
+     "der Tiger",
+     "/ˈtiːɡɐ/",
+     "бар",
+     "Der Tiger ist gefährlich.",
+     "",
+     "Бар аюултай."
+    ],
+    [
+     "der Elefant",
+     "/eleˈfant/",
+     "заан",
+     "Der Elefant hat große Ohren.",
+     "",
+     "Заан том чихтэй."
+    ],
+    [
+     "der Affe",
+     "/ˈafə/",
+     "сармагчин",
+     "Der Affe isst eine Banane.",
+     "",
+     "Сармагчин гадил идэж байна."
+    ]
+   ]
+  },
+  {
+   "id": "u11",
+   "name": "Тэмдэг нэр",
+   "words": [
+    [
+     "gut",
+     "/ɡuːt/",
+     "сайн",
+     "Das ist eine gute Idee.",
+     "",
+     "Энэ бол сайн санаа."
+    ],
+    [
+     "schlecht",
+     "/ʃlɛçt/",
+     "муу",
+     "Das Wetter ist schlecht.",
+     "",
+     "Цаг агаар муу байна."
+    ],
+    [
+     "groß",
+     "/ɡʁoːs/",
+     "том; өндөр",
+     "Mein Bruder ist sehr groß.",
+     "",
+     "Ах маань их өндөр."
+    ],
+    [
+     "klein",
+     "/klaɪ̯n/",
+     "жижиг",
+     "Mein Zimmer ist klein.",
+     "",
+     "Миний өрөө жижиг."
+    ],
+    [
+     "schön",
+     "/ʃøːn/",
+     "сайхан, үзэсгэлэнтэй",
+     "Das Bild ist sehr schön.",
+     "",
+     "Энэ зураг их сайхан."
+    ],
+    [
+     "neu",
+     "/nɔɪ̯/",
+     "шинэ",
+     "Ich habe ein neues Handy.",
+     "",
+     "Надад шинэ утас бий."
+    ],
+    [
+     "alt",
+     "/alt/",
+     "хуучин; хөгшин",
+     "Das Haus ist sehr alt.",
+     "",
+     "Энэ байшин их хуучин."
+    ],
+    [
+     "jung",
+     "/jʊŋ/",
+     "залуу",
+     "Unsere Lehrerin ist jung.",
+     "",
+     "Манай багш залуу."
+    ],
+    [
+     "glücklich",
+     "/ˈɡlʏklɪç/",
+     "аз жаргалтай",
+     "Heute bin ich glücklich.",
+     "",
+     "Өнөөдөр би аз жаргалтай байна."
+    ],
+    [
+     "traurig",
+     "/ˈtʁaʊ̯ʁɪç/",
+     "гунигтай",
+     "Warum bist du traurig?",
+     "",
+     "Чи яагаад гунигтай байгаа юм?"
+    ],
+    [
+     "müde",
+     "/ˈmyːdə/",
+     "ядарсан",
+     "Nach dem Sport bin ich müde.",
+     "",
+     "Спортын дараа би ядардаг."
+    ],
+    [
+     "lustig",
+     "/ˈlʊstɪç/",
+     "хөгжилтэй, инээдтэй",
+     "Der Film ist sehr lustig.",
+     "",
+     "Кино их инээдтэй."
+    ],
+    [
+     "nett",
+     "/nɛt/",
+     "эелдэг, сайхан сэтгэлтэй",
+     "Deine Mutter ist sehr nett.",
+     "",
+     "Ээж чинь их эелдэг юм."
+    ],
+    [
+     "heiß",
+     "/haɪ̯s/",
+     "халуун",
+     "Der Tee ist heiß.",
+     "",
+     "Цай халуун байна."
+    ],
+    [
+     "kalt",
+     "/kalt/",
+     "хүйтэн",
+     "Das Wasser ist kalt.",
+     "",
+     "Ус хүйтэн байна."
+    ],
+    [
+     "lecker",
+     "/ˈlɛkɐ/",
+     "амттай",
+     "Die Pizza ist lecker!",
+     "",
+     "Пицца амттай!"
+    ],
+    [
+     "leicht",
+     "/laɪ̯çt/",
+     "амархан; хөнгөн",
+     "Die Aufgabe ist leicht.",
+     "",
+     "Даалгавар амархан."
+    ],
+    [
+     "schwer",
+     "/ʃveːɐ̯/",
+     "хэцүү; хүнд",
+     "Deutsch ist nicht so schwer.",
+     "",
+     "Герман хэл тийм ч хэцүү биш."
+    ],
+    [
+     "schnell",
+     "/ʃnɛl/",
+     "хурдан",
+     "Das Auto fährt schnell.",
+     "",
+     "Машин хурдан явж байна."
+    ],
+    [
+     "langsam",
+     "/ˈlaŋzaːm/",
+     "удаан",
+     "Bitte sprich langsam.",
+     "",
+     "Удаан ярина уу."
+    ]
+   ]
+  },
+  {
+   "id": "u12",
+   "name": "Хот, газар",
+   "words": [
+    [
+     "das Haus",
+     "/haʊ̯s/",
+     "байшин, гэр",
+     "Unser Haus ist groß.",
+     "",
+     "Манай байшин том."
+    ],
+    [
+     "die Wohnung",
+     "/ˈvoːnʊŋ/",
+     "орон сууц",
+     "Wir wohnen in einer Wohnung.",
+     "",
+     "Бид орон сууцанд амьдардаг."
+    ],
+    [
+     "das Zimmer",
+     "/ˈtsɪmɐ/",
+     "өрөө",
+     "Mein Zimmer ist sauber.",
+     "",
+     "Миний өрөө цэвэрхэн."
+    ],
+    [
+     "die Stadt",
+     "/ʃtat/",
+     "хот",
+     "Ulaanbaatar ist eine große Stadt.",
+     "",
+     "Улаанбаатар бол том хот."
+    ],
+    [
+     "die Straße",
+     "/ˈʃtʁaːsə/",
+     "гудамж, зам",
+     "Wir wohnen in dieser Straße.",
+     "",
+     "Бид энэ гудамжинд амьдардаг."
+    ],
+    [
+     "das Geschäft",
+     "/ɡəˈʃɛft/",
+     "дэлгүүр",
+     "Das Geschäft ist heute zu.",
+     "",
+     "Дэлгүүр өнөөдөр хаалттай."
+    ],
+    [
+     "der Supermarkt",
+     "/ˈzuːpɐmaʁkt/",
+     "супермаркет",
+     "Ich gehe in den Supermarkt.",
+     "",
+     "Би супермаркет руу явж байна."
+    ],
+    [
+     "kaufen",
+     "/ˈkaʊ̯fn̩/",
+     "худалдаж авах",
+     "Ich kaufe ein Eis.",
+     "",
+     "Би зайрмаг худалдаж авна."
+    ],
+    [
+     "das Restaurant",
+     "/ʁɛstoˈʁãː/",
+     "ресторан",
+     "Wir essen im Restaurant.",
+     "",
+     "Бид ресторанд хооллож байна."
+    ],
+    [
+     "das Kino",
+     "/ˈkiːno/",
+     "кино театр",
+     "Gehen wir ins Kino?",
+     "",
+     "Кинонд явах уу?"
+    ],
+    [
+     "der Park",
+     "/paʁk/",
+     "цэцэрлэгт хүрээлэн",
+     "Wir spielen im Park.",
+     "",
+     "Бид цэцэрлэгт хүрээлэнд тоглодог."
+    ],
+    [
+     "der Bus",
+     "/bʊs/",
+     "автобус",
+     "Ich fahre mit dem Bus.",
+     "",
+     "Би автобусаар явдаг."
+    ],
+    [
+     "das Auto",
+     "/ˈaʊ̯to/",
+     "машин",
+     "Mein Vater hat ein rotes Auto.",
+     "",
+     "Аав маань улаан машинтай."
+    ],
+    [
+     "fahren",
+     "/ˈfaːʁən/",
+     "(унаагаар) явах",
+     "Wir fahren nach Berlin.",
+     "",
+     "Бид Берлин рүү явж байна."
+    ],
+    [
+     "das Fahrrad",
+     "/ˈfaːɐ̯ʁaːt/",
+     "унадаг дугуй",
+     "Ich fahre gern Fahrrad.",
+     "",
+     "Би дугуй унах дуртай."
+    ],
+    [
+     "links",
+     "/lɪŋks/",
+     "зүүн тийш",
+     "Geh hier nach links.",
+     "",
+     "Эндээс зүүн тийш эргэ."
+    ],
+    [
+     "rechts",
+     "/ʁɛçts/",
+     "баруун тийш",
+     "Die Schule ist rechts.",
+     "",
+     "Сургууль баруун талд байна."
+    ],
+    [
+     "der Bahnhof",
+     "/ˈbaːnhoːf/",
+     "галт тэрэгний буудал",
+     "Wo ist der Bahnhof?",
+     "",
+     "Галт тэрэгний буудал хаана байна вэ?"
+    ],
+    [
+     "das Krankenhaus",
+     "/ˈkʁaŋkn̩haʊ̯s/",
+     "эмнэлэг",
+     "Das Krankenhaus ist in der Nähe.",
+     "",
+     "Эмнэлэг ойрхон байдаг."
+    ],
+    [
+     "die Bibliothek",
+     "/biblioˈteːk/",
+     "номын сан",
+     "Ich lese in der Bibliothek.",
+     "",
+     "Би номын санд ном уншдаг."
+    ]
+   ]
+  },
+  {
+   "id": "u13",
+   "name": "Хобби, спорт",
+   "words": [
+    [
+     "das Hobby",
+     "/ˈhɔbi/",
+     "хобби",
+     "Was ist dein Hobby?",
+     "",
+     "Чиний хобби юу вэ?"
+    ],
+    [
+     "die Musik",
+     "/muˈziːk/",
+     "хөгжим",
+     "Ich höre jeden Tag Musik.",
+     "",
+     "Би өдөр бүр хөгжим сонсдог."
+    ],
+    [
+     "der Sport",
+     "/ʃpɔʁt/",
+     "спорт",
+     "Ich mache gern Sport.",
+     "",
+     "Би спортоор хичээллэх дуртай."
+    ],
+    [
+     "der Fußball",
+     "/ˈfuːsbal/",
+     "хөл бөмбөг",
+     "Wir spielen nach der Schule Fußball.",
+     "",
+     "Бид хичээлийн дараа хөл бөмбөг тоглодог."
+    ],
+    [
+     "das Handy",
+     "/ˈhɛndi/",
+     "гар утас",
+     "Mein Handy ist neu.",
+     "",
+     "Миний утас шинэ."
+    ],
+    [
+     "der Film",
+     "/fɪlm/",
+     "кино",
+     "Der Film ist spannend.",
+     "",
+     "Кино сонирхолтой."
+    ],
+    [
+     "das Spiel",
+     "/ʃpiːl/",
+     "тоглоом; тоглолт",
+     "Wer gewinnt das Spiel?",
+     "",
+     "Тоглолтод хэн ялах вэ?"
+    ],
+    [
+     "der Spaß",
+     "/ʃpaːs/",
+     "хөгжил, зугаа",
+     "Das macht viel Spaß!",
+     "",
+     "Энэ их хөгжилтэй байна!"
+    ],
+    [
+     "singen",
+     "/ˈzɪŋən/",
+     "дуулах",
+     "Sie singt sehr schön.",
+     "",
+     "Тэр их сайхан дуулдаг."
+    ],
+    [
+     "tanzen",
+     "/ˈtantsn̩/",
+     "бүжиглэх",
+     "Wir tanzen auf der Party.",
+     "",
+     "Бид үдэшлэг дээр бүжиглэж байна."
+    ],
+    [
+     "schwimmen",
+     "/ˈʃvɪmən/",
+     "сэлэх",
+     "Im Sommer schwimme ich gern.",
+     "",
+     "Зун би сэлэх дуртай."
+    ],
+    [
+     "laufen",
+     "/ˈlaʊ̯fn̩/",
+     "гүйх",
+     "Ich laufe jeden Morgen.",
+     "",
+     "Би өглөө бүр гүйдэг."
+    ],
+    [
+     "malen",
+     "/ˈmaːlən/",
+     "зураг зурах",
+     "Ich male ein Bild.",
+     "",
+     "Би зураг зурж байна."
+    ],
+    [
+     "das Lied",
+     "/liːt/",
+     "дуу",
+     "Das Lied ist toll!",
+     "",
+     "Энэ дуу гоё юм!"
+    ],
+    [
+     "der Computer",
+     "/kɔmˈpjuːtɐ/",
+     "компьютер",
+     "Ich spiele am Computer.",
+     "",
+     "Би компьютер дээр тоглодог."
+    ],
+    [
+     "das Foto",
+     "/ˈfoːto/",
+     "гэрэл зураг",
+     "Ich mache ein Foto.",
+     "",
+     "Би зураг авч байна."
+    ],
+    [
+     "reisen",
+     "/ˈʁaɪ̯zn̩/",
+     "аялах",
+     "Wir reisen im Sommer nach Japan.",
+     "",
+     "Бид зун Япон руу аялна."
+    ],
+    [
+     "die Gitarre",
+     "/ɡiˈtaʁə/",
+     "гитар",
+     "Mein Bruder spielt Gitarre.",
+     "",
+     "Ах маань гитар тоглодог."
+    ],
+    [
+     "das Klavier",
+     "/klaˈviːɐ̯/",
+     "төгөлдөр хуур",
+     "Ich spiele Klavier.",
+     "",
+     "Би төгөлдөр хуур тоглодог."
+    ],
+    [
+     "der Basketball",
+     "/ˈbaːskətbal/",
+     "сагсан бөмбөг",
+     "Basketball ist mein Lieblingssport.",
+     "",
+     "Сагсан бөмбөг бол миний хамгийн дуртай спорт."
+    ]
+   ]
+  },
+  {
+   "id": "u14",
+   "name": "Бие, эрүүл мэнд",
+   "words": [
+    [
+     "der Kopf",
+     "/kɔpf/",
+     "толгой",
+     "Mein Kopf tut weh.",
+     "",
+     "Миний толгой өвдөж байна."
+    ],
+    [
+     "die Hand",
+     "/hant/",
+     "гар (сарвуу)",
+     "Gib mir deine Hand.",
+     "",
+     "Гараа надад өгөөч."
+    ],
+    [
+     "das Auge",
+     "/ˈaʊ̯ɡə/",
+     "нүд",
+     "Sie hat blaue Augen.",
+     "",
+     "Тэр цэнхэр нүдтэй."
+    ],
+    [
+     "der Mund",
+     "/mʊnt/",
+     "ам",
+     "Mach den Mund auf!",
+     "",
+     "Амаа ангайгаарай!"
+    ],
+    [
+     "die Nase",
+     "/ˈnaːzə/",
+     "хамар",
+     "Meine Nase ist kalt.",
+     "",
+     "Миний хамар даарч байна."
+    ],
+    [
+     "das Ohr",
+     "/oːɐ̯/",
+     "чих",
+     "Der Hase hat lange Ohren.",
+     "",
+     "Туулай урт чихтэй."
+    ],
+    [
+     "die Haare",
+     "/ˈhaːʁə/",
+     "үс",
+     "Sie hat lange Haare.",
+     "",
+     "Тэр урт үстэй."
+    ],
+    [
+     "der Zahn",
+     "/tsaːn/",
+     "шүд",
+     "Ich putze mir die Zähne.",
+     "",
+     "Би шүдээ угааж байна."
+    ],
+    [
+     "das Gesicht",
+     "/ɡəˈzɪçt/",
+     "нүүр",
+     "Wasch dein Gesicht!",
+     "",
+     "Нүүрээ угаа!"
+    ],
+    [
+     "der Arm",
+     "/aʁm/",
+     "гар (бүхэлдээ)",
+     "Er hat starke Arme.",
+     "",
+     "Тэр хүчтэй гартай."
+    ],
+    [
+     "das Bein",
+     "/baɪ̯n/",
+     "хөл",
+     "Mein Bein tut weh.",
+     "",
+     "Миний хөл өвдөж байна."
+    ],
+    [
+     "der Fuß",
+     "/fuːs/",
+     "хөл (тавхай)",
+     "Ich gehe zu Fuß.",
+     "",
+     "Би явганаар явдаг."
+    ],
+    [
+     "der Bauch",
+     "/baʊ̯x/",
+     "гэдэс",
+     "Mein Bauch ist voll.",
+     "",
+     "Гэдэс минь цадчихлаа."
+    ],
+    [
+     "der Körper",
+     "/ˈkœʁpɐ/",
+     "бие",
+     "Sport ist gut für den Körper.",
+     "",
+     "Спорт биед сайн."
+    ],
+    [
+     "krank",
+     "/kʁaŋk/",
+     "өвчтэй",
+     "Ich bin heute krank.",
+     "",
+     "Би өнөөдөр өвчтэй байна."
+    ],
+    [
+     "gesund",
+     "/ɡəˈzʊnt/",
+     "эрүүл",
+     "Ich bin wieder gesund.",
+     "",
+     "Би эдгэрчихлээ."
+    ],
+    [
+     "der Arzt",
+     "/aːɐ̯tst/",
+     "эмч",
+     "Ich gehe zum Arzt.",
+     "",
+     "Би эмчид үзүүлэхээр явна."
+    ],
+    [
+     "die Schmerzen",
+     "/ˈʃmɛʁtsn̩/",
+     "өвдөлт",
+     "Hast du Schmerzen?",
+     "",
+     "Чамд өвдөж байна уу?"
+    ],
+    [
+     "das Fieber",
+     "/ˈfiːbɐ/",
+     "халуурах, халуун",
+     "Das Kind hat Fieber.",
+     "",
+     "Хүүхэд халуурч байна."
+    ],
+    [
+     "die Erkältung",
+     "/ɛɐ̯ˈkɛltʊŋ/",
+     "ханиад",
+     "Ich habe eine Erkältung.",
+     "",
+     "Би ханиад хүрсэн."
+    ]
+   ]
+  },
+  {
+   "id": "u15",
+   "name": "Хувцас, цаг агаар",
+   "words": [
+    [
+     "die Kleidung",
+     "/ˈklaɪ̯dʊŋ/",
+     "хувцас",
+     "Ich kaufe neue Kleidung.",
+     "",
+     "Би шинэ хувцас авна."
+    ],
+    [
+     "das T-Shirt",
+     "/ˈtiːʃøːɐ̯t/",
+     "футболк",
+     "Ich trage ein blaues T-Shirt.",
+     "",
+     "Би цэнхэр футболк өмссөн."
+    ],
+    [
+     "die Hose",
+     "/ˈhoːzə/",
+     "өмд",
+     "Die Hose ist zu lang.",
+     "",
+     "Өмд хэтэрхий урт."
+    ],
+    [
+     "der Schuh",
+     "/ʃuː/",
+     "гутал",
+     "Wo ist mein anderer Schuh?",
+     "",
+     "Миний нөгөө гутал хаана байна?"
+    ],
+    [
+     "die Jacke",
+     "/ˈjakə/",
+     "хүрэм",
+     "Nimm eine Jacke mit!",
+     "",
+     "Хүрмээ аваарай!"
+    ],
+    [
+     "tragen",
+     "/ˈtʁaːɡn̩/",
+     "өмсөх; зөөх",
+     "Ich trage heute Jeans.",
+     "",
+     "Би өнөөдөр жинсэн өмд өмссөн."
+    ],
+    [
+     "das Kleid",
+     "/klaɪ̯t/",
+     "даашинз",
+     "Das Kleid ist sehr schön.",
+     "",
+     "Даашинз их гоё."
+    ],
+    [
+     "der Rock",
+     "/ʁɔk/",
+     "банзал",
+     "Sie trägt einen roten Rock.",
+     "",
+     "Тэр улаан банзал өмссөн."
+    ],
+    [
+     "die Mütze",
+     "/ˈmʏtsə/",
+     "малгай",
+     "Im Winter trage ich eine Mütze.",
+     "",
+     "Өвөл би малгай өмсдөг."
+    ],
+    [
+     "der Pullover",
+     "/pʊˈloːvɐ/",
+     "свитер, ноосон цамц",
+     "Der Pullover ist warm.",
+     "",
+     "Энэ свитер дулаахан."
+    ],
+    [
+     "das Wetter",
+     "/ˈvɛtɐ/",
+     "цаг агаар",
+     "Wie ist das Wetter heute?",
+     "",
+     "Өнөөдөр цаг агаар ямар байна?"
+    ],
+    [
+     "die Sonne",
+     "/ˈzɔnə/",
+     "нар",
+     "Die Sonne scheint.",
+     "",
+     "Нар гийж байна."
+    ],
+    [
+     "der Regen",
+     "/ˈʁeːɡn̩/",
+     "бороо",
+     "Ich mag keinen Regen.",
+     "",
+     "Би бороонд дургүй."
+    ],
+    [
+     "der Schnee",
+     "/ʃneː/",
+     "цас",
+     "Im Winter gibt es viel Schnee.",
+     "",
+     "Өвөл их цас ордог."
+    ],
+    [
+     "warm",
+     "/vaʁm/",
+     "дулаан",
+     "Heute ist es warm.",
+     "",
+     "Өнөөдөр дулаахан байна."
+    ],
+    [
+     "der Wind",
+     "/vɪnt/",
+     "салхи",
+     "Der Wind ist sehr stark.",
+     "",
+     "Салхи их хүчтэй байна."
+    ],
+    [
+     "der Sommer",
+     "/ˈzɔmɐ/",
+     "зун",
+     "Im Sommer ist es heiß.",
+     "",
+     "Зун халуун байдаг."
+    ],
+    [
+     "der Winter",
+     "/ˈvɪntɐ/",
+     "өвөл",
+     "Der Winter in der Mongolei ist kalt.",
+     "",
+     "Монголын өвөл хүйтэн."
+    ],
+    [
+     "der Frühling",
+     "/ˈfʁyːlɪŋ/",
+     "хавар",
+     "Im Frühling blühen die Blumen.",
+     "",
+     "Хавар цэцэг цэцэглэдэг."
+    ],
+    [
+     "der Herbst",
+     "/hɛʁpst/",
+     "намар",
+     "Im Herbst fallen die Blätter.",
+     "",
+     "Намар навч унадаг."
+    ]
+   ]
+  }
+ ]
+}
