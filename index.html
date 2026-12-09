@@ -373,7 +373,7 @@ if(!UIL.some(x=>x[0]===cfg.ui))cfg.ui='mn';
 const UIMN=cfg.ui==='mn';
 let UI={};const UIT=[];
 if(!UIMN){
-  try{UI=await (await fetch(`data/ui/${cfg.ui}.json`)).json()}catch(e){UI={}}
+  try{const r=await fetch(`data/ui/${cfg.ui}.json`);UI=r.ok?await r.json():{}}catch(e){UI={}}
   for(const [k,v] of Object.entries(UI)){if(!k.includes('{}'))continue;const parts=k.split('{}'),lit=parts.reduce((a,b)=>a.length>=b.length?a:b);UIT.push({re:new RegExp('^'+parts.map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('([\\s\\S]*?)')+'$'),lit,v})}
   UIT.sort((a,b)=>b.lit.length-a.lit.length);document.documentElement.lang=cfg.ui;
 }
@@ -699,7 +699,17 @@ function renderChat(){
 }
 $('chat').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;const m=store.get(chatKey(),[])[+b.dataset.sp];if(m)speak(splitReply(m.content)[0],lang)});
 let sdk=null,client=null,clientKey='';
-async function getClient(){if(!sdk)sdk=(await import('./sdk.js')).default;if(!client||clientKey!==cfg.key){client=new sdk({apiKey:cfg.key,defaultHeaders:{'x-api-key':cfg.key,authorization:null},dangerouslyAllowBrowser:true,maxRetries:1,timeout:60000});clientKey=cfg.key}return client}
+// Pasted keys pick up spaces and zero-width characters; anything else outside printable ASCII cannot go in a header.
+const cleanKey=s=>s.replace(/[\s​-‍⁠]/g,'');
+const KEY_OK=/^[\x21-\x7E]+$/;
+const keyErr=k=>!k.startsWith('sk-ant-')?'Түлхүүр «sk-ant-»-аар эхэлнэ.':!KEY_OK.test(k)?'API түлхүүр буруу байна (⚙ Тохиргоо).':'';
+async function loadSdk(){if(!sdk)sdk=(await import('./sdk.js')).default}
+// Standard keys (sk-ant-api…) go in x-api-key; any other kind stays a Bearer token, the SDK default.
+function mkClient(key){
+  if(!KEY_OK.test(key))throw Object.assign(new Error('key'),{status:401});
+  return new sdk({apiKey:key,...(key.startsWith('sk-ant-api')?{defaultHeaders:{'x-api-key':key,authorization:null}}:{}),dangerouslyAllowBrowser:true,maxRetries:1,timeout:60000});
+}
+async function getClient(){await loadSdk();if(!client||clientKey!==cfg.key){client=mkClient(cfg.key);clientKey=cfg.key}return client}
 function errText(e){
   if(e?.status===401)return'API түлхүүр буруу байна (⚙ Тохиргоо).';
   if(e?.status===429)return'Түр хүлээгээд дахин оролдоорой.';
@@ -1084,7 +1094,7 @@ const HZ_STROKES=[['横','héng','Хэвтээ','Зүүнээс баруун т�
 const HZ_RULES=[['Эхлээд хэвтээ, дараа нь босоо','十'],['Эхлээд зүүн налуу 丿, дараа нь баруун налуу ㇏','八'],['Дээрээс доош','三'],['Зүүнээс баруун','川'],['Эхлээд гадна хүрээ, дараа нь дотор нь','月'],['Дотрыг нь бичээд, хүрээг хамгийн сүүлд хаана','国'],['Эхлээд голоо, дараа нь хоёр талаа','小'],['辶 мэт доод хүрээг хамгийн сүүлд','这'],['Баруун дээд цэгийг хамгийн сүүлд','书']];
 let hzSlow=false,hzLib=null,hzIdx=null,hzView='home',hzChar='',hzList=[],hzMode='watch',hzW=null,hzCur=0;
 const hzData_={};
-function loadHzLib(){return hzLib||(hzLib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='hanzi-writer.min.js';s.onload=()=>res(window.HanziWriter);s.onerror=()=>{hzLib=null;rej(new Error('lib'))};document.head.appendChild(s)}))}
+function loadHzLib(){return hzLib||(hzLib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='hanzi-writer.min.js';s.onload=()=>{if(window.HanziWriter)res(window.HanziWriter);else s.onerror()};s.onerror=()=>{hzLib=null;s.remove();rej(new Error('lib'))};document.head.appendChild(s)}))}
 function hzData(c){return hzData_[c]||(hzData_[c]=fetch(`data/hz/${c.codePointAt(0).toString(16)}.json`).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(c)}.json`).then(r=>r.ok?r.json():Promise.reject(new Error('nochar')))).catch(e=>{delete hzData_[c];throw e}))}
 async function hzIndex(){if(!hzIdx){const r=await fetch('data/hz/index.json');if(!r.ok)throw new Error('idx');hzIdx=await r.json()}return hzIdx}
 const hzProg=()=>store.get('hz',{});
@@ -1733,12 +1743,16 @@ $('perDay').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;cfg.pe
 $('rate').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;cfg.rate=+b.dataset.r;saveCfg();renderSet();speak(LANGS[lang].full==='English'?'Hello! How are you?':decks[lang]?.all[0]?.w||'',lang)};
 $('autoPlay').onclick=()=>{cfg.auto=!cfg.auto;saveCfg();renderSet()};
 $('showRd').onclick=()=>{cfg.rd=!cfg.rd;saveCfg();renderSet()};
-$('saveKey').onclick=()=>{const k=$('key').value.trim();if(k&&!k.startsWith('sk-ant-')){$('keyMsg').textContent='Түлхүүр «sk-ant-»-аар эхэлнэ.';return}cfg.key=k;saveCfg();$('keyMsg').textContent=k?'Хадгаллаа ✓':'Устгалаа.'};
+$('saveKey').onclick=()=>{const k=cleanKey($('key').value),bad=k&&keyErr(k);if(bad){$('keyMsg').textContent=bad;return}cfg.key=k;saveCfg();$('key').value=k;$('keyMsg').textContent=k?'Хадгаллаа ✓':'Устгалаа.'};
+// The candidate key is tried on a client of its own; the saved key changes only once the test has passed.
 $('testKey').onclick=async()=>{
-  const k=$('key').value.trim();if(!k){$('keyMsg').textContent='Түлхүүрээ оруулна уу.';return}
-  const prev=cfg.key;cfg.key=k;$('keyMsg').textContent='Шалгаж байна…';
-  try{const c=await getClient();const r=await c.beta.messages.create({model:MODEL,max_tokens:200,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',output_config:{effort:'low'},messages:[{role:'user',content:'Say "hello" in Japanese, one word only.'}]});const t=r.content.filter(b=>b.type==='text').map(b=>b.text).join('').trim();$('keyMsg').textContent='Ажиллаж байна ✓  '+t;saveCfg()}
-  catch(e){cfg.key=prev;$('keyMsg').textContent=errText(e)}
+  const btn=$('testKey');if(btn.disabled)return;
+  const k=cleanKey($('key').value);if(!k){$('keyMsg').textContent='Түлхүүрээ оруулна уу.';return}
+  const bad=keyErr(k);if(bad){$('keyMsg').textContent=bad;return}
+  btn.disabled=true;$('keyMsg').textContent='Шалгаж байна…';
+  try{await loadSdk();const r=await mkClient(k).beta.messages.create({model:MODEL,max_tokens:200,betas:['server-side-fallback-2026-07-01'],fallbacks:'default',output_config:{effort:'low'},messages:[{role:'user',content:'Say "hello" in Japanese, one word only.'}]});const t=r.content.filter(b=>b.type==='text').map(b=>b.text).join('').trim();$('keyMsg').textContent='Ажиллаж байна ✓  '+t;cfg.key=k;saveCfg();$('key').value=k}
+  catch(e){$('keyMsg').textContent=errText(e)}
+  finally{btn.disabled=false}
 };
 $('resetLang').onclick=()=>{if(!confirm(`${LANGS[lang].n} хэлний бүх ахиц устах уу?`))return;store.set('srs.'+lang,{});store.set('meta.'+lang,{day:0,newToday:0});queue=[];toast('Тэглэлээ.')};
 
