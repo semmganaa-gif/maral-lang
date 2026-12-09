@@ -1242,7 +1242,7 @@ const SUBJ=[['math','🔢 Математик','mathematics','Математик�
   ['mnl','🇲🇳 Монгол хэл','Mongolian language (grammar, spelling, composition)','Монгол хэлний'],['mnb','✒️ Монгол бичиг','traditional Mongolian script','Монгол бичгийн'],['lit','📖 Уран зохиол','literature','Уран зохиолын']];
 const SUBJ_CAT=[['math','🔢 Математик',['math','info']],['nat','🔬 Байгалийн ухаан',['phys','chem','bio','geo']],['soc','🏛 Нийгмийн ухаан',['hist','soc','civ']],['lng','📜 Хэл шинжлэл',['mnl','mnb','lit']]];
 let hwView=store.get('hwView','sub'),subj=store.get('subj','math'),subBusy=false,pendImg=null;
-/* School hours (a parent switches the mode on in Settings): during lessons the subject tutor only explains ideas and the photo
+/* School hours (she switches the mode on herself in Settings — it is her own app, there is no parent role): during lessons the subject tutor only explains ideas and the photo
    helper rests, so a task or a test is not worked on in class. The hours come from what is already entered:
    - 🗓 timetable: on a day with n lessons, from the first-lesson time for n lessons of 40 min, 5-min breaks and one long break;
    - 📅 calendar: timed weekly «📚 Хичээл» events and timed «📝 Шалгалт» events, 45 min each;
