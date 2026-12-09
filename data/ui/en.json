@@ -1,4 +1,6 @@
 {
+"Өнөөдрийн сургуулийн цаг: {}": "Today's school hours: {}",
+"Өнөөдөр сургуулийн цаг алга.": "No school hours today.",
 "«Зургаар шалгуулах» сургуулийн цагт амарна. {} цагаас хойш дахин нээгдэнэ.": "«Check with a photo» rests during school hours. It opens again after {}.",
 "Сургуулийн цаг": "School hours",
 "Сургуулийн цаг дууслаа. Сургуулийн цагт асуусан зүйлд минь одоо туслаач.": "School is over. Please help me now with what I asked during school hours.",
@@ -6,8 +8,8 @@
 "Улирлын амралт дуусах өдөр": "Term break ends on",
 "Хичээл тарах цаг": "Lessons end at",
 "Хичээл эхлэх цаг": "Lessons start at",
-"Хичээлтэй өдрийн энэ цагт хичээлийн багш зөвхөн ойлголт тайлбарлана: даалгавар, шалгалтын бодлогыг бодохгүй, «Зургаар шалгуулах» амарна. Даалгавраа сургуулийн цагийн дараа үргэлжлүүлнэ.": "At this time on school days the subject tutor only explains ideas: it does not work on homework or test tasks, and «Check with a photo» rests. Tasks are picked up again after school.",
-"Энэ өдрийг дуустал, мөн амралтын өдөр болон зуны амралтаар (6–8-р сар) горим ажиллахгүй.": "Until the end of that day, and at weekends and in the summer holidays (June–August), the mode is off.",
+"Сургуулийн цагт хичээлийн багш зөвхөн ойлголт тайлбарлана: даалгавар, шалгалтын бодлогыг бодохгүй, «Зургаар шалгуулах» амарна. Цагийг оруулсан хуваариас автоматаар авна: 🗓 Хичээлийн хуваарьтай өдөр дээрх эхлэх цагаас тэр өдрийн хичээлийн тоогоор тооцно (нэг цаг 40 минут); 📅 хуанлийн долоо хоног бүрийн 📚 Хичээл болон 📝 Шалгалтын цагтай хуваарийг мөн тооцно (тус бүр 45 минут). Хуваарь огт оруулаагүй бол даваа–баасан гарагт дээрх эхлэх–тарах цагийг хэрэглэнэ.": "During school hours the subject tutor only explains ideas: it does not work on homework or test tasks, and «Check with a photo» rests. The hours are taken from the schedule you entered: on a day with a 🗓 lesson timetable they run from the start time above for that day's number of lessons (40 minutes each); timed weekly 📚 Study and 📝 Exam entries in the 📅 calendar count too (45 minutes each). With no schedule entered at all, the start and end times above apply Monday to Friday.",
+"Энэ өдрийг дуустал болон зуны амралтаар (6–8-р сар) горим ажиллахгүй.": "Until the end of that day and in the summer holidays (June–August) the mode is off.",
 "⏰ Сургуулийн цагт асуусан зүйлээ үргэлжлүүлэх": "⏰ Continue what I asked during school hours",
 "🏫 Сургуулийн цаг": "🏫 School hours",
 "🏫 Сургуулийн цаг: одоо зөвхөн ойлголт тайлбарлана. Даалгаврыг {} цагаас хойш хамт хийнэ.": "🏫 School hours: right now I only explain ideas. We'll do the task together after {}.",

@@ -1,4 +1,6 @@
 {
+"Өнөөдрийн сургуулийн цаг: {}": "Schulzeit heute: {}",
+"Өнөөдөр сургуулийн цаг алга.": "Heute keine Schulzeit.",
 "«Зургаар шалгуулах» сургуулийн цагт амарна. {} цагаас хойш дахин нээгдэнэ.": "«Mit Foto prüfen» macht in der Schulzeit Pause. Ab {} ist es wieder offen.",
 "Сургуулийн цаг": "Schulzeit",
 "Сургуулийн цаг дууслаа. Сургуулийн цагт асуусан зүйлд минь одоо туслаач.": "Die Schule ist aus. Hilf mir jetzt bitte bei dem, was ich in der Schulzeit gefragt habe.",
@@ -6,8 +8,8 @@
 "Улирлын амралт дуусах өдөр": "Ferien enden am",
 "Хичээл тарах цаг": "Unterrichtsende",
 "Хичээл эхлэх цаг": "Unterrichtsbeginn",
-"Хичээлтэй өдрийн энэ цагт хичээлийн багш зөвхөн ойлголт тайлбарлана: даалгавар, шалгалтын бодлогыг бодохгүй, «Зургаар шалгуулах» амарна. Даалгавраа сургуулийн цагийн дараа үргэлжлүүлнэ.": "Zu dieser Zeit an Schultagen erklärt die Fachlehrerin nur Ideen: Sie bearbeitet keine Hausaufgaben oder Testaufgaben, und «Mit Foto prüfen» macht Pause. Mit den Aufgaben geht es nach der Schule weiter.",
-"Энэ өдрийг дуустал, мөн амралтын өдөр болон зуны амралтаар (6–8-р сар) горим ажиллахгүй.": "Bis zum Ende dieses Tages sowie am Wochenende und in den Sommerferien (Juni–August) ist der Modus aus.",
+"Сургуулийн цагт хичээлийн багш зөвхөн ойлголт тайлбарлана: даалгавар, шалгалтын бодлогыг бодохгүй, «Зургаар шалгуулах» амарна. Цагийг оруулсан хуваариас автоматаар авна: 🗓 Хичээлийн хуваарьтай өдөр дээрх эхлэх цагаас тэр өдрийн хичээлийн тоогоор тооцно (нэг цаг 40 минут); 📅 хуанлийн долоо хоног бүрийн 📚 Хичээл болон 📝 Шалгалтын цагтай хуваарийг мөн тооцно (тус бүр 45 минут). Хуваарь огт оруулаагүй бол даваа–баасан гарагт дээрх эхлэх–тарах цагийг хэрэглэнэ.": "In der Schulzeit erklärt die Fachlehrerin nur Ideen: Sie bearbeitet keine Hausaufgaben oder Testaufgaben, und «Mit Foto prüfen» macht Pause. Die Zeiten kommen aus dem eingetragenen Plan: An einem Tag mit 🗓 Stundenplan laufen sie ab der Startzeit oben für die Zahl der Stunden an diesem Tag (je 40 Minuten); wöchentliche 📚 Lernen- und 📝 Prüfung-Einträge mit Uhrzeit im 📅 Kalender zählen auch (je 45 Minuten). Ist gar kein Plan eingetragen, gelten Montag bis Freitag die Start- und Endzeit oben.",
+"Энэ өдрийг дуустал болон зуны амралтаар (6–8-р сар) горим ажиллахгүй.": "Bis zum Ende dieses Tages und in den Sommerferien (Juni–August) ist der Modus aus.",
 "⏰ Сургуулийн цагт асуусан зүйлээ үргэлжлүүлэх": "⏰ Weiter mit dem, was ich in der Schulzeit gefragt habe",
 "🏫 Сургуулийн цаг": "🏫 Schulzeit",
 "🏫 Сургуулийн цаг: одоо зөвхөн ойлголт тайлбарлана. Даалгаврыг {} цагаас хойш хамт хийнэ.": "🏫 Schulzeit: Jetzt erkläre ich nur Ideen. Die Aufgabe machen wir nach {} zusammen.",
