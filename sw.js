@@ -1,11 +1,35 @@
-// Offline cache: app shell and word decks, so cards and pronunciation work without internet.
-const C='ml-v8';
+// Offline cache: app shell, word decks and UI translations, so cards and pronunciation work without internet.
+// Files fetched later (Hanzi stroke data) are cached as they are used and carried over when C changes.
+const C='ml-v9';
 const SHELL=['./','index.html','sdk.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png',
-  'data/en.json','data/zh.json','data/ru.json','data/ko.json','data/de.json','data/ja.json','hanzi-writer.min.js','data/hz/index.json'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('ml-')&&k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+  'data/en.json','data/zh.json','data/ru.json','data/ko.json','data/de.json','data/ja.json','hanzi-writer.min.js','noto-sans-mongolian.woff2','data/hz/index.json',
+  'data/ui/en.json','data/ui/zh.json','data/ui/ru.json','data/ui/ko.json','data/ui/de.json','data/ui/ja.json'];
+// All or nothing: if one file fails, the install fails and the previous worker keeps serving its complete cache.
+self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
+self.addEventListener('activate',e=>{e.waitUntil((async()=>{
+  const cur=await caches.open(C);
+  for(const k of await caches.keys()){
+    if(!k.startsWith('ml-')||k===C)continue;
+    // Keep what the old cache held beyond the shell, then drop it.
+    try{const old=await caches.open(k);for(const q of await old.keys()){if(await cur.match(q))continue;const r=await old.match(q);if(r)await cur.put(q,r)}}catch(err){}
+    await caches.delete(k);
+  }
+  await self.clients.claim();
+})())});
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{if(r&&r.ok){const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp))}return r}).catch(()=>caches.match(e.request,{ignoreSearch:true}).then(r=>r||caches.match('index.html'))));
+  e.respondWith((async()=>{
+    try{
+      const r=await fetch(e.request);
+      if(r&&r.ok){const cp=r.clone();e.waitUntil(caches.open(C).then(c=>c.put(e.request,cp)).catch(()=>{}))}
+      return r;
+    }catch(err){
+      const hit=await caches.match(e.request,{ignoreSearch:true});
+      if(hit)return hit;
+      // Only a page load falls back to the app; a missing script or JSON has to fail, not arrive as HTML.
+      if(e.request.mode==='navigate'){const page=await caches.match('index.html');if(page)return page}
+      return Response.error();
+    }
+  })());
 });
