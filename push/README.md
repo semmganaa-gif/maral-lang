@@ -22,23 +22,22 @@
 
 Серверт хадгалагдах зүйл: уншигдахгүй шифрлэгдсэн бичлэгүүд, бүртгэлийн дугаар, нэвтрэх тэмдгийн хэш. Сервер (мөн Cloudflare-ийн бүртгэлийн эзэн) аль бичлэг нь тэмдэглэл, аль нь үгийн жагсаалт болохыг ч ялгаж чадахгүй. **Сэргээх код алдагдвал өгөгдлийг хэн ч тайлж чадахгүй** — кодоо цаасан дээр бичээд хадгалаарай. AI түлхүүр, мэдэгдлийн бүртгэл синкт орохгүй, төхөөрөмж бүр дээрээ үлдэнэ.
 
-## Суулгах (нэг удаа, 10–15 минут)
+## Суулгах (нэг удаа, 10 минут)
 
 Цэсний нэр Cloudflare-ийн шинэчлэлээс хамаарч бага зэрэг өөр байж болно.
 
 1. <https://dash.cloudflare.com> дээр үнэгүй бүртгэл нээнэ.
-2. **Storage & Databases → KV → Create** — нэр: `maral-push`.
-3. **Workers & Pages → Create → Worker** — нэр: `maral-push` → **Deploy**.
-4. **Edit code** дарж, доторх кодыг бүгдийг нь устгаад энэ хавтасны `worker.js`-ийн агуулгыг хуулж тавиад **Deploy**.
-5. Worker-ийн **Settings → Bindings → Add → KV namespace**: Variable name нь яг `KV`, namespace нь `maral-push`.
-6. Worker-ийн **Settings → Trigger Events → Add → Cron Triggers**: `* * * * *` (минут тутам).
-7. Синкэд: **Storage & Databases → D1 SQL Database → Create** — нэр: `maral-sync`. Дараа нь Worker-ийн **Settings → Bindings → Add → D1 database**: Variable name нь яг `DB`, database нь `maral-sync`. Хүснэгтүүдийг сервер анх ажиллахдаа өөрөө үүсгэнэ. (Энэ алхмыг алгасвал мэдэгдэл ажиллана, синк л ажиллахгүй.)
-8. Worker-ийн хаягийг хуулна: `https://maral-push.<таны-нэр>.workers.dev`.
-9. Репогийн үндсэн хавтас дахь `push.json`-д хаягаа бичнэ:
+2. **Storage & databases → Workers KV → Create** — нэр: `maral-push`. Үүссэн мөрийн **ID**-г хуулж аваад репогийн үндсэн хавтас дахь `wrangler.jsonc`-ийн `kv_namespaces` доторх `id`-д бичнэ.
+3. **Storage & databases → D1 SQLite Database → Create** — нэр: яг `maral-sync` (нэрээр нь олдог тул ID бичих шаардлагагүй). Хүснэгтүүдийг сервер анх ажиллахдаа өөрөө үүсгэнэ.
+4. **Compute → Workers & Pages → Create → Import a repository** — GitHub дээрх энэ репог сонгоно. Project name: `maral-push`, бусад талбарыг хэвээр нь үлдээгээд **Deploy**. Cloudflare `wrangler.jsonc`-г уншаад серверийг KV, D1, минут тутмын cron-той нь суулгана. Үүнээс хойш `main` салбар өөрчлөгдөх бүрд сервер өөрөө шинэчлэгдэнэ.
+5. Worker-ийн хаягийг хуулна: `https://maral-push.<таны-нэр>.workers.dev`.
+6. Репогийн үндсэн хавтас дахь `push.json`-д хаягаа бичнэ:
 
    ```json
    { "url": "https://maral-push.<таны-нэр>.workers.dev" }
    ```
+
+GitHub-гүйгээр гараар суулгах бол: **Workers & Pages → Create → Worker** (нэр `maral-push`) → **Edit code** дээр `worker.js`-ийн агуулгыг хуулж тавиад **Deploy**; **Settings → Bindings**-д KV namespace-ийг `KV`, D1 database-ийг `DB` нэрээр холбоно; **Settings → Trigger Events → Cron Triggers**-д `* * * * *` нэмнэ. D1-ийг холбоогүй бол мэдэгдэл ажиллана, синк л ажиллахгүй.
 
 Нууц түлхүүр оруулах шаардлагагүй: сервер анх ажиллахдаа түлхүүрээ өөрөө үүсгээд KV-д хадгална.
 

@@ -1,0 +1,16 @@
+// Cloudflare reads this file when it deploys the server (push/worker.js) from this repository:
+// Workers & Pages → Create → Import a repository. After that every change on `main` is deployed by Cloudflare itself.
+// The ids below belong to one Cloudflare account; another family that copies the app puts in its own KV id.
+{
+  "name": "maral-push",
+  "main": "push/worker.js",
+  "compatibility_date": "2025-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  // reminders: device registrations and the notification key
+  "kv_namespaces": [{ "binding": "KV", "id": "13b3b2ec51a04003b499966828efc193" }],
+  // sync: encrypted records. Found by its name in the account, so no id is needed here.
+  "d1_databases": [{ "binding": "DB", "database_name": "maral-sync" }],
+  // reminders are sent once a minute
+  "triggers": { "crons": ["* * * * *"] }
+}
