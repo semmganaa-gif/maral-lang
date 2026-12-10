@@ -532,10 +532,10 @@ function renderTop(){
 
 /* ---------- languages ---------- */
 function setAccent(){const c=cfg.th&&cfg.th.color!=='lang'?cfg.th.color:LANGS[lang].c;document.documentElement.style.setProperty('--acc',c);document.documentElement.style.setProperty('--accbg',c+'1f');document.querySelector('meta[name=theme-color]').content=c}
-function hzTab(){const on=lang==='zh';document.querySelector('[data-t=hz]').hidden=!on;document.querySelector('nav.tabs .in').style.gridTemplateColumns=`repeat(${on?6:5},1fr)`}
+function hzTab(){const on=!!HZL[lang],b=document.querySelector('[data-t=hz]');b.hidden=!on;if(on&&b.lastChild.nodeValue!==HZL[lang].tab)b.lastChild.nodeValue=HZL[lang].tab;document.querySelector('nav.tabs .in').style.gridTemplateColumns=`repeat(${on?6:5},1fr)`}
 $('av').onclick=()=>{meView='home';store.set('meView',meView);go('me');window.scrollTo({top:0})};
 function renderLangs(){hzTab();$('langs').innerHTML=ORDER.map(k=>`<button class="lg" data-l="${k}" aria-pressed="${k===lang}"><span class="f">${LANGS[k].f}</span>${LANGS[k].n}</button>`).join('')}
-$('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;store.set('lang',lang);setAccent();renderLangs();if(tab==='hz'&&lang!=='zh'){go('cards');return}refresh()};
+$('langs').onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;lang=b.dataset.l;store.set('lang',lang);setAccent();renderLangs();if(tab==='hz'&&!HZL[lang]){go('cards');return}refresh()};
 
 /* ---------- flashcards ---------- */
 let queue=[],qi=0,qTotal=0,revealed=false;
@@ -587,7 +587,7 @@ async function renderCard(){
   const unit=d.units[c.u]?.name||'';
   const front=`<div class="tag">${isNew?'✨ Шинэ үг':'🔁 Давтлага'} · ${esc(unit)}</div>
     <div class="word" lang="${lang}">${esc(c.w)}</div>${cfg.rd||revealed||isNew?`<div class="rd">${esc(c.rd)}</div>`:''}
-    <div class="row" style="justify-content:center"><button class="spk" data-say="w" aria-label="Унших">🔊</button>${lang==='zh'&&[...c.w].some(isHan)?'<button class="spk" data-hzw aria-label="Бичиж үзэх">✍️</button>':''}</div>`;
+    <div class="row" style="justify-content:center"><button class="spk" data-say="w" aria-label="Унших">🔊</button>${HZL[lang]&&[...c.w].some(HZL[lang].is)?'<button class="spk" data-hzw aria-label="Бичиж үзэх">✍️</button>':''}</div>`;
   let back='',btns='';
   if(isNew||revealed){
     back=`<div class="mn">${esc(c.mn)}</div>${exBlock(c)}`;
@@ -601,7 +601,7 @@ async function renderCard(){
 $('cardBox').addEventListener('click',e=>{
   const g=e.target.closest('[data-g]');if(g){grade(+g.dataset.g);return}
   const s=e.target.closest('[data-say]');if(s){const c=queue[qi];if(c)speak(s.dataset.say==='ex'?c.ex:c.w,lang)}
-  if(e.target.closest('[data-hzw]')){const c=queue[qi];if(c){const cs=[...new Set([...c.w].filter(isHan))];openHz(cs[0],cs,'watch')}}
+  if(e.target.closest('[data-hzw]')){const c=queue[qi];if(c){const cs=HZL[lang]?[...new Set([...c.w].filter(HZL[lang].is))]:[];if(cs.length)openHz(cs[0],cs,'watch')}}
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 
@@ -1135,77 +1135,231 @@ function bindVocab(){
   };
 }
 
-/* ---------- hanzi writing (Chinese): stroke order, tracing, writing from memory ---------- */
-// stroke data: Make Me a Hanzi (Arphic Public License), drawn with Hanzi Writer (MIT)
+/* ---------- writing practice: Chinese hanzi, Japanese kana and kanji, Korean hangul — stroke order, tracing, writing from memory ---------- */
+// stroke data: Make Me a Hanzi (Chinese) and AnimCJK (Japanese), both Arphic Public License; Korean is built by HG below; drawn with Hanzi Writer (MIT)
+/* Hangul: every letter is a set of centre lines; a syllable is its letters fitted into one block */
+const HG=(()=>{
+  const ring=(cx,cy,rx,ry)=>{const a=[];for(let i=0;i<=28;i++){const t=-Math.PI/2-i/28*2*Math.PI*.985;a.push([cx+rx*Math.cos(t),cy+ry*Math.sin(t)])}return a};
+  // consonants in a unit box (y down), strokes in writing order
+  const C={
+    'ㄱ':[[[.08,.12],[.9,.12],[.9,.92]]],
+    'ㄴ':[[[.1,.08],[.1,.88],[.92,.88]]],
+    'ㄷ':[[[.08,.12],[.92,.12]],[[.1,.12],[.1,.88],[.92,.88]]],
+    'ㄹ':[[[.08,.1],[.9,.1],[.9,.5]],[[.1,.5],[.9,.5]],[[.1,.5],[.1,.9],[.92,.9]]],
+    'ㅁ':[[[.12,.1],[.12,.9]],[[.12,.1],[.88,.1],[.88,.9]],[[.12,.9],[.88,.9]]],
+    'ㅂ':[[[.12,.08],[.12,.92]],[[.88,.08],[.88,.92]],[[.12,.5],[.88,.5]],[[.12,.92],[.88,.92]]],
+    'ㅅ':[[[.5,.08],[.44,.42],[.08,.92]],[[.47,.34],[.62,.62],[.92,.92]]],
+    'ㅇ':[ring(.5,.5,.42,.42)],
+    'ㅈ':[[[.08,.14],[.88,.14],[.55,.52],[.08,.92]],[[.52,.54],[.92,.92]]],
+    'ㅊ':[[[.5,0],[.5,.15]],[[.08,.28],[.88,.28],[.55,.6],[.08,.95]],[[.52,.62],[.92,.95]]],
+    'ㅋ':[[[.08,.12],[.9,.12],[.9,.92]],[[.08,.5],[.9,.5]]],
+    'ㅌ':[[[.08,.1],[.92,.1]],[[.1,.5],[.9,.5]],[[.1,.1],[.1,.9],[.92,.9]]],
+    'ㅍ':[[[.06,.12],[.94,.12]],[[.32,.12],[.32,.88]],[[.68,.12],[.68,.88]],[[.06,.88],[.94,.88]]],
+    'ㅎ':[[[.5,0],[.5,.14]],[[.08,.27],[.92,.27]],ring(.5,.69,.31,.27)]
+  };
+  const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JUNG=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],
+    JONG=['',...'ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ'];
+  const PAIR={'ㄲ':'ㄱㄱ','ㄸ':'ㄷㄷ','ㅃ':'ㅂㅂ','ㅆ':'ㅅㅅ','ㅉ':'ㅈㅈ','ㄳ':'ㄱㅅ','ㄵ':'ㄴㅈ','ㄶ':'ㄴㅎ','ㄺ':'ㄹㄱ','ㄻ':'ㄹㅁ','ㄼ':'ㄹㅂ','ㄽ':'ㄹㅅ','ㄾ':'ㄹㅌ','ㄿ':'ㄹㅍ','ㅀ':'ㄹㅎ','ㅄ':'ㅂㅅ'};
+  const fit=(ss,[x0,y0,x1,y1])=>ss.map(s=>s.map(([x,y])=>[x0+x*(x1-x0),y0+y*(y1-y0)]));
+  const cons=(j,r)=>{
+    if(j==='ㅇ'){const [x0,y0,x1,y1]=r,w=x1-x0,h=y1-y0,k=1.35;if(w>h*k){const m=(x0+x1)/2;r=[m-h*k/2,y0,m+h*k/2,y1]}else if(h>w*k){const m=(y0+y1)/2;r=[x0,m-w*k/2,x1,m+w*k/2]}}
+    const p=PAIR[j];if(!p)return fit(C[j],r);const [x0,y0,x1,y1]=r,m=(x0+x1)/2,g=(x1-x0)*.04;return [...fit(C[p[0]],[x0,y0,m-g,y1]),...fit(C[p[1]],[m+g,y0,x1,y1])]};
+  // the upright part of a vowel inside rect r; low: the side tick sits lower (워, 웨)
+  const VERT={'ㅏ':1,'ㅑ':1,'ㅓ':1,'ㅕ':1,'ㅣ':1,'ㅐ':2,'ㅒ':2,'ㅔ':2,'ㅖ':2};
+  function vert(j,[x0,y0,x1,y1],low){
+    const w=x1-x0,h=y1-y0,st=x=>[[x,y0],[x,y1]],tk=(a,b,f)=>[[a,y0+h*f],[b,y0+h*f]],m=low?.7:.5,m1=low?.62:.38,m2=low?.8:.62;
+    switch(j){
+      case 'ㅣ':return [st(x0+w*.5)];
+      case 'ㅏ':return [st(x0+w*.3),tk(x0+w*.3,x1,.5)];
+      case 'ㅑ':return [st(x0+w*.3),tk(x0+w*.3,x1,.38),tk(x0+w*.3,x1,.62)];
+      case 'ㅓ':return [tk(x0,x0+w*.75,m),st(x0+w*.75)];
+      case 'ㅕ':return [tk(x0,x0+w*.75,m1),tk(x0,x0+w*.75,m2),st(x0+w*.75)];
+      case 'ㅐ':return [st(x0+w*.18),tk(x0+w*.18,x0+w*.82,.5),st(x0+w*.82)];
+      case 'ㅒ':return [st(x0+w*.18),tk(x0+w*.18,x0+w*.82,.38),tk(x0+w*.18,x0+w*.82,.62),st(x0+w*.82)];
+      case 'ㅔ':return [tk(x0,x0+w*.5,m),st(x0+w*.5),st(x0+w*.92)];
+      case 'ㅖ':return [tk(x0,x0+w*.5,m1),tk(x0,x0+w*.5,m2),st(x0+w*.5),st(x0+w*.92)];
+    }
+  }
+  function horiz(j,[x0,y0,x1,y1]){
+    const w=x1-x0,h=y1-y0,xm=x0+w*.5,a=x0+w*.33,b=x0+w*.67,yb=y0+h*.82,yt=y0+h*.18;
+    switch(j){
+      case 'ㅡ':return [[[x0,y0+h*.5],[x1,y0+h*.5]]];
+      case 'ㅗ':return [[[xm,y0],[xm,yb]],[[x0,yb],[x1,yb]]];
+      case 'ㅛ':return [[[a,y0],[a,yb]],[[b,y0],[b,yb]],[[x0,yb],[x1,yb]]];
+      case 'ㅜ':return [[[x0,yt],[x1,yt]],[[xm,yt],[xm,y1]]];
+      case 'ㅠ':return [[[x0,yt],[x1,yt]],[[a,yt],[a,y1]],[[b,yt],[b,y1]]];
+    }
+  }
+  const MIX={'ㅘ':'ㅗㅏ','ㅙ':'ㅗㅐ','ㅚ':'ㅗㅣ','ㅝ':'ㅜㅓ','ㅞ':'ㅜㅔ','ㅟ':'ㅜㅣ','ㅢ':'ㅡㅣ'};
+  /* strokes (unit box, y down) and pen width of one block: initial, vowel, final — any of them may be '' */
+  function block(cho,jung,jong){
+    const out=[],f=!!jong,mix=MIX[jung],v=mix?mix[1]:jung,two=VERT[v]===2;
+    let w=cho&&jung?(f?.058:.068):.078;if(PAIR[cho]||PAIR[jong]||two)w-=.008;
+    if(!jung){if(cho)out.push(...cons(cho,[.14,.14,.86,.86]));return {s:out,w}}
+    if(!cho){ // a vowel on its own, centred
+      if(mix){out.push(...horiz(mix[0],[.1,.42,.62,.8]),...vert(v,two?[.6,.08,.92,.92]:[.66,.08,.9,.92],mix[0]==='ㅜ'))}
+      else if(VERT[v])out.push(...vert(v,two?[.28,.08,.72,.92]:[.34,.08,.7,.92]));
+      else out.push(...horiz(v,[.08,.3,.92,.72]));
+      return {s:out,w};
+    }
+    const bot=f?.6:.94;
+    if(mix){
+      const vx=two?.6:.68;
+      out.push(...cons(cho,[.08,f?.05:.07,vx-.12,f?.33:.44]),...horiz(mix[0],[.05,f?.38:.52,vx-.07,f?.6:.88]),...vert(v,[vx,.05,.95,bot],mix[0]==='ㅜ'));
+    }else if(VERT[v]){
+      const vx=two?.54:.62;
+      out.push(...cons(cho,[.08,f?.07:.16,vx-.08,f?.52:.84]),...vert(v,[vx,.05,.94,bot]));
+    }else out.push(...cons(cho,[.2,f?.05:.07,.8,f?.33:.46]),...horiz(v,[.06,f?.38:.54,.94,f?.6:.92]));
+    if(f)out.push(...cons(jong,[.16,.66,.86,.95]));
+    return {s:out,w};
+  }
+  const split=c=>{const n=c.codePointAt(0)-0xAC00;if(n<0||n>11171)return null;return [CHO[Math.floor(n/588)],JUNG[Math.floor(n%588/28)],JONG[n%28]]};
+  const parts=c=>split(c)||(C[c]||PAIR[c]?[c,'','']:JUNG.includes(c)?['',c,'']:null);
+  // closed outline of even width round a centre line, in the 1024 box with y up that the writer expects
+  function outline(p,hw){
+    const n=p.length,L=[],R=[];
+    const dir=(a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return [dx/l,dy/l]};
+    for(let i=0;i<n;i++){
+      const d0=i>0?dir(p[i-1],p[i]):null,d1=i<n-1?dir(p[i],p[i+1]):null,a=d0||d1,b=d1||d0;
+      let nx=-(a[1]+b[1]),ny=a[0]+b[0];const l=Math.hypot(nx,ny)||1;nx/=l;ny/=l;
+      const k=hw/Math.max(.45,nx*-a[1]+ny*a[0]);
+      L.push([p[i][0]+nx*k,p[i][1]+ny*k]);R.push([p[i][0]-nx*k,p[i][1]-ny*k]);
+    }
+    const f=([x,y])=>`${Math.round(x)} ${Math.round(y)}`,d0=dir(p[0],p[1]),d1=dir(p[n-2],p[n-1]);
+    const cap=(a,b,d)=>`Q ${f([a[0]+d[0]*hw,a[1]+d[1]*hw])} ${f([(a[0]+b[0])/2+d[0]*hw,(a[1]+b[1])/2+d[1]*hw])} Q ${f([b[0]+d[0]*hw,b[1]+d[1]*hw])} ${f(b)}`;
+    return `M ${f(L[0])} ${L.slice(1).map(q=>'L '+f(q)).join(' ')} ${cap(L[n-1],R[n-1],d1)} ${R.slice(0,n-1).reverse().map(q=>'L '+f(q)).join(' ')} ${cap(R[0],L[0],[-d0[0],-d0[1]])} Z`;
+  }
+  const dense=p=>{const o=[p[0]];for(let i=1;i<p.length;i++){const [a,b]=p[i-1],[c,d]=p[i],k=Math.max(1,Math.ceil(Math.hypot(c-a,d-b)/60));for(let s=1;s<=k;s++)o.push([a+(c-a)*s/k,b+(d-b)*s/k])}return o};
+  const has=c=>!!parts(c);
+  function data(c){
+    const p=parts(c);if(!p)return null;
+    const {s,w}=block(...p),strokes=[],medians=[];
+    for(const st of s){const m=st.map(([x,y])=>[x*1024,900-y*1024]);strokes.push(outline(m,w*512));medians.push(dense(m).map(([x,y])=>[Math.round(x),Math.round(y)]))}
+    return {strokes,medians};
+  }
+  /* Revised Romanization of one block read on its own */
+  const RC=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'],
+    RV=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'],
+    RF=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+  const rom=c=>{const n=c.codePointAt(0)-0xAC00;return n<0||n>11171?'':RC[Math.floor(n/588)]+RV[Math.floor(n%588/28)]+RF[n%28]};
+  return {data,has,rom,split};
+})();
 const HZ_STROKES=[['横','héng','Хэвтээ','Зүүнээс баруун тийш шулуун татна.','一',0],['竖','shù','Босоо','Дээрээс доош шулуун татна.','十',1],['撇','piě','Зүүн налуу','Баруун дээрээс зүүн доош налуу татна.','人',0],['捺','nà','Баруун налуу','Зүүн дээрээс баруун доош, төгсгөлдөө өргөсгөнө.','人',1],['点','diǎn','Цэг','Богинохон, баруун доош тийш дарна.','六',0],['提','tí','Шидэх','Зүүн доороос баруун дээш хурдан шидэнэ.','我',3],['折','zhé','Эргэлт','Хэвтээгээр яваад доош эргэнэ. Энэ нь НЭГ зураас!','口',1],['钩','gōu','Дэгээ','Төгсгөлд нь жижиг дэгээ гаргана.','小',0]];
 const HZ_RULES=[['Эхлээд хэвтээ, дараа нь босоо','十'],['Эхлээд зүүн налуу 丿, дараа нь баруун налуу ㇏','八'],['Дээрээс доош','三'],['Зүүнээс баруун','川'],['Эхлээд гадна хүрээ, дараа нь дотор нь','月'],['Дотрыг нь бичээд, хүрээг хамгийн сүүлд хаана','国'],['Эхлээд голоо, дараа нь хоёр талаа','小'],['辶 мэт доод хүрээг хамгийн сүүлд','这'],['Баруун дээд цэгийг хамгийн сүүлд','书']];
-let hzSlow=false,hzLib=null,hzIdx=null,hzView='home',hzChar='',hzList=[],hzMode='watch',hzW=null,hzCur=0;
-const hzData_={};
+const JA_ENDS=[['とめ','tome','Зогсоох','Төгсгөлд нь үзгээ дарж зогсооно.','十',0],['はね','hane','Дэгээ','Төгсгөлд нь огцом шидэж жижиг дэгээ гаргана.','小',0],['はらい','harai','Шувтлах','Төгсгөл рүүгээ аажмаар нарийсгаж шувтална.','人',0]];
+const JA_RULES=[['Дээрээс доош','三'],['Зүүнээс баруун','川'],['Эхлээд хэвтээ, дараа нь босоо','十'],['Эхлээд гадна хүрээ, дараа нь дотор нь','月'],['Дотрыг нь бичээд, хүрээг хамгийн сүүлд хаана','国'],['Эхлээд голоо, дараа нь хоёр талаа','小'],['Дундуур нь нэвт гарах босоог хамгийн сүүлд','中']];
+const KO_BLOCKS=[['가','Босоо эгшигтэй бол (ㅏ ㅓ ㅣ …) гийгүүлэгч зүүн талд, эгшиг баруун талд.'],['고','Хэвтээ эгшигтэй бол (ㅗ ㅜ ㅡ …) гийгүүлэгч дээр, эгшиг доор.'],['각','Төгсгөлийн гийгүүлэгч (받침) үргэлж хамгийн доор.'],['아','Эгшгээр эхэлсэн үе дуугүй ㅇ-ээр эхэлнэ.']];
+const KO_RULES=[['Дээрээс доош','ㄹ'],['Зүүнээс баруун','ㅐ'],['Дугуйг дээрээс нь эхэлж, нар буруу эргүүлнэ','ㅇ'],['Үе дотор: эхний гийгүүлэгч → эгшиг → доод гийгүүлэгч','한']];
+/* what differs between the three scripts; base = how many leading units (alphabet) come before words in the daily five */
+const HZL={
+  zh:{idx:'data/hz/index.json',dir:'data/hz/',cdn:'https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/',key:'hz',base:0,is:c=>/[㐀-鿿]/.test(c),tab:'Ханз',
+    title:'✍️ Ханз бичих',cnt:(a,p)=>`${a} ханз · ${p} бичиж үзсэн · `,daily:'▶ Өдрийн 5 ханз',find:'Дурын ханз (ж.нь 爱)',tip:'🟢 цээжилсэн · 🟠 бичиж үзсэн. Ханз дээр дарж бичиж эхэлнэ.',none:'Хятад ханз оруулна уу.',back:'← Ханзууд',
+    fail:'Ханзны өгөгдлийг ачаалж чадсангүй. Интернэтээ шалгаад дахин нээнэ үү.',miss:(c,o)=>`«${c}» ханзны өгөгдөл олдсонгүй${o}.`,words:'Энэ ханзтай үгс',next:'Дараагийн ханз →'},
+  ja:{idx:'data/hz/index-ja.json',dir:'data/hz/ja/',cdn:'https://cdn.jsdelivr.net/npm/kanji-writer-data-jp@0.0.1/',key:'hz.ja',base:6,is:c=>/[ぁ-ゖァ-ヺー㐀-鿿]/.test(c),tab:'Бичиг',
+    title:'✍️ Япон бичиг',cnt:(a,p)=>`${a} үсэг · ${p} бичиж үзсэн · `,daily:'▶ Өдрийн 5 үсэг',find:'Дурын үсэг (ж.нь あ, 愛)',tip:'🟢 цээжилсэн · 🟠 бичиж үзсэн. Үсэг дээр дарж бичиж эхэлнэ.',none:'Япон үсэг эсвэл ханз оруулна уу.',back:'← Үсгүүд',
+    fail:'Үсгийн өгөгдлийг ачаалж чадсангүй. Интернэтээ шалгаад дахин нээнэ үү.',miss:(c,o)=>`«${c}» үсгийн өгөгдөл олдсонгүй${o}.`,words:'Энэ үсэгтэй үгс',next:'Дараагийн үсэг →'},
+  ko:{idx:'data/hz/index-ko.json',key:'hz.ko',base:4,is:c=>HG.has(c),tab:'Бичиг',
+    title:'✍️ Солонгос бичиг',cnt:(a,p)=>`${a} үсэг · ${p} бичиж үзсэн · `,daily:'▶ Өдрийн 5 үсэг',find:'Дурын үсэг (ж.нь 한)',tip:'🟢 цээжилсэн · 🟠 бичиж үзсэн. Үсэг дээр дарж бичиж эхэлнэ.',none:'Солонгос үсэг оруулна уу.',back:'← Үсгүүд',
+    fail:'Үсгийн өгөгдлийг ачаалж чадсангүй. Интернэтээ шалгаад дахин нээнэ үү.',miss:(c,o)=>`«${c}» үсгийн өгөгдөл олдсонгүй${o}.`,words:'Энэ үсэгтэй үгс',next:'Дараагийн үсэг →'}
+};
+let hzSlow=false,hzLib=null,hzL='zh',hzView='home',hzChar='',hzList=[],hzMode='watch',hzW=null,hzCur=0;
+const hzData_={},hzIdx_={};
 function loadHzLib(){return hzLib||(hzLib=new Promise((res,rej)=>{const s=document.createElement('script');s.src='hanzi-writer.min.js';s.onload=()=>{if(window.HanziWriter)res(window.HanziWriter);else s.onerror()};s.onerror=()=>{hzLib=null;s.remove();rej(new Error('lib'))};document.head.appendChild(s)}))}
-function hzData(c){return hzData_[c]||(hzData_[c]=fetch(`data/hz/${c.codePointAt(0).toString(16)}.json`).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch(`https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0/${encodeURIComponent(c)}.json`).then(r=>r.ok?r.json():Promise.reject(new Error('nochar')))).catch(e=>{delete hzData_[c];throw e}))}
-async function hzIndex(){if(!hzIdx){const r=await fetch('data/hz/index.json');if(!r.ok)throw new Error('idx');hzIdx=await r.json()}return hzIdx}
-const hzProg=()=>store.get('hz',{});
+function hzData(c,l=hzL){
+  const k=l+c,T=HZL[l];if(hzData_[k])return hzData_[k];
+  if(!T.dir){const d=HG.data(c);return d?(hzData_[k]=Promise.resolve(d)):Promise.reject(new Error('nochar'))}
+  return hzData_[k]=fetch(`${T.dir}${c.codePointAt(0).toString(16)}.json`).then(r=>r.ok?r.json():Promise.reject()).catch(()=>fetch(`${T.cdn}${encodeURIComponent(c)}.json`).then(r=>r.ok?r.json():Promise.reject(new Error('nochar')))).catch(e=>{delete hzData_[k];throw e});
+}
+async function hzIndex(l=hzL){if(!hzIdx_[l]){const r=await fetch(HZL[l].idx);if(!r.ok)throw new Error('idx');hzIdx_[l]=await r.json()}return hzIdx_[l]}
+const hzProg=(l=hzL)=>store.get(HZL[l].key,{});
+const hzDone=()=>Object.keys(HZL).reduce((n,l)=>n+Object.values(hzProg(l)).filter(p=>p.m).length,0);
+const hzHan=()=>!['ja','ko'].some(l=>Object.values(hzProg(l)).some(p=>p.m)); // only Chinese so far → call them «ханз»
 const hzState=c=>{const p=hzProg()[c];return !p?'':p.m?'m':'p'};
-const isHan=c=>/[㐀-鿿]/.test(c);
 const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-function gridSvg(s){const m=s/2;return `<rect x="1" y="1" width="${s-2}" height="${s-2}" fill="none" stroke="var(--line)" stroke-width="2"/><g stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"><line x1="0" y1="${m}" x2="${s}" y2="${m}"/><line x1="${m}" y1="0" x2="${m}" y2="${s}"/><line x1="0" y1="0" x2="${s}" y2="${s}"/><line x1="${s}" y1="0" x2="0" y2="${s}"/></g>`}
+function gridSvg(s){const m=s/2;return `<rect x="1" y="1" width="${s-2}" height="${s-2}" fill="none" stroke="var(--line)" stroke-width="2"/><g stroke="var(--line)" stroke-width="1" stroke-dasharray="4 4"><line x1="0" y1="${m}" x2="${s}" y2="${m}"/><line x1="${m}" y1="0" x2="${s}" y2="${s}"/><line x1="0" y1="0" x2="${s}" y2="${s}"/><line x1="${s}" y1="0" x2="0" y2="${s}"/></g>`}
 /* one small box: strokes 0..upto in ink, stroke `hi` in accent, later strokes faint */
 function hzMini(HW,d,upto,hi,s){const t=HW.getScalingTransform(s,s,s*.06).transform;return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}" aria-hidden="true">${gridSvg(s)}<g transform="${t}">${d.strokes.map((p,i)=>`<path d="${p}" fill="${i===hi?'var(--acc)':i<=upto?'var(--ink)':'var(--soft)'}"/>`).join('')}</g></svg>`}
 function hzStrip(HW,d,s,link){const tg=link?'button':'span';return `<div class="strip">${d.strokes.map((_,i)=>`<${tg} class="stp" ${link?`data-hs="${i}" aria-label="${i+1}-р зураас"`:''}>${hzMini(HW,d,i,i,s)}<span>${i+1}</span></${tg}>`).join('')}</div>`}
 async function renderHz(){
   const box=$('hzBox');if(hzW){try{hzW.cancelQuiz();hzW.pauseAnimation()}catch(e){}hzW=null}
-  let HW,idx;try{[HW,idx]=await Promise.all([loadHzLib(),hzIndex()])}catch(e){box.innerHTML='<div class="card">Ханзны өгөгдлийг ачаалж чадсангүй. Интернэтээ шалгаад дахин нээнэ үү.</div>';return}
+  if(!HZL[lang])return;
+  if(hzL!==lang){hzL=lang;hzView='home'}
+  const l=hzL,T=HZL[l];
+  let HW,idx;try{[HW,idx]=await Promise.all([loadHzLib(),hzIndex(l)])}catch(e){if(l===hzL&&tab==='hz')box.innerHTML=`<div class="card">${T.fail}</div>`;return}
+  if(l!==hzL||tab!=='hz')return;
   if(hzView==='guide')return renderHzGuide(HW);
   if(hzView==='char'&&hzChar)return renderHzChar(HW,idx);
   const P=hzProg(),all=idx.units.flatMap(u=>u[1]),m=all.filter(c=>P[c]&&P[c].m).length,pr=all.filter(c=>P[c]).length;
-  box.innerHTML=`<div class="card"><h3 style="margin:0 0 4px">✍️ Ханз бичих</h3><p class="note" style="margin:0 0 10px">${all.length} ханз · ${pr} бичиж үзсэн · <b style="color:var(--ok)">${m} цээжилсэн</b></p>
-    <div class="row"><button class="btn grow" id="hzGuide" style="white-space:nowrap">📘 Заавар</button><button class="btn pri grow" id="hzDaily" style="white-space:nowrap">▶ Өдрийн 5 ханз</button></div>
-    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="field" id="hzFind" placeholder="Дурын ханз (ж.нь 爱)" maxlength="8" lang="zh" style="min-height:44px;padding:8px 12px"><button class="btn" id="hzGo">Бичих</button></div></div>
-    <p class="note">🟢 цээжилсэн · 🟠 бичиж үзсэн. Ханз дээр дарж бичиж эхэлнэ.</p>
+  box.innerHTML=`<div class="card"><h3 style="margin:0 0 4px">${T.title}</h3><p class="note" style="margin:0 0 10px">${T.cnt(all.length,pr)}<b style="color:var(--ok)">${m} цээжилсэн</b></p>
+    <div class="row"><button class="btn grow" id="hzGuide" style="white-space:nowrap">📘 Заавар</button><button class="btn pri grow" id="hzDaily" style="white-space:nowrap">${T.daily}</button></div>
+    <div class="row" style="margin-top:8px;flex-wrap:nowrap"><input class="field" id="hzFind" placeholder="${T.find}" maxlength="8" lang="${l}" style="min-height:44px;padding:8px 12px"><button class="btn" id="hzGo">Бичих</button></div></div>
+    <p class="note">${T.tip}</p>
     ${idx.units.map((u,ui)=>{const done=u[1].filter(c=>P[c]&&P[c].m).length;return `<details class="card unit" ${ui===0?'open':''}><summary style="list-style:none;cursor:pointer"><h3><span>${ui+1}. ${esc(u[0])}</span><span class="muted">${done}/${u[1].length}</span></h3></summary>
-      <div class="hzgrid">${u[1].map(c=>`<button class="hzt ${hzState(c)}" data-hz="${c}" data-hu="${ui}"><b lang="zh">${c}</b><small>${esc(idx.info[c][0])}</small></button>`).join('')}</div></details>`}).join('')}`;
+      <div class="hzgrid">${u[1].map(c=>`<button class="hzt ${hzState(c)}" data-hz="${c}" data-hu="${ui}"><b lang="${l}">${c}</b><small translate="no">${esc(idx.info[c][0])}</small></button>`).join('')}</div></details>`}).join('')}`;
   $('hzGuide').onclick=()=>{hzView='guide';renderHz();window.scrollTo({top:0})};
   $('hzDaily').onclick=async()=>{
-    const d=await deck('zh'),S=srs('zh'),known=new Set();d.all.filter(c=>S[c.w]).forEach(c=>[...c.w].forEach(ch=>{if(isHan(ch))known.add(ch)}));
-    let pick=[...known].filter(c=>!(P[c]&&P[c].m));if(pick.length<5)pick=pick.concat(all.filter(c=>!(P[c]&&P[c].m)&&!pick.includes(c)));
+    const todo=c=>!(P[c]&&P[c].m);
+    let pick=idx.units.slice(0,T.base).flatMap(u=>u[1]).filter(todo);
+    if(!pick.length){const d=await deck(l),S=srs(l),known=new Set();d.all.filter(c=>S[c.w]).forEach(c=>[...c.w].forEach(ch=>{if(T.is(ch))known.add(ch)}));pick=[...known].filter(todo)}
+    if(pick.length<5)pick=pick.concat(all.filter(c=>todo(c)&&!pick.includes(c)));
+    if(!pick.length)pick=all.slice();
     openHz(pick[0],pick.slice(0,5),'trace');
   };
-  const find=()=>{const cs=[...$('hzFind').value].filter(isHan);if(!cs.length){toast('Хятад ханз оруулна уу.');return}openHz(cs[0],cs,'watch')};
+  const find=()=>{const cs=[...$('hzFind').value].filter(T.is);if(!cs.length){toast(T.none);return}openHz(cs[0],cs,'watch')};
   $('hzGo').onclick=find;$('hzFind').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)find()};
 }
-$('hzBox').addEventListener('click',e=>{const t=e.target.closest('[data-hz]');if(t&&t.dataset.hu!==undefined){openHz(t.dataset.hz,hzIdx.units[+t.dataset.hu][1],'watch')}else if(t)openHz(t.dataset.hz,[t.dataset.hz],'watch')});
-function openHz(c,list,m){hzChar=c;hzList=list&&list.length?list:[c];hzMode=m||'watch';hzView='char';if(tab!=='hz')go('hz');else renderHz();window.scrollTo({top:0})}
+$('hzBox').addEventListener('click',e=>{const t=e.target.closest('[data-hz]');if(t&&t.dataset.hu!==undefined){openHz(t.dataset.hz,hzIdx_[hzL].units[+t.dataset.hu][1],'watch')}else if(t)openHz(t.dataset.hz,[t.dataset.hz],'watch')});
+function openHz(c,list,m){hzChar=c;hzList=list&&list.length?list:[c];hzMode=m||'watch';hzView='char';if(HZL[lang])hzL=lang;if(tab!=='hz')go('hz');else renderHz();window.scrollTo({top:0})}
+const HZ_HOW=`<li><b>▶ Харах</b> — эхлээд дарааллыг хэд хэдэн удаа ажигла.</li>
+    <li><b>✍️ Дагаж бичих</b> — бүдэг дүрс дээр хуруугаараа дагаж бич. Буруу бичвэл апп заана.</li>
+    <li><b>🧠 Цээжээр</b> — дүрсгүй хоосон дөрвөлжинд бич. 2-оос цөөн алдаатай бол «цээжилсэн» 🟢 болно.</li>`;
 async function renderHzGuide(HW){
-  const box=$('hzBox');
-  const need=[...new Set([...HZ_STROKES.map(x=>x[4]),...HZ_RULES.map(x=>x[1])])];
-  let D={};try{await Promise.all(need.map(async c=>{D[c]=await hzData(c)}))}catch(e){box.innerHTML='<div class="card">Ачаалж чадсангүй.</div>';return}
-  box.innerHTML=`<button class="btn ghost" id="hzBack">← Ханзууд</button>
+  const box=$('hzBox'),l=hzL,T=HZL[l];
+  const ends=l==='zh'?HZ_STROKES:l==='ja'?JA_ENDS:[],rules=l==='zh'?HZ_RULES:l==='ja'?JA_RULES:KO_RULES;
+  const need=[...new Set([...ends.map(x=>x[4]),...rules.map(x=>x[1]),...(l==='ko'?[...'ㅎㅏㄴ',...KO_BLOCKS.map(x=>x[0])]:[])])];
+  let D={};try{await Promise.all(need.map(async c=>{D[c]=await hzData(c,l)}))}catch(e){box.innerHTML='<div class="card">Ачаалж чадсангүй.</div>';return}
+  if(l!==hzL||tab!=='hz'||hzView!=='guide')return;
+  const endRows=ends.map(s=>`<div class="exl"><div style="flex:none">${hzMini(HW,D[s[4]],99,s[5],64)}</div><div class="x"><div class="t"><span lang="${l}">${s[0]}</span> <span style="color:var(--acc);font-size:14px">${s[1]}</span> · ${s[2]}</div><div class="m">${s[3]} Жишээ: <span lang="${l}">${s[4]}</span></div></div></div>`).join('');
+  const ruleRows=rules.map((r,i)=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="font-weight:700;margin-bottom:6px">${i+1}. ${r[0]} — <span lang="${l}">${r[1]}</span></div><div class="stripbtn" role="button" tabindex="0" data-hz="${r[1]}">${hzStrip(HW,D[r[1]],48,false)}</div></div>`).join('');
+  const boxNote='<div class="pat" style="margin-top:10px">Үсэг бүр ижил хэмжээтэй дөрвөлжинд багтана. Тасархай шугамууд төвийг олоход тусална.</div>';
+  const paper='<li>Цаасан дээр ч бичээрэй: нэг үсгийг 5–10 удаа, чангаар дуудангаа бичвэл хамгийн сайн тогтоно.</li>';
+  box.innerHTML=`<button class="btn ghost" id="hzBack">${T.back}</button>`+(l==='zh'?`
    <div class="card les pop" style="margin-top:10px"><h2>📘 Ханз хэрхэн бичих вэ</h2><p style="margin:0">Ханз бүр <b>зураас</b>аас бүтдэг. Зураас бүрийг тодорхой <b>чиглэлд</b>, тодорхой <b>дарааллаар</b> бичнэ. Дарааллыг зөв сурвал ханз гоё, хурдан бичигдэж, цээжлэхэд ч амар болно.</p>
    <div class="pat" style="margin-top:10px">Ханз бүр ижил хэмжээтэй дөрвөлжинд багтана. Тасархай шугамууд төвийг олоход тусална.</div></div>
-   <div class="card les sec"><h3>1. Үндсэн 8 зураас</h3><p>Бүх ханз эдгээр зураасаас бүрддэг. Улаан нь тухайн зураас.</p>
-    ${HZ_STROKES.map(s=>`<div class="exl"><div style="flex:none">${hzMini(HW,D[s[4]],99,s[5],64)}</div><div class="x"><div class="t"><span lang="zh">${s[0]}</span> <span style="color:var(--acc);font-size:14px">${s[1]}</span> · ${s[2]}</div><div class="m">${s[3]} Жишээ: <span lang="zh">${s[4]}</span></div></div></div>`).join('')}</div>
-   <div class="card les sec"><h3>2. Зураасны дарааллын 9 дүрэм</h3><p>Дөрвөлжин бүрт дараагийн зураас улаанаар нэмэгдэнэ. Дарж бичиж үзээрэй.</p>
-    ${HZ_RULES.map((r,i)=>`<div style="padding:10px 0;border-top:1px solid var(--line)"><div style="font-weight:700;margin-bottom:6px">${i+1}. ${r[0]} — <span lang="zh">${r[1]}</span></div><div class="stripbtn" role="button" tabindex="0" data-hz="${r[1]}">${hzStrip(HW,D[r[1]],48,false)}</div></div>`).join('')}</div>
-   <div class="card les sec"><h3>3. Хэрхэн дасгал хийх вэ</h3><ul class="tips">
-    <li><b>▶ Харах</b> — эхлээд дарааллыг хэд хэдэн удаа ажигла.</li>
-    <li><b>✍️ Дагаж бичих</b> — бүдэг дүрс дээр хуруугаараа дагаж бич. Буруу бичвэл апп заана.</li>
-    <li><b>🧠 Цээжээр</b> — дүрсгүй хоосон дөрвөлжинд бич. 2-оос цөөн алдаатай бол «цээжилсэн» 🟢 болно.</li>
+   <div class="card les sec"><h3>1. Үндсэн 8 зураас</h3><p>Бүх ханз эдгээр зураасаас бүрддэг. Улаан нь тухайн зураас.</p>${endRows}</div>
+   <div class="card les sec"><h3>2. Зураасны дарааллын 9 дүрэм</h3><p>Дөрвөлжин бүрт дараагийн зураас улаанаар нэмэгдэнэ. Дарж бичиж үзээрэй.</p>${ruleRows}</div>
+   <div class="card les sec"><h3>3. Хэрхэн дасгал хийх вэ</h3><ul class="tips">${HZ_HOW}
     <li>Цаасан дээр ч бичээрэй: нэг ханзыг 5–10 удаа, чангаар дуудангаа бичвэл хамгийн сайн тогтоно.</li>
-    <li>Ханзны нэг хэсэг нь ихэвчлэн <b>утгыг</b> заадаг (түлхүүр/радикал): 氵 ус (河, 海), 口 ам (吃, 喝), 亻 хүн (你, 们), 木 мод (林, 树).</li></ul></div>`;
+    <li>Ханзны нэг хэсэг нь ихэвчлэн <b>утгыг</b> заадаг (түлхүүр/радикал): 氵 ус (河, 海), 口 ам (吃, 喝), 亻 хүн (你, 们), 木 мод (林, 树).</li></ul></div>`:l==='ja'?`
+   <div class="card les pop" style="margin-top:10px"><h2>📘 Япон бичиг хэрхэн бичих вэ</h2><p style="margin:0">Япон хэл гурван бичигтэй.</p><ul class="tips"><li><b>Хирагана</b> — үндсэн үсэг.</li><li><b>Катакана</b> — гадаад үг, нэр бичнэ.</li><li><b>Ханз (кандзи)</b> — утга илэрхийлнэ.</li></ul><p style="margin:0">Эхлээд хирагана, дараа нь катакана, тэгээд ханзаа сур.</p>${boxNote}</div>
+   <div class="card les sec"><h3>1. Зураасны төгсгөлийн 3 хэлбэр</h3><p>Зураас бүр гурван янзын аль нэгээр төгсдөг. Улаан нь тухайн зураас.</p>${endRows}</div>
+   <div class="card les sec"><h3>2. Зураасны дарааллын 7 дүрэм</h3><p>Дөрвөлжин бүрт дараагийн зураас улаанаар нэмэгдэнэ. Дарж бичиж үзээрэй.</p>${ruleRows}<p class="muted" style="font-size:14px">Хирагана, катаканад ч мөн адил: дээрээс доош, зүүнээс баруун.</p></div>
+   <div class="card les sec"><h3>3. Хэрхэн дасгал хийх вэ</h3><ul class="tips">${HZ_HOW}${paper}
+    <li>Ханзыг ганцаар нь биш, үгтэй нь хамт цээжил: <span lang="ja">学 → 学校</span> (gakkō).</li></ul></div>`:`
+   <div class="card les pop" style="margin-top:10px"><h2>📘 Солонгос үсэг хэрхэн бичих вэ</h2><p style="margin:0">Солонгос бичгийг хангыл гэдэг: 14 гийгүүлэгч, 10 эгшиг үсэгтэй. Үсгүүдээ цувуулж биш, нэг дөрвөлжин үе болгон багцалж бичнэ.</p>
+   <div class="row" style="align-items:center;gap:6px;margin-top:10px;flex-wrap:nowrap" lang="ko">${[...'ㅎㅏㄴ'].map(c=>hzMini(HW,D[c],99,-1,52)).join('<b>+</b>')}<b>=</b>${hzMini(HW,D['한'],99,-1,64)}</div>${boxNote}</div>
+   <div class="card les sec"><h3>1. Үе хэрхэн бүтдэг вэ</h3><p>Эгшгийн хэлбэрээс хамаарч үсгүүдийн байрлал өөрчлөгдөнө.</p>
+    ${KO_BLOCKS.map(s=>`<div class="exl"><div style="flex:none" class="stripbtn" role="button" tabindex="0" data-hz="${s[0]}">${hzMini(HW,D[s[0]],99,-1,64)}</div><div class="x"><div class="t" lang="ko">${s[0]}</div><div class="m">${s[1]}</div></div></div>`).join('')}</div>
+   <div class="card les sec"><h3>2. Зураасны дарааллын 4 дүрэм</h3><p>Дөрвөлжин бүрт дараагийн зураас улаанаар нэмэгдэнэ. Дарж бичиж үзээрэй.</p>${ruleRows}</div>
+   <div class="card les sec"><h3>3. Хэрхэн дасгал хийх вэ</h3><ul class="tips">${HZ_HOW}${paper}
+    <li>Эхлээд үсгүүдээ (гийгүүлэгч, эгшиг) сураад, дараа нь үеэр, тэгээд үгээр бич: <span lang="ko">한 + 국 = 한국</span>.</li></ul></div>`);
   $('hzBack').onclick=()=>{hzView='home';renderHz();window.scrollTo({top:0})};
 }
 async function renderHzChar(HW,idx){
-  const box=$('hzBox'),c=hzChar;
-  let d;try{d=await hzData(c)}catch(e){box.innerHTML=`<button class="btn ghost" id="hzBack">← Ханзууд</button><div class="card" style="margin-top:10px">«${esc(c)}» ханзны өгөгдөл олдсонгүй${navigator.onLine?'':' (интернэт хэрэгтэй)'}.</div>`;$('hzBack').onclick=()=>{hzView='home';renderHz()};return}
-  const info=idx.info[c]||['',''],n=d.strokes.length,pos=hzList.indexOf(c);
-  const dk=await deck('zh').catch(()=>null),ws=dk?dk.all.filter(x=>x.w.includes(c)).slice(0,6):[];
+  const box=$('hzBox'),c=hzChar,l=hzL,T=HZL[l];
+  let d;try{d=await hzData(c,l)}catch(e){if(l!==hzL||tab!=='hz')return;box.innerHTML=`<button class="btn ghost" id="hzBack">${T.back}</button><div class="card" style="margin-top:10px">${T.miss(esc(c),navigator.onLine?'':' (интернэт хэрэгтэй)')}</div>`;$('hzBack').onclick=()=>{hzView='home';renderHz()};return}
+  const info=idx.info[c]||[l==='ko'?HG.rom(c):'',''],n=d.strokes.length,pos=hzList.indexOf(c);
+  const dk=await deck(l).catch(()=>null),ws=dk?dk.all.filter(x=>x.w.includes(c)).slice(0,6):[];
+  if(l!==hzL||tab!=='hz'||c!==hzChar)return;
   const P=hzProg()[c];
   const rad=d.radStrokes&&d.radStrokes.length&&d.radStrokes.length<n;
+  const parts=l==='ko'&&HG.split(c)?HG.split(c).filter(Boolean):[];
   const S=Math.min(300,Math.round(window.innerWidth-80));
-  box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><button class="btn ghost" id="hzBack">← Ханзууд</button>${hzList.length>1?`<span class="muted">${pos+1}/${hzList.length}</span>`:''}</div>
+  box.innerHTML=`<div class="row" style="justify-content:space-between;align-items:center"><button class="btn ghost" id="hzBack">${T.back}</button>${hzList.length>1?`<span class="muted">${pos+1}/${hzList.length}</span>`:''}</div>
    <div class="card pop" style="margin-top:10px;text-align:center">
-    <div class="row" style="justify-content:center;align-items:center;gap:12px"><span style="font-size:26px;font-weight:800;color:var(--acc)">${esc(info[0])}</span><button class="spk" id="hzSay" aria-label="Унших">🔊</button></div>
+    <div class="row" style="justify-content:center;align-items:center;gap:12px"><span style="font-size:${info[0].length>9?20:26}px;font-weight:800;color:var(--acc)" translate="no" lang="${l}">${esc(info[0])}</span><button class="spk" id="hzSay" aria-label="Унших">🔊</button></div>
     ${info[1]?`<div style="font-weight:700;font-size:18px">${esc(info[1])}</div>`:''}
+    ${parts.length?`<div class="row" style="justify-content:center;align-items:center;gap:6px;margin-top:4px" lang="ko"><b>${c}</b> = ${parts.map(p=>`<button class="chip" data-hz="${p}">${p}</button>`).join(' + ')}</div>`:''}
     <div class="muted" style="font-size:14px">${n} зураас${P&&P.m?' · 🟢 цээжилсэн':P?' · 🟠 бичиж үзсэн':''}</div>
     <div class="seg" id="hzModes" style="margin:12px 0">${[['watch','▶ Харах'],['trace','✍️ Дагах'],['recall','🧠 Цээжээр']].map(([k,t])=>`<button data-hm="${k}" aria-pressed="${k===hzMode}">${t}</button>`).join('')}</div>
     <div class="hzbox" style="width:${S}px;height:${S}px"><svg width="${S}" height="${S}" style="position:absolute;inset:0">${gridSvg(S)}</svg><div id="hzW" style="position:relative"></div></div>
@@ -1214,29 +1368,29 @@ async function renderHzChar(HW,idx){
     ${rad?`<p class="note">Ягаан хэсэг нь <b>түлхүүр (радикал)</b> — ихэвчлэн утгыг нь заадаг.</p>`:''}
    </div>
    <div class="card les sec"><h3>Зураасны дараалал</h3><p class="muted" style="font-size:14px">Дөрвөлжин дээр дарвал тухайн зураасыг үзүүлнэ.</p>${hzStrip(HW,d,52,true)}</div>
-   ${ws.length?`<div class="card les sec"><h3>Энэ ханзтай үгс</h3>${ws.map(x=>`<div class="exl"><div class="x"><div class="t" lang="zh">${esc(x.w)}</div><div class="r">${esc(x.rd)}</div><div class="m">${esc(x.mn)}</div></div><button class="spk" data-gx="${esc(x.w)}" aria-label="Унших">🔊</button></div>`).join('')}</div>`:''}
+   ${ws.length?`<div class="card les sec"><h3>${T.words}</h3>${ws.map(x=>`<div class="exl"><div class="x"><div class="t" lang="${l}">${esc(x.w)}</div><div class="r">${esc(x.rd)}</div><div class="m">${esc(x.mn)}</div></div><button class="spk" data-gx="${esc(x.w)}" aria-label="Унших">🔊</button></div>`).join('')}</div>`:''}
    ${hzList.length>1?`<div class="row" style="margin-top:12px"><button class="btn grow" id="hzPrev" ${pos<=0?'disabled':''}>← Өмнөх</button><button class="btn grow pri" id="hzNext" ${pos>=hzList.length-1?'disabled':''}>Дараах →</button></div>`:''}`;
   $('hzBack').onclick=()=>{hzView='home';renderHz();window.scrollTo({top:0})};
-  $('hzSay').onclick=()=>speak(c,'zh');
-  box.querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>speak(b.dataset.gx,'zh'));
+  $('hzSay').onclick=()=>speak(c,l);
+  box.querySelectorAll('[data-gx]').forEach(b=>b.onclick=()=>speak(b.dataset.gx,l));
   if($('hzPrev'))$('hzPrev').onclick=()=>{hzChar=hzList[pos-1];renderHz()};
   if($('hzNext'))$('hzNext').onclick=()=>{hzChar=hzList[pos+1];renderHz()};
   $('hzModes').onclick=e=>{const b=e.target.closest('[data-hm]');if(!b)return;hzMode=b.dataset.hm;box.querySelectorAll('[data-hm]').forEach(x=>x.setAttribute('aria-pressed',x===b));startHz(HW,d,S)};
   box.querySelectorAll('[data-hs]').forEach(b=>b.onclick=()=>{if(!hzW)return;if(hzMode!=='watch'){hzMode='watch';box.querySelectorAll('[data-hm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.hm==='watch'));startHz(HW,d,S,true)}const i=+b.dataset.hs;hzW.pauseAnimation();hzW.showCharacter({duration:0});hzW.highlightStroke(i);$('hzMsg').textContent=`${i+1}-р зураас (шараар анивчина)`});
   startHz(HW,d,S);
-  if(cfg.auto)speak(c,'zh');
+  if(cfg.auto)speak(c,l);
 }
 function hzRecord(c,mode,mist){
   const P=hzProg(),p=P[c]||{n:0};p.n++;p.at=today();
   if(mode==='recall'){p.best=p.best===undefined?mist:Math.min(p.best,mist);if(mist<=2)p.m=1}else p.tr=1;
-  P[c]=p;store.set('hz',P);bump(1);
+  P[c]=p;store.set(HZL[hzL].key,P);bump(1);
 }
 function startHz(HW,d,S,quiet){
-  const c=hzChar,el=$('hzW'),msg=$('hzMsg'),ctl=$('hzCtl');if(!el)return;
+  const c=hzChar,l=hzL,el=$('hzW'),msg=$('hzMsg'),ctl=$('hzCtl');if(!el)return;
   if(hzW){try{hzW.cancelQuiz();hzW.pauseAnimation()}catch(e){}}
   el.innerHTML='';
   const ink=cssVar('--ink')||'#17171a',line=cssVar('--line')||'#e6e4df';
-  hzW=HW.create(el,c,{width:S,height:S,padding:Math.round(S*.06),showOutline:hzMode!=='recall',showCharacter:false,strokeColor:ink,radicalColor:'#db2777',outlineColor:line,drawingColor:LANGS.zh.c,highlightColor:'#f59e0b',drawingWidth:Math.max(20,Math.round(S/12)),strokeAnimationSpeed:hzSlow?.45:1,delayBetweenStrokes:hzSlow?800:350,charDataLoader:(ch,ok,bad)=>{hzData(ch).then(ok,bad)}});
+  hzW=HW.create(el,c,{width:S,height:S,padding:Math.round(S*.06),showOutline:hzMode!=='recall',showCharacter:false,strokeColor:ink,radicalColor:'#db2777',outlineColor:line,drawingColor:LANGS[l].c,highlightColor:'#f59e0b',drawingWidth:Math.max(20,Math.round(S/12)),strokeAnimationSpeed:hzSlow?.45:1,delayBetweenStrokes:hzSlow?800:350,charDataLoader:(ch,ok,bad)=>{hzData(ch,l).then(ok,bad)}});
   const n=d.strokes.length;hzCur=0;
   if(hzMode==='watch'){
     msg.textContent='Зураасны дарааллыг ажигла 👀';
@@ -1260,11 +1414,11 @@ function startHz(HW,d,S,quiet){
       const [ic,t]=rec?(m===0?['🏆','Төгс! Цээжээрээ алдаагүй бичлээ!']:m<=2?['🎉',`Цээжилсэн! (${m} алдаа)`]:['💪',`${m} алдаа. Дахиад нэг удаа бичээд үзье!`]):(m<=3?['👍',`Сайн байна! (${m} алдаа) Одоо цээжээр бичиж үзье.`]:['🔁',`${m} алдаа. Дахиад дагаж бичье.`]);
       msg.innerHTML=`<b>${ic} ${t}</b>`;
       const pos=hzList.indexOf(c),nx=pos>=0&&pos<hzList.length-1;
-      ctl.innerHTML=`<button class="btn" id="hzAgain2">↺ Дахин</button>${!rec&&m<=3?'<button class="btn pri" id="hzRecall">🧠 Цээжээр</button>':''}${rec&&m<=2&&nx?'<button class="btn pri" id="hzNx">Дараагийн ханз →</button>':''}`;
+      ctl.innerHTML=`<button class="btn" id="hzAgain2">↺ Дахин</button>${!rec&&m<=3?'<button class="btn pri" id="hzRecall">🧠 Цээжээр</button>':''}${rec&&m<=2&&nx?`<button class="btn pri" id="hzNx">${HZL[l].next}</button>`:''}`;
       $('hzAgain2').onclick=()=>startHz(HW,d,S);
       if($('hzRecall'))$('hzRecall').onclick=()=>{hzMode='recall';document.querySelectorAll('[data-hm]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.hm==='recall'));startHz(HW,d,S)};
       if($('hzNx'))$('hzNx').onclick=()=>{hzChar=hzList[pos+1];hzMode='trace';renderHz();window.scrollTo({top:0})};
-      setTimeout(()=>speak(c,'zh'),200);
+      setTimeout(()=>speak(c,l),200);
     }});
 }
 
@@ -1436,12 +1590,12 @@ function applyTheme(){
 }
 function stats(){
   let learned=0,langs=0;ORDER.forEach(l=>{const S=srs(l),n=Object.values(S).filter(x=>x.r>0).length;learned+=n;if(Object.keys(S).length)langs++});
-  const hz=Object.values(hzProg()).filter(p=>p.m).length;
+  const hz=hzDone();
   let gram=0;ORDER.forEach(l=>{gram+=Object.values(store.get('gdone.'+l,{})).filter(passed).length});
   const s=store.get('streak',{last:0,n:0}),t=today(),streak=(s.last===t||s.last===t-1)?s.n:0;
   return {learned,langs,hz,gram,streak,best:Math.max(store.get('bestStreak',0),streak),notes:Object.keys(diary()).length};
 }
-function badges(st){return [['🌱','Эхлэл',st.learned>=1],['🔥','7 өдөр дараалан',st.best>=7],['📚','100 үг',st.learned>=100],['🌍',`${ORDER.length} хэлээр`,st.langs>=ORDER.length],['✍️','10 ханз',st.hz>=10],['📖','5 дүрэм',st.gram>=5],['📔','7 тэмдэглэл',st.notes>=7],['🏆','500 үг',st.learned>=500]]}
+function badges(st){return [['🌱','Эхлэл',st.learned>=1],['🔥','7 өдөр дараалан',st.best>=7],['📚','100 үг',st.learned>=100],['🌍',`${ORDER.length} хэлээр`,st.langs>=ORDER.length],['✍️',hzHan()?'10 ханз':'10 үсэг',st.hz>=10],['📖','5 дүрэм',st.gram>=5],['📔','7 тэмдэглэл',st.notes>=7],['🏆','500 үг',st.learned>=500]]}
 function renderMe(){
   const box=$('meBox');
   $('meSeg').innerHTML=[['home','🏠 Өнөөдөр'],['school','🏫 Хичээл'],['cal','📅 Хуанли'],['diary','📔 Тэмдэглэл'],['cycle','🌙 Мөчлөг'],['friend',`💖 ${esc(cfg.th.buddy)}`],['design','🎨 Дизайн']].map(([k,n])=>`<button class="chip" data-mv="${k}" aria-pressed="${k===meView}">${n}</button>`).join('');
@@ -1469,7 +1623,7 @@ function meHome(box){
   const st=stats(),td=ymd(new Date()),evs=evOn(td),dy=diary()[td];
   const q=MOTIV[today()%MOTIV.length];
   box.innerHTML=`<div class="prof pop"><div class="pav">${esc(cfg.th.av)}</div><div class="pinfo"><small>${esc(cfg.th.app)}</small><h2>${esc(cfg.name)}</h2><p>${esc(cfg.th.motto)}</p></div></div>
-   <div class="stat4"><div><b>🔥 ${st.streak}</b><span>өдөр</span></div><div><b>📚 ${st.learned}</b><span>үг</span></div><div><b>✍️ ${st.hz}</b><span>ханз</span></div><div><b>📖 ${st.gram}</b><span>дүрэм</span></div></div>
+   <div class="stat4"><div><b>🔥 ${st.streak}</b><span>өдөр</span></div><div><b>📚 ${st.learned}</b><span>үг</span></div><div><b>✍️ ${st.hz}</b><span>${hzHan()?'ханз':'үсэг'}</span></div><div><b>📖 ${st.gram}</b><span>дүрэм</span></div></div>
    ${homePlan()}
    <div class="card quote"><div class="muted" style="font-size:13px">✨ Өнөөдрийн урам</div><div style="font-size:18px;font-weight:700;margin-top:4px">${esc(q)}</div></div>
    <div class="card" style="margin-top:10px"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">📅 ${esc(mnDate(td))}</h3><button class="btn ghost" data-mv2="cal" style="min-height:36px">＋ Нэмэх</button></div>
@@ -1561,7 +1715,7 @@ function frSystem(){
 Task: ${task}
 Today: ${aiDate(td)}. Her schedule today: ${evs.join(', ')||'nothing planned'}.${week.length?` Coming days: ${week.join('; ')}.`:''}${mood?` Mood she logged today: ${mood}.`:''}
 School today: ${schText(td)}.${late.length?` Homework still not done from earlier days: ${late.map(([d,sb])=>`${sb} (${aiDate(d)})`).join(', ')}.`:''}${frMode==='day'?' You may ask about school and homework now and then, but do not turn every chat into homework.':''}
-Her progress: ${st.streak}-day streak, ${st.learned} words learned, ${st.hz} Chinese characters mastered.
+Her progress: ${st.streak}-day streak, ${st.learned} words learned, ${st.hz} characters mastered in handwriting practice (Chinese hanzi, Japanese kana and kanji, Korean hangul).
 How to talk:
 - ${uiL?`She set her app language to ${uiL} to practise it (her level: ${uiLv}). Reply in ${uiL}, casual and warm, like a cool older sister.${uiLv==='beginner'?' Use very short, simple sentences, and after each sentence add its Mongolian translation in parentheses.':' Keep the language a little simpler than her level; if she seems lost, add a short Mongolian explanation.'} If she writes in Mongolian, answer in ${uiL} anyway but make sure she understands.`:'Mongolian (Cyrillic), casual and warm, like a cool older sister.'} Short messages (2–6 sentences), at most one question at a time. Emojis are welcome but don't overdo it. Simple formatting only (**bold**, - lists).
 - Encourage effort and progress, not perfection. Be honest: if she's struggling, acknowledge it before cheering.
