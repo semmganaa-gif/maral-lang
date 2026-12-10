@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>6 хэл</title>
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#fff7ee">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,10 +13,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 /* A study companion for one 13-year-old: calm, bright, a bit playful; each language has its own colour. */
-:root{--bg:#fbf7f4;--card:#fff;--ink:#2a1b3d;--mute:#6e6478;--line:#eadfd8;--soft:#f4eeea;--acc:#2563eb;--accbg:rgba(37,99,235,.1);--ok:#16a34a;--bad:#dc2626;--warn:#d97706;
+:root{--bg:#fff7ee;--card:#fff;--ink:#16121d;--mute:#675e72;--line:#eee3d6;--soft:#f7ecdf;--bd:#16121d;--shc:#16121d;--pop:#d4ff3a;--pink:#ff7ac0;--sky:#7cd0ff;--sun:#ffd23f;--navbg:#16121d;--acc:#2563eb;--accbg:rgba(37,99,235,.1);--ok:#16a34a;--bad:#dc2626;--warn:#d97706;
   --disp:"Unbounded",var(--sans);--sans:"Manrope",-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"PingFang SC","Hiragino Sans","Apple SD Gothic Neo","Noto Sans CJK SC",sans-serif}
-@media(prefers-color-scheme:dark){:root:not([data-mode=light]){--bg:#141018;--card:#1e1924;--ink:#f3eef7;--mute:#a79db2;--line:#342c3d;--soft:#2a2331;color-scheme:dark}}
-:root[data-mode=dark]{--bg:#141018;--card:#1e1924;--ink:#f3eef7;--mute:#a79db2;--line:#342c3d;--soft:#2a2331;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-mode=light]){--bg:#0f0d13;--card:#1c1823;--ink:#f5f0fa;--mute:#a9a0b5;--line:#2f2939;--soft:#26212e;--bd:#3d3549;--shc:#000;--navbg:#221d2b;color-scheme:dark}}
+:root[data-mode=dark]{--bg:#0f0d13;--card:#1c1823;--ink:#f5f0fa;--mute:#a9a0b5;--line:#2f2939;--soft:#26212e;--bd:#3d3549;--shc:#000;--navbg:#221d2b;color-scheme:dark}
 :root[data-mode=light]{color-scheme:light}
 @font-face{font-family:"Manrope";src:url(fonts/manrope-cyrillic.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Manrope";src:url(fonts/manrope-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -255,6 +255,76 @@ body[data-bg=theme]::before{content:"";position:fixed;left:0;right:0;top:0;botto
 .tips{padding-left:18px;margin:8px 0 0}.tips li{margin:6px 0;font-size:14.5px}details summary{cursor:pointer}
 .seg button sup{font-size:10px;margin-left:2px}
 @media(prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease both}@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}}}
+/* ===== Gen-Z skin: sticker look. Thick ink outlines, hard offset shadows, lime highlights, a floating island nav.
+   --bd is the outline colour, --shc the shadow colour, --pop the lime highlight. ===== */
+:root{--sh:3px 3px 0 var(--shc);--sh2:2px 2px 0 var(--shc);--sh4:4px 4px 0 var(--shc)}
+body[data-bg=grad]{background:radial-gradient(60% 40% at 100% 0,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%) no-repeat,radial-gradient(50% 35% at 0 8%,color-mix(in srgb,var(--pink) 22%,transparent),transparent 70%) no-repeat,var(--bg)}
+.hi h1{font:800 19px/1.2 var(--sans);letter-spacing:-.025em}
+.wrap h2,.wrap h3{font-family:var(--disp);font-weight:600;letter-spacing:-.02em}
+.hi p{font-weight:700}
+.av{border-radius:16px;border:2px solid var(--bd);box-shadow:var(--sh2);transform:rotate(-6deg);transition:transform .2s}
+.av:hover{transform:rotate(0) scale(1.04)}
+.icon{border:2px solid var(--bd);box-shadow:var(--sh2);border-radius:15px}
+.pill{border:2px solid var(--bd);font-weight:800}
+.card{border:2px solid var(--bd);border-radius:26px;box-shadow:var(--sh4)}
+.card h2,.card h3,.unit h3{font-family:var(--disp);font-weight:600;letter-spacing:-.02em}
+.card h3{font-size:16px}
+.quote{background:var(--pop);color:#16121d;border-color:var(--bd)}
+.btn{border:2px solid var(--bd);border-radius:16px;font-weight:800;box-shadow:var(--sh2);transition:transform .08s,box-shadow .08s}
+.btn.pri{border-color:var(--bd);box-shadow:var(--sh)}
+.btn.ghost{background:var(--soft);border-color:var(--bd)}
+.btn:active:not([disabled]),.chip:active,.lg:active,.icon:active,.opt:active,.rate button:active,.coach button:active,.wkd button:active,.hwtask button:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--shc)}
+.chip{border:2px solid var(--bd);font-weight:800;padding:7px 14px}
+.chip[aria-pressed=true]{background:var(--pop);border-color:var(--bd);color:#16121d;box-shadow:var(--sh2)}
+.lg{border:2px solid var(--bd);font-weight:800;transition:transform .08s,box-shadow .08s}
+.lg[aria-pressed=true]{border-color:var(--bd);box-shadow:var(--sh)}
+.progress{height:14px;border:2px solid var(--bd);background:var(--card)}
+.progress i{border-radius:0 99px 99px 0;background:repeating-linear-gradient(-45deg,var(--acc) 0 8px,color-mix(in srgb,var(--acc) 80%,#fff) 8px 16px)}
+.fc .tag{background:var(--pop);color:#16121d;border:2px solid var(--bd);font-weight:800;transform:rotate(-2deg)}
+.spk{border:2px solid var(--bd);box-shadow:var(--sh2)}
+.ex{border:2px dashed color-mix(in srgb,var(--bd) 35%,transparent)}
+.rate button{border:2px solid var(--bd);border-radius:18px;box-shadow:var(--sh);font-weight:800;transition:transform .08s,box-shadow .08s}
+.r0{background:#ff7a7a;color:#16121d!important}.r1{background:var(--sun);color:#16121d!important}.r2{background:#4ade80;color:#16121d!important}
+.msg.me{border:2px solid var(--bd);box-shadow:var(--sh2)}
+.msg.ai{border:2px solid var(--bd);box-shadow:var(--sh2)}
+.composer textarea{border:2px solid var(--bd)}
+.opt{border:2px solid var(--bd);box-shadow:var(--sh2);transition:transform .08s,box-shadow .08s}
+.opt.ok{border-color:var(--bd);background:#4ade80;color:#16121d}.opt.bad{border-color:var(--bd);background:#ff7a7a;color:#16121d}
+.seg button{border:2px solid var(--bd);font-weight:800}
+.seg button[aria-pressed=true]{border-color:var(--bd);box-shadow:var(--sh2)}
+.field,#set input[type=text],#set input[type=password],#wel input[type=text]{border:2px solid var(--bd)}
+.topic .n{border:2px solid var(--bd);background:var(--pop);color:#16121d}
+.hwtask button{border:2px solid var(--bd);box-shadow:var(--sh2)}
+.hwtask button[aria-pressed=true]{border-color:var(--bd);background:var(--pop);color:#16121d}.hwtask button[aria-pressed=true] small{color:#16121d}
+.wkd button{border:2px solid var(--bd);border-radius:18px}
+.wkd button[aria-pressed=true]{background:var(--pop);border-color:var(--bd);color:#16121d;box-shadow:var(--sh2)}
+.coach button{border:2px solid var(--bd);border-radius:22px;box-shadow:var(--sh);color:#16121d;transition:transform .08s,box-shadow .08s}
+.coach button small{color:#3a3245}
+.coach button:nth-child(4n+1){background:var(--pop)}.coach button:nth-child(4n+2){background:var(--pink)}.coach button:nth-child(4n+3){background:var(--sky)}.coach button:nth-child(4n+4){background:var(--sun)}
+.coach button:nth-child(odd){transform:rotate(-1deg)}.coach button:nth-child(even){transform:rotate(1deg)}
+.moods button{border:2px solid var(--bd)}.moods small{font-size:9.5px;letter-spacing:-.03em;white-space:nowrap;max-width:100%;overflow:hidden}
+.moods button[aria-pressed=true]{border-color:var(--bd);background:var(--pop);box-shadow:var(--sh2)}.moods button[aria-pressed=true] small{color:#16121d}
+.bdg.on{background:var(--pop);border:2px solid var(--bd)}.bdg.on:nth-child(odd){transform:rotate(-4deg)}.bdg.on:nth-child(even){transform:rotate(3deg)}.bdg.on small{color:#16121d}
+.stat4>div{border:2px solid var(--bd)}
+.prof{border:2px solid var(--bd);box-shadow:var(--sh4)}
+.pav{border:2px solid rgba(255,255,255,.7);transform:rotate(-6deg)}
+.cd.td span{border:2px solid var(--bd)}
+.thm button{border:2px solid var(--bd);box-shadow:var(--sh2)}.thm button[aria-pressed=true]{border-color:var(--bd);box-shadow:0 0 0 3px var(--pop),var(--sh)}
+.nyb{border:2px solid var(--bd)}
+.wbars i{height:10px;border-radius:5px;border:2px solid var(--bd);background:var(--card)}.wbars i.on{background:var(--pop)}
+#wel h2.wt{font-size:26px;letter-spacing:-.02em}
+#toast{border:2px solid var(--pop);box-shadow:var(--sh4)}
+/* the floating island nav */
+body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+nav.tabs{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));max-width:536px;margin:0 auto;border-radius:30px;background:var(--navbg);border:2px solid var(--bd);box-shadow:0 10px 30px rgba(22,18,29,.28);padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+nav.tabs .in{padding:6px}
+.tab{color:rgba(255,255,255,.6);min-height:58px;padding:4px 0;font-size:11px;letter-spacing:.01em}
+.tab[aria-selected=true]{color:#fff}
+.tab .e{width:54px;height:30px;transition:background .2s,transform .2s}
+.tab[aria-selected=true] .e{background:var(--pop);color:#16121d;transform:rotate(-4deg)}
+.composer{bottom:calc(84px + env(safe-area-inset-bottom))}
+#toast{bottom:calc(98px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){.av,.tab .e,.btn,.lg,.opt,.rate button,.coach button{transition:none}}
 </style>
 </head>
 <body>
