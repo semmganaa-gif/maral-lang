@@ -340,6 +340,12 @@ section[hidden]{display:none}
   <h3>Утсанд суулгах</h3>
   <p class="note" id="inst">Safari-аар нээгээд доод талын Хуваалцах (□↑) товч → «Нүүр дэлгэцэнд нэмэх». Ингэвэл апп шиг нээгдэж, картууд интернэтгүй ч ажиллана.</p>
 
+  <h3>Нөөцлөлт</h3>
+  <p class="note">Ахиц, хуваарь, тэмдэглэл чинь зөвхөн энэ утсан дээр хадгалагддаг. Утсаа солих, аппын дүрсийг устгахаас өмнө нөөц файл аваад «Файлс» эсвэл iCloud-д хадгалаарай. AI түлхүүр нөөцөд орохгүй.</p>
+  <div class="row"><button class="btn pri grow" id="bkSave">💾 Нөөц файл авах</button><button class="btn grow" id="bkLoad">Нөөцөөс сэргээх</button></div>
+  <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+  <p class="note" id="bkMsg"></p>
+
   <h3>Ахиц</h3>
   <button class="btn" id="resetLang">Энэ хэлний ахицыг тэглэх</button>
 
@@ -2001,6 +2007,7 @@ function renderSet(){
   {const c=clsCfg();$('clsOn').setAttribute('aria-pressed',c.on);$('clsFrom').value=c.from;$('clsTo').value=c.to;$('clsFree').value=c.free;const B=schoolBlocks();$('clsNow').textContent=B.length?`Өнөөдрийн сургуулийн цаг: ${B.map(b=>fmtT(b[0])+'–'+fmtT(b[1])).join(', ')}`:'Өнөөдөр сургуулийн цаг алга.'}
   loadVoices();$('voices').textContent='Утсанд байгаа дуу хоолой: '+ORDER.map(k=>`${LANGS[k].f} ${voiceFor(k)?'✓':'✗'}`).join('  ');
   $('resetLang').textContent=`${LANGS[lang].f} ${LANGS[lang].n} хэлний ахицыг тэглэх`;
+  {const t=store.get('bk',0);$('bkMsg').textContent=t?`Сүүлд нөөцөлсөн: ${mnDate(ymd(new Date(t)))}`:'Одоогоор нөөц аваагүй байна.'}
   if(!IOS)$('inst').textContent='Chrome-ын ⋮ цэс → «Апп суулгах» / «Нүүр дэлгэцэнд нэмэх».';
 }
 function openSet(){renderSet();$('set').classList.add('on')}
@@ -2024,6 +2031,39 @@ $('testKey').onclick=async()=>{
   catch(e){$('keyMsg').textContent=errText(e)}
   finally{btn.disabled=false}
 };
+/* Backup: everything the app keeps on this phone goes into one file she can put in Files / iCloud and load back on any phone.
+   Left out: the AI key (a secret, entered again by hand) and this phone's notification registration. */
+const BK_SKIP=['push','bk'];
+function backupData(){
+  const data={};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ml.')&&!BK_SKIP.includes(k.slice(3)))data[k.slice(3)]=localStorage.getItem(k)}
+  try{const c=JSON.parse(data.cfg||'{}');delete c.key;data.cfg=JSON.stringify(c)}catch(e){}
+  return {app:'maral-lang',v:1,at:new Date().toISOString(),name:cfg.name||'',data};
+}
+$('bkSave').onclick=async()=>{
+  const text=JSON.stringify(backupData()),name=`maral-od-${ymd(new Date())}.json`;let shared=false;
+  try{const f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});shared=true}}
+  catch(e){if(e&&e.name==='AbortError')return}                                    // she closed the share sheet: nothing was saved
+  if(!shared){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+  store.set('bk',Date.now());renderSet();toast('Нөөц файл бэлэн боллоо 💾 «Файлс» эсвэл iCloud-д хадгалаарай.');
+};
+$('bkLoad').onclick=()=>{$('bkFile').value='';$('bkFile').click()};
+$('bkFile').onchange=async()=>{
+  const file=$('bkFile').files[0];if(!file)return;
+  let b=null;try{b=JSON.parse(await file.text())}catch(e){}
+  if(!b||b.app!=='maral-lang'||!b.data||typeof b.data.cfg!=='string'){toast('Энэ файл аппын нөөц биш байна.');return}
+  try{JSON.parse(b.data.cfg)}catch(e){toast('Энэ файл аппын нөөц биш байна.');return}
+  if(!confirm(`${String(b.at||'').slice(0,10)}-ны нөөцийг сэргээх үү? Энэ утсан дээрх одоогийн ахиц түүгээр солигдоно.`))return;
+  const old={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ml.'))old[k]=localStorage.getItem(k)}
+  const put=o=>{Object.keys(localStorage).filter(k=>k.startsWith('ml.')).forEach(k=>localStorage.removeItem(k));for(const k in o)localStorage.setItem(k,o[k])};
+  try{
+    const next={};for(const [k,v] of Object.entries(b.data))if(typeof v==='string')next['ml.'+k]=v;
+    const c=JSON.parse(b.data.cfg);c.key=cfg.key||'';next['ml.cfg']=JSON.stringify(c);                 // this phone keeps its own AI key
+    BK_SKIP.forEach(k=>{if(old['ml.'+k]!=null)next['ml.'+k]=old['ml.'+k]});next['ml.bk']=JSON.stringify(Date.now());
+    put(next);
+  }catch(e){try{put(old)}catch(e2){}toast('Сэргээж чадсангүй — утасны зай хүрэлцэхгүй байна. Өмнөх ахиц хэвээр үлдлээ.');return}
+  location.reload();
+};
 $('resetLang').onclick=()=>{if(!confirm(`${LANGS[lang].n} хэлний бүх ахиц устах уу?`))return;store.set('srs.'+lang,{});store.set('meta.'+lang,{day:0,newToday:0});queue=[];toast('Тэглэлээ.')};
 
 applyTheme();renderLangs();
@@ -2031,6 +2071,7 @@ applyTheme();renderLangs();
  if(!cfg.setup||ro==='first')openProfile(true);else if(ro==='edit')openProfile(false)}
 go(cfg.setup?'cards':'me');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage.persist().catch(()=>{})}catch(e){}        // ask the browser not to clear the app's data on its own
 bellCount();
 // opened from a notification → straight to the plan
 if(new URLSearchParams(location.search).has('n')){history.replaceState(null,'',location.pathname);if(cfg.setup)openBell()}
