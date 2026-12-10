@@ -192,6 +192,27 @@ h2,h3{letter-spacing:-.01em}
 .strip{display:flex;gap:6px;overflow-x:auto;padding:4px 0;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}
 .stp{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;font-size:11px;color:var(--mute);flex:none}
 .stripbtn{cursor:pointer}
+/* themes (🎨 Дизайнерын булан → Загвар) */
+body[data-bg=theme]{background:linear-gradient(180deg,var(--accbg) 0,var(--bg) 420px) no-repeat,var(--bg);isolation:isolate}
+body[data-bg=theme]::before{content:"";position:fixed;left:0;right:0;top:0;bottom:0;z-index:-1;pointer-events:none}
+:root{--snow:#b9c7e6}:root[data-mode=dark]{--snow:#fff}@media(prefers-color-scheme:dark){:root:not([data-mode=light]){--snow:#fff}}
+:root[data-theme=newyear] body[data-bg=theme]::before{top:-120px;background:radial-gradient(circle,var(--snow) 0 2px,transparent 2.6px) 0 0/60px 60px,radial-gradient(circle,var(--snow) 0 1.3px,transparent 2px) 30px 20px/40px 40px;opacity:.85}
+@media(prefers-reduced-motion:no-preference){:root[data-theme=newyear] body[data-bg=theme]::before{animation:snow 10s linear infinite}@keyframes snow{to{transform:translateY(120px)}}}
+:root[data-theme=volley] body[data-bg=theme]::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130'%3E%3Cg fill='none' stroke='%23b45309' stroke-opacity='.2' stroke-width='2'%3E%3Ccircle cx='34' cy='34' r='16'/%3E%3Cpath d='M34 18c-6 7-6 15 0 16M34 34c8 2 13-1 15-7M34 34c-2 8-8 12-15 11'/%3E%3Ccircle cx='100' cy='98' r='11'/%3E%3Cpath d='M100 87c-4 5-4 10 0 11M100 98c5 1 9-1 10-5M100 98c-1 5-5 8-10 8'/%3E%3C/g%3E%3C/svg%3E") 0 0/130px 130px}
+:root[data-theme=dance] body[data-bg=theme]::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23be185d' fill-opacity='.18'%3E%3Cpath d='M30 14l3 11 11 3-11 3-3 11-3-11-11-3 11-3z'/%3E%3Cpath d='M92 76l2 7 7 2-7 2-2 7-2-7-7-2 7-2z'/%3E%3Ccircle cx='86' cy='26' r='2.5'/%3E%3Ccircle cx='26' cy='96' r='2'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 120px}
+:root[data-theme=music] body[data-bg=theme]::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cg fill='%237c3aed' fill-opacity='.16'%3E%3Ccircle cx='24' cy='44' r='6'/%3E%3Crect x='27' y='16' width='3' height='28'/%3E%3Cpath d='M27 16l14 6v5l-14-6z'/%3E%3Ccircle cx='100' cy='110' r='5'/%3E%3Ccircle cx='118' cy='106' r='5'/%3E%3Cpath d='M102 84h3v26h-3zM120 80h3v26h-3zM102 84l21-4v5l-21 4z'/%3E%3C/g%3E%3C/svg%3E") 0 0/140px 140px}
+:root[data-theme=zombie][data-mode=dark]{--bg:#0e1409;--card:#172011;--line:#2a381e;--soft:#1f2a16;--ink:#e6f4cf;--mute:#a1b58c}
+:root[data-theme=zombie] body[data-bg=theme]::before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='70'%3E%3Cpath fill='%234d7c0f' fill-opacity='.6' d='M0 0h240v16c-9 0-11 7-13 18s-4 16-8 16-6-7-7-16-4-16-12-16-10 5-12 11-3 9-6 9-5-5-6-11-5-9-14-9-12 7-14 20-4 24-9 24-7-11-8-22-4-22-12-22-12 7-14 15-5 11-9 11-6-7-7-13-6-13-16-13-13 9-15 17-5 13-8 13-5-11-5-21z'/%3E%3C/svg%3E") 0 0/240px 70px repeat-x,radial-gradient(120% 40% at 50% 100%,rgba(101,163,13,.22),transparent 70%)}
+:root[data-theme=space][data-mode=dark]{--bg:#0a0f1e;--card:#131a2d;--line:#252f4b;--soft:#1a2238;--ink:#eef0ff;--mute:#a6aecb}
+:root[data-theme=space] body[data-bg=theme]::before{background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/53px 53px,radial-gradient(circle,rgba(255,255,255,.6) 0 1.4px,transparent 2px) 20px 31px/97px 97px,radial-gradient(circle,#c7d2fe 0 .8px,transparent 1.3px) 41px 9px/31px 31px}
+@media(prefers-reduced-motion:no-preference){:root[data-theme=space] body[data-bg=theme]::before{animation:twinkle 4s ease-in-out infinite alternate}@keyframes twinkle{from{opacity:.55}to{opacity:1}}}
+.thm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.thm button{border:2px solid transparent;border-radius:18px;padding:12px 14px;min-height:88px;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;font-weight:800;font-size:15px}.thm button span{font-size:28px;line-height:1.1}
+.thm button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--bg) inset}
+.nyb{border:0;color:#fff;background:linear-gradient(135deg,#14532d,#9f1239);display:flex;align-items:center;gap:12px}.nyb b{font:700 16px/1.3 var(--disp)}.nyb small{display:block;opacity:.9;font-size:13.5px;margin-top:2px}.nyb .btn{background:rgba(255,255,255,.16);border-color:transparent;color:#fff;min-height:40px;flex:none}
+/* 4-step welcome */
+.wstep{display:flex;align-items:center;gap:12px;margin-bottom:22px}.wstep .icon[disabled]{opacity:.35}.wstep>span{font-weight:800;color:var(--mute);font-size:14px;width:30px;text-align:right}
+.wbars{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.wbars i{height:6px;border-radius:3px;background:var(--line)}.wbars i.on{background:var(--acc)}
+#wel h2.wt{font:700 24px/1.25 var(--disp);margin:0}#wel .wt+.note{margin-top:8px}
 /* me */
 .wkd{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.wkd button{border:1px solid var(--line);background:var(--card);border-radius:16px;min-height:66px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;font-weight:800}.wkd small{font-size:12px;font-weight:700;color:var(--mute)}.wkd i{display:flex;gap:3px;height:6px}.wkd em{width:6px;height:6px;border-radius:3px}
 .wkd button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}.wkd button[aria-pressed=true] small{color:inherit;opacity:.8}
@@ -1402,9 +1423,19 @@ async function subSend(text){
 }
 
 /* ---------- 🌸 Me: profile, calendar, diary, AI friend/coach, designer corner ---------- */
-function thDef(){const mr=/марал/i.test(cfg.name||'');return {color:'lang',mode:'auto',bg:'grad',av:mr?'🦌':'🌸',app:cfg.name||'6 хэл',motto:mr?'Марал шиг уян, Од шиг гэрэлтэй ✨':'Өдөр бүр нэг алхам ✨',buddy:'Солонго'}}
+function thDef(){const mr=/марал/i.test(cfg.name||'');return {theme:'none',color:'lang',mode:'auto',bg:'grad',av:mr?'🦌':'🌸',app:cfg.name||'6 хэл',motto:mr?'Марал шиг уян, Од шиг гэрэлтэй ✨':'Өдөр бүр нэг алхам ✨',buddy:'Солонго'}}
 cfg.th=Object.assign({},thDef(),cfg.th||{});
 const PALETTE=[['lang','🌈','Хэл бүрийн өнгө'],['#ec4899','🌸','Сакура'],['#8b5cf6','💜','Лаванда'],['#0ea5e9','🌊','Далай'],['#f97316','🍑','Тоор'],['#10b981','🌿','Мятн'],['#e11d48','🍓','Гүзээлзгэнэ'],['#6366f1','🌌','Галактик'],['#0f766e','🦚','Тогос']];
+// presets: [key, icon, name, settings, preview background, preview text]
+const THEMES=[['none','🌈','Энгийн',{color:'lang',mode:'auto',bg:'grad'},'linear-gradient(135deg,#fbf7f4,#e9defa)','#2a1b3d'],
+  ['newyear','🎄','Шинэ жил',{color:'#c2263d',mode:'auto',bg:'theme',av:'⛄'},'linear-gradient(135deg,#14532d,#9f1239)','#fff'],
+  ['volley','🏐','Волейбол',{color:'#b45309',mode:'auto',bg:'theme',av:'🏐'},'linear-gradient(135deg,#fde68a,#93c5fd)','#2a1b3d'],
+  ['dance','💃','Бүжиг',{color:'#be185d',mode:'auto',bg:'theme',av:'💃'},'linear-gradient(135deg,#fbcfe8,#c4b5fd)','#2a1b3d'],
+  ['music','🎵','Хөгжим',{color:'#7c3aed',mode:'auto',bg:'theme',av:'🎧'},'linear-gradient(135deg,#ddd6fe,#a5f3fc)','#2a1b3d'],
+  ['zombie','🧟','Зомби',{color:'#4d7c0f',mode:'dark',bg:'theme',av:'🧟'},'linear-gradient(135deg,#0e1409,#3f6212)','#d9f99d'],
+  ['space','🚀','Сансар',{color:'#6366f1',mode:'dark',bg:'theme',av:'🚀'},'linear-gradient(135deg,#0a0f1e,#4c1d95)','#e0e7ff']];
+const themeVals=k=>{const t=THEMES.find(x=>x[0]===k)||THEMES[0];return Object.assign({theme:t[0],av:t[0]==='none'?thDef().av:cfg.th.av},t[3])};
+const themeGrid=(cur,attr)=>`<div class="thm">${THEMES.map(([k,i,n,,bg,fg])=>`<button ${attr}="${k}" aria-pressed="${cur===k}" style="background:${bg};color:${fg}"><span>${i}</span>${n}</button>`).join('')}</div>`;
 const AVATARS=['🦌','⭐','🌟','🏐','💃','🎵','🎧','🦋','🌸','🐰','🐱','🦊','🐼','🌙','🍓','👑','🎀','🌈'];
 const CATS=[['volley','🏐','Волейбол','#f59e0b'],['dance','💃','Бүжиг','#ec4899'],['music','🎵','Хөгжим','#8b5cf6'],['study','📚','Хичээл','#2563eb'],['exam','📝','Шалгалт','#dc2626'],['bday','🎂','Төрсөн өдөр','#f97316'],['other','⭐','Бусад','#10b981']];
 const MOODS=[['😄','Гоё'],['🙂','Зүгээр'],['😐','Энгийн'],['😴','Ядарсан'],['😢','Гунигтай'],['😠','Уурласан']];
@@ -1430,7 +1461,7 @@ const evOn=ds=>cal().filter(e=>e.d===ds||(e.wk&&e.d<=ds&&pd(e.d).getDay()===pd(d
 const catOf=k=>CATS.find(c=>c[0]===k)||CATS[6];
 const hashPin=p=>{let h=5381;for(const c of 'ml'+p)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
 function applyTheme(){
-  const r=document.documentElement;r.dataset.mode=cfg.th.mode;document.body.dataset.bg=cfg.th.bg;
+  const r=document.documentElement;r.dataset.mode=cfg.th.mode;r.dataset.theme=cfg.th.theme||'none';document.body.dataset.bg=cfg.th.bg==='theme'&&(cfg.th.theme||'none')==='none'?'grad':cfg.th.bg;
   document.title=tx(`${cfg.th.app} · ${ORDER.length} хэл`);$('av').textContent=cfg.th.av;setAccent();
   document.querySelector('meta[name=apple-mobile-web-app-title]').content=cfg.th.app;
 }
@@ -1468,7 +1499,7 @@ function homeCycle(){
 function meHome(box){
   const st=stats(),td=ymd(new Date()),evs=evOn(td),dy=diary()[td];
   const q=MOTIV[today()%MOTIV.length];
-  box.innerHTML=`${homePlan()}
+  box.innerHTML=`${homeNY()}${homePlan()}
    <div class="card pop"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">📅 ${esc(mnDate(td))}</h3><button class="btn ghost" data-mv2="cal" style="min-height:36px">＋ Нэмэх</button></div>
     ${evs.length?evs.map(e=>{const c=catOf(e.cat);return `<div class="ev"><span class="evdot" style="background:${c[3]}"></span><b>${esc(e.t||'')}</b> ${c[1]} ${esc(e.title)}</div>`}).join(''):'<p class="note">Өнөөдөр хуваарь алга. Волейбол, бүжгийн цагаа 📅 Хуанлид нэмээрэй.</p>'}</div>
    ${homeSchool(td)}
@@ -1480,6 +1511,13 @@ function meHome(box){
    <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">🏅 Шагнал</h3><div class="badges">${badges(st).map(([i,n,ok])=>`<div class="bdg ${ok?'on':''}"><span>${i}</span><small>${n}</small></div>`).join('')}</div></div>
    <p class="credit">${esc(cfg.th.av)} <b>${esc(cfg.th.app)}</b> · Дизайн: ${esc(cfg.name)} · Хөгжүүлэлт: <b>NODERA</b> × Claude</p>`;
 }
+// New Year theme: count down to 1 January, then wish a happy new year for the first two weeks
+function homeNY(){
+  if(cfg.th.theme!=='newyear')return '';
+  const n=new Date(),y=n.getMonth()===0&&n.getDate()<=14,d=Math.ceil((new Date(n.getFullYear()+1,0,1)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
+  return `<div class="card nyb pop" style="margin-bottom:10px"><span style="font-size:34px">${y?'🎉':'🎄'}</span><span style="flex:1">${y?`<b>Шинэ оны мэнд!</b><small>Энэ жилийн зорилгоо тавьсан уу?</small>`:`<b>Шинэ он хүртэл ${d} хоног</b><small>Энэ жилээ юугаар дүгнэх вэ?</small>`}</span><button class="btn" id="nyGoal">Зорилго</button></div>`;
+}
+document.addEventListener('click',e=>{if(e.target.closest('#nyGoal')){frMode='goal';store.set('frMode',frMode);meView='friend';store.set('meView',meView);go('me');window.scrollTo({top:0})}});
 /* free time: her week of clubs, then the coaches */
 let freeDay=null;
 const HOBBY=['volley','dance','music','bday','other'];
@@ -1626,9 +1664,10 @@ function meDesign(box){
    <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">🌐 Апп-ын хэл</h3><div class="seg uil" translate="no">${UIL.map(([k,fl,n])=>`<button data-pu="${k}" aria-pressed="${cfg.ui===k}">${fl} ${n}</button>`).join('')}</div><p class="note">Апп-аа сурч байгаа хэлээрээ хэрэглэвэл өдөр бүр давтлага болно. ${esc(cfg.th.buddy)} ч тэр хэлээр ярина.</p>
     <button class="btn" id="tProf" style="width:100%;margin-top:6px">👤 Профайл: нэр, анги, сонирхол, хэлнүүд</button>
     <button class="btn" id="tSet" style="width:100%;margin-top:8px">⚙ Тохиргоо</button></div>
+   <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">Загвар</h3>${themeGrid(T.theme||'none','data-pt')}<p class="note" style="margin-bottom:0">Загвар сонгоход өнгө, дэвсгэр, аватар хамт солигдоно. Доороос тус тусад нь ч өөрчилж болно.</p></div>
    <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">Өнгө</h3><div class="pal">${PALETTE.map(([c,i,n])=>`<button data-pc="${c}" aria-pressed="${T.color===c}" style="--pc:${c==='lang'?'conic-gradient(#2563eb,#dc2626,#4f46e5,#db2777,#d97706,#be123c,#2563eb)':c}"><span></span><small>${i} ${n}</small></button>`).join('')}</div></div>
    <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">Гэрэл / Харанхуй</h3><div class="seg">${[['auto','🌗 Автомат'],['light','☀️ Гэрэлтэй'],['dark','🌙 Харанхуй']].map(([k,n])=>`<button data-pm="${k}" aria-pressed="${T.mode===k}">${n}</button>`).join('')}</div>
-    <h3 style="margin:14px 0 8px">Арын дэвсгэр</h3><div class="seg">${[['plain','⬜ Энгийн'],['grad','🌅 Градиент'],['dots','✨ Одод']].map(([k,n])=>`<button data-pb="${k}" aria-pressed="${T.bg===k}">${n}</button>`).join('')}</div></div>
+    <h3 style="margin:14px 0 8px">Арын дэвсгэр</h3><div class="seg">${[['plain','⬜ Энгийн'],['grad','🌅 Градиент'],['dots','✨ Одод'],...((T.theme||'none')!=='none'?[['theme','🎨 Загвар']]:[])].map(([k,n])=>`<button data-pb="${k}" aria-pressed="${T.bg===k}">${n}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:10px"><h3 style="margin:0 0 8px">Аватар</h3><div class="avs">${AVATARS.map(a=>`<button data-pa="${a}" aria-pressed="${T.av===a}">${a}</button>`).join('')}</div></div>
    <div class="card" style="margin-top:10px"><h3 style="margin:0 0 6px">Аппын нэр</h3><input class="field" id="tApp" maxlength="24" value="${esc(T.app)}">
     <h3 style="margin:14px 0 6px">Миний уриа</h3><input class="field" id="tMotto" maxlength="60" value="${esc(T.motto)}">
@@ -1637,6 +1676,7 @@ function meDesign(box){
     <button class="btn ghost" id="tReset" style="width:100%;margin-top:8px">↺ Анхны загвар</button></div>
    <p class="credit">${esc(T.av)} <b>${esc(T.app)}</b> · Дизайн: ${esc(cfg.name)} · Хөгжүүлэлт: <b>NODERA</b> × Claude</p>`;
   const set=(k,v)=>{cfg.th[k]=v;saveCfg();applyTheme();renderMe()};
+  box.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{Object.assign(cfg.th,themeVals(b.dataset.pt));saveCfg();applyTheme();renderMe()});
   box.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>set('color',b.dataset.pc));
   box.querySelectorAll('[data-pm]').forEach(b=>b.onclick=()=>set('mode',b.dataset.pm));
   box.querySelectorAll('[data-pb]').forEach(b=>b.onclick=()=>set('bg',b.dataset.pb));
@@ -1651,9 +1691,30 @@ function meDesign(box){
 const INTS=[['volley','🏐','Волейбол'],['dance','💃','Бүжиг'],['music','🎵','Хөгжим'],['sing','🎤','Дуулах'],['art','🎨','Зураг'],['sport','⚽','Спорт'],['read','📚','Ном унших'],['video','🎬','Бичлэг хийх'],['game','🎮','Тоглоом'],['cook','🍳','Хоол хийх'],['pets','🐾','Амьтан'],['sci','🔬','Шинжлэх ухаан']];
 if(cfg.setup&&cfg.name==='Марал-Од'&&!cfg.ints){cfg.ints=['volley','dance','music'];cfg.dream=cfg.dream||'орчуулагч';saveCfg()}
 function openProfile(first){
-  const f={name:cfg.name||'',grade:gradeN(),ints:(cfg.ints||[]).slice(),dream:cfg.dream||'',langs:ORDER_ALL.filter(k=>(cfg.langs||ORDER_ALL).includes(k)),lv:Object.assign({},cfg.lv),ui:cfg.ui||'mn'};
-  const keep=()=>{if($('wName')){f.name=$('wName').value.trim();f.dream=$('wDream').value.trim()}};
+  const f={name:cfg.name||'',grade:gradeN(),ints:(cfg.ints||[]).slice(),dream:cfg.dream||'',langs:ORDER_ALL.filter(k=>(cfg.langs||ORDER_ALL).includes(k)),lv:Object.assign({},cfg.lv),ui:cfg.ui||'mn',step:0,theme:'none'};
+  const keep=()=>{if($('wName'))f.name=$('wName').value.trim();if($('wDream'))f.dream=$('wDream').value.trim()};
+  const uiSeg=()=>`<div class="seg uil" translate="no">${UIL.map(([k,fl,n])=>`<button data-wu="${k}" aria-pressed="${f.ui===k}">${fl} ${n}</button>`).join('')}</div>`;
+  const gradeSeg=()=>`<div class="seg g6">${Array.from({length:12},(_,i)=>`<button data-wg="${i+1}" aria-pressed="${f.grade===i+1}">${i+1}</button>`).join('')}</div>`;
+  const intChips=()=>`<div class="modes wrapm">${INTS.map(([k,i,n])=>`<button class="chip" data-wi="${k}" aria-pressed="${f.ints.includes(k)}">${i} ${n}</button>`).join('')}</div>`;
+  const langRows=()=>ORDER_ALL.map(k=>{const v=f.langs.includes(k)?(f.lv[k]||(k==='en'?'mid':'beg')):'off';return `<div class="lvr"><span>${LANGS[k].f} ${LANGS[k].n}</span><div class="seg">${[['off','—'],['beg','Эхлэгч'],['mid','Дунд'],['adv','Ахисан']].map(([x,n])=>`<button data-wl="${k}:${x}" aria-pressed="${v===x}">${n}</button>`).join('')}</div></div>`}).join('');
+  // first run: one short question per screen
+  const drawStep=()=>{
+    const S=f.step,next=`<button class="btn pri" id="${S<3?'wNext':'wGo'}" style="width:100%;margin-top:22px;min-height:56px;font-size:18px">${S<3?'Үргэлжлүүлэх':'Эхлэх ✨'}</button>`;
+    const head=`<div class="wstep"><button class="icon" id="wBack" aria-label="Буцах" ${S?'':'disabled'}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><div class="wbars">${[0,1,2,3].map(i=>`<i class="${i<=S?'on':''}"></i>`).join('')}</div><span>${S+1}/4</span></div>`;
+    $('welBox').innerHTML=head+[
+      ()=>`<h2 class="wt">Сайн уу! Чамайг хэн гэдэг вэ?</h2><p class="note">Хэл сурах, хичээл, хуанли, тэмдэглэл — бүгд чиний өөрийнх болно.</p>
+        <h3>Нэр</h3><input type="text" id="wName" maxlength="24" autocomplete="off" value="${esc(f.name)}" placeholder="Нэрээ бичээрэй">
+        <h3>Хэддүгээр анги?</h3>${gradeSeg()}<h3>🌐 Апп-ын хэл</h3>${uiSeg()}${next}
+        <button class="btn ghost" id="wSync" style="width:100%;margin-top:10px">☁️ Өмнө нь ашиглаж байсан уу? Сэргээх кодоороо өгөгдлөө татаарай</button>`,
+      ()=>`<h2 class="wt">Ямар хэл сурах вэ?</h2><p class="note">Хэлээ сонгоод түвшнээ дар. «—» гэвэл тэр хэл апп-д харагдахгүй. Дараа нь хүссэн үедээ өөрчилж болно.</p>${langRows()}${next}`,
+      ()=>`<h2 class="wt">Юунд дуртай вэ?</h2><p class="note">AI багш, найз чинь эдгээр сэдвээр ярьж, жишээ өгүүлбэрээ үүнээс авна.</p>${intChips()}
+        <h3>Ирээдүйд хэн болох вэ?</h3><input type="text" id="wDream" maxlength="40" value="${esc(f.dream)}" placeholder="ж.нь орчуулагч, эмч, дизайнер…">${next}`,
+      ()=>`<h2 class="wt">Загвараа сонго</h2><p class="note">Апп ямар харагдахыг чи шийднэ. Дараа нь 🎨 Дизайнерын буланд сольж болно.</p>${themeGrid(f.theme,'data-wt')}${next}`
+    ][S]();
+    $('wel').scrollTop=0;
+  };
   const draw=()=>{
+    if(first)return drawStep();
     $('welBox').innerHTML=`<div style="text-align:center"><div style="font-size:54px">${first?'🌸':esc(cfg.th.av)}</div><h2 style="margin:4px 0">${first?'Сайн уу! Энэ апп хэнийх вэ?':'👤 Миний профайл'}</h2>${first?'<p class="note">Хэл сурах, хичээл, хуанли, тэмдэглэл — бүгд чиний өөрийнх болно.</p><button class="btn ghost" id="wSync">☁️ Өмнө нь ашиглаж байсан уу? Сэргээх кодоороо өгөгдлөө татаарай</button>':''}</div>
     <h3>🌐 Апп-ын хэл</h3><div class="seg uil" translate="no">${UIL.map(([k,fl,n])=>`<button data-wu="${k}" aria-pressed="${f.ui===k}">${fl} ${n}</button>`).join('')}</div>
     <h3>Нэр</h3><input type="text" id="wName" maxlength="24" autocomplete="off" value="${esc(f.name)}" placeholder="Нэрээ бичээрэй">
@@ -1671,14 +1732,21 @@ function openProfile(first){
     if(t.dataset.wg)f.grade=+t.dataset.wg;
     if(t.dataset.wi){const k=t.dataset.wi;f.ints=f.ints.includes(k)?f.ints.filter(x=>x!==k):[...f.ints,k]}
     if(t.dataset.wl){const [k,x]=t.dataset.wl.split(':');if(x==='off')f.langs=f.langs.filter(y=>y!==k);else{if(!f.langs.includes(k))f.langs.push(k);f.lv[k]=x}}
+    if(t.dataset.wt){f.theme=t.dataset.wt;Object.assign(cfg.th,themeVals(f.theme));applyTheme()}           // preview; saved with «Эхлэх»
+    if(t.id==='wBack'){if(f.step)f.step--}
+    if(t.id==='wNext'){
+      if(f.step===0&&!f.name){toast('Нэрээ бичээрэй 🙂');$('wName').focus();return}
+      if(f.step===1&&!f.langs.length){toast('Дор хаяж нэг хэл сонгоорой.');return}
+      f.step++}
     if(t.id==='wSync'){csJoinCode();return}
     if(t.id==='wX'){$('wel').classList.remove('on');return}
     if(t.id==='wGo'){
-      if(!f.name){toast('Нэрээ бичээрэй 🙂');$('wName').focus();return}
+      if(!f.name){toast('Нэрээ бичээрэй 🙂');if($('wName'))$('wName').focus();return}
       if(!f.langs.length){toast('Дор хаяж нэг хэл сонгоорой.');return}
       const was=cfg.name;
       Object.assign(cfg,{name:f.name,grade:f.grade,ints:f.ints,dream:f.dream,langs:ORDER_ALL.filter(k=>f.langs.includes(k)),lv:f.lv,setup:1});
       if(first||!cfg.th.app||cfg.th.app===was){const d=thDef();cfg.th=first?d:Object.assign(cfg.th,{app:d.app})}
+      if(first&&f.theme!=='none')Object.assign(cfg.th,themeVals(f.theme));
       if(first&&/марал/i.test(f.name)&&!cfg.about)cfg.about=MARAL_ABOUT;
       syncProfile();if(!ORDER.includes(lang)){lang=ORDER[0];store.set('lang',lang)}
       saveCfg();applyTheme();renderLangs();$('wel').classList.remove('on');
