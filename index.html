@@ -116,12 +116,17 @@ section[hidden]{display:none}
 .wl .w{font-weight:700}
 .wl .x{flex:1}
 .wl .spk{min-width:40px;min-height:40px;font-size:16px}
+/* 🔔 plan */
+#openBell{position:relative;font-size:20px}#bellN{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;border-radius:10px;background:#dc2626;color:#fff;font:700 12px/20px var(--sans);text-align:center;padding:0 5px}
+.pl{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line)}.pl:first-child{border-top:0;padding-top:0}.pl:last-child{padding-bottom:0}.pl .pt{width:46px;flex:none;font-variant-numeric:tabular-nums}
+.pl .ph{font-weight:700}.pl .pb{color:var(--mute);font-size:14px;margin-top:2px}.pl.ok,.pl.past{opacity:.55}.pl.due .pt{color:var(--acc)}.pl.sm{padding:8px 0}.pl.sm .ph{font-weight:500}
+.wks{display:flex;gap:8px}.wk{flex:1;text-align:center}.wk b{display:block;font-size:22px}.wk span{font-size:13px;color:var(--mute)}
 /* overlays */
-#set{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none;padding:calc(16px + env(safe-area-inset-top)) 0 40px}
-#set.on{display:block}
-#set h2{margin:6px 0 14px}
-#set h3{font-size:15px;margin:22px 0 8px}
-#set input[type=time],#set input[type=date]{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:16px var(--sans);background:var(--card);color:var(--ink)}
+#set,#bell{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none;padding:calc(16px + env(safe-area-inset-top)) 0 40px}
+#set.on,#bell.on{display:block}
+#set h2,#bell h2{margin:6px 0 14px}
+#set h3,#bell h3{font-size:15px;margin:22px 0 8px}
+#set input[type=time],#set input[type=date],#bell input[type=time]{min-height:44px;border:1px solid var(--line);border-radius:12px;padding:0 10px;font:16px var(--sans);background:var(--card);color:var(--ink)}
 #set input[type=text],#set input[type=password]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:16px var(--sans);background:var(--card);color:var(--ink)}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;font-weight:600}
@@ -223,6 +228,7 @@ section[hidden]{display:none}
       <button class="av" id="av" aria-label="Миний хуудас">🦌</button>
       <div class="hi"><h1 id="hello">Сайн уу!</h1><p id="sub">Өнөөдөр бас нэг алхам</p></div>
       <span class="pill" id="streak" title="Өдөр тасралтгүй">🔥 0</span>
+      <button class="icon" id="openBell" aria-label="Төлөвлөгөө, сануулга">🔔<i id="bellN" hidden></i></button>
       <button class="icon" id="openSet" aria-label="Тохиргоо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
     <div class="langs" id="langs" role="group" aria-label="Хэл"></div>
@@ -339,6 +345,8 @@ section[hidden]{display:none}
 
   <p class="credit" id="credit3"></p>
 </div></div>
+
+<div id="bell" role="dialog" aria-modal="true" aria-label="Төлөвлөгөө, сануулга"><div class="wrap" id="bellBox"></div></div>
 
 <div id="wel" role="dialog" aria-modal="true" aria-label="Профайл"><div class="wrap" id="welBox"></div></div>
 
@@ -484,8 +492,9 @@ const saveSrs=(l,S)=>store.set('srs.'+l,S);
 function meta(l){const m=store.get('meta.'+l,{day:0,newToday:0});if(m.day!==today()){m.day=today();m.newToday=0}return m}
 
 /* ---------- streak ---------- */
-function bump(){
+function bump(l){
   const t=today(),s=store.get('streak',{last:0,n:0});
+  if(l&&store.get('lp',0)!==t)store.set('lp',t);                    // language practice done today (for the 🔔 plan)
   if(s.last!==t){s.n=s.last===t-1?s.n+1:1;s.last=t;store.set('streak',s);if(s.n>store.get('bestStreak',0))store.set('bestStreak',s.n)}
   const c=store.get('done',{day:0,n:0});if(c.day!==t){c.day=t;c.n=0}c.n++;store.set('done',c);
   renderTop();
@@ -532,7 +541,7 @@ function grade(g){
   else{st.i=nextIv(st,g);st.e=Math.min(3,Math.max(1.3,st.e+(g===1?-.15:g===3?.15:0)));st.r++;st.d=today()+st.i}
   S[c.w]=st;saveSrs(lang,S);
   if(isNew){const m=meta(lang);m.newToday++;store.set('meta.'+lang,m)}
-  bump();qi++;revealed=false;renderCard();
+  bump(1);qi++;revealed=false;renderCard();
 }
 function exBlock(c){
   return `<div class="ex"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="grow"><div class="t" lang="${lang}">${esc(c.ex)}</div>${cfg.rd&&c.exr?`<div class="r">${esc(c.exr)}</div>`:''}<div class="m">${esc(c.exmn)}</div></div><button class="spk" data-say="ex" aria-label="Жишээг унших">🔊</button></div></div>`;
@@ -627,7 +636,7 @@ async function renderSay(){
         const s=sim(t,c,sayKind),pct=Math.round(s*100);
         const [cls,msg]=s>=.85?['ok','🎉 Гайхалтай!']:s>=.6?['mid','👍 Ойрхон! Дахиад нэг удаа']:['bad','🔁 Дахиад сонсоод оролдоорой'];
         $('sRes').innerHTML=`<div class="score ${cls}">${msg} · ${pct}%</div><div class="muted" style="font-size:14px">Сонссон: <span lang="${lang}">${esc(t)}</span></div>`;
-        if(s>=.85)bump();
+        if(s>=.85)bump(1);
       }});
   };
 }
@@ -648,7 +657,7 @@ function renderQuiz(){
     <p class="note" style="margin-top:12px">Оноо: ${qScore.ok}/${qScore.n}</p>
   </div>${picked?'<button class="btn pri" id="qNext" style="width:100%;margin-top:12px">Дараах →</button>':''}`;
   $('qPlay').onclick=()=>speak(c.w,lang);$('qSlow').onclick=()=>speak(c.w,lang,true);
-  box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.o];quiz.picked=o;qScore.n++;if(o===c){qScore.ok++;bump()}renderQuiz();speak(c.w,lang)});
+  box.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=opts[+b.dataset.o];quiz.picked=o;qScore.n++;if(o===c){qScore.ok++;bump(1)}renderQuiz();speak(c.w,lang)});
   if($('qNext'))$('qNext').onclick=()=>{quiz=null;renderQuiz()};
   if(!picked)setTimeout(()=>speak(c.w,lang),250);
 }
@@ -744,7 +753,7 @@ async function send(text,hidden){
     const fin=await st.finalMessage();
     if(fin.stop_reason==='refusal')throw Object.assign(new Error('refusal'),{code:'refusal'});
     const out=fin.content.filter(b=>b.type==='text').map(b=>b.text).join('').trim();
-    msgs.push({role:'assistant',content:out});store.set(k,msgs.slice(-60));bump();
+    msgs.push({role:'assistant',content:out});store.set(k,msgs.slice(-60));bump(1);
     renderChat();
     if(cfg.auto&&!MNM())speak(splitReply(out)[0],lang);
   }catch(e){
@@ -967,7 +976,7 @@ function renderQuizG(t,les){
    ${cfg.key?`<button class="btn" id="gNewQ" style="width:100%;margin-top:10px">🔄 Шинэ дасгал</button>`:''}</div>`;
   qb.querySelectorAll('[data-qi]').forEach(b=>b.onclick=()=>{
     const i=+b.dataset.qi,j=+b.dataset.qj;les.picks=les.picks||{};if(les.picks[i]!==undefined)return;les.picks[i]=j;store.set(lesKey(t[0]),les);
-    if(j===qz[i].answer)bump();
+    if(j===qz[i].answer)bump(1);
     if(Object.keys(les.picks).length===qz.length){const D=gramDone(),sc=qz.filter((q,k)=>les.picks[k]===q.answer).length,d=D[t[0]]||{best:0,n:qz.length};d.best=Math.max(d.best,sc);d.n=qz.length;d.at=today();D[t[0]]=d;store.set('gdone.'+lang,D)}
     const y=window.scrollY;renderQuizG(t,les);window.scrollTo({top:y});
   });
@@ -1196,7 +1205,7 @@ async function renderHzChar(HW,idx){
 function hzRecord(c,mode,mist){
   const P=hzProg(),p=P[c]||{n:0};p.n++;p.at=today();
   if(mode==='recall'){p.best=p.best===undefined?mist:Math.min(p.best,mist);if(mist<=2)p.m=1}else p.tr=1;
-  P[c]=p;store.set('hz',P);bump();
+  P[c]=p;store.set('hz',P);bump(1);
 }
 function startHz(HW,d,S,quiet){
   const c=hzChar,el=$('hzW'),msg=$('hzMsg'),ctl=$('hzCtl');if(!el)return;
@@ -1250,13 +1259,18 @@ let hwView=store.get('hwView','sub'),subj=store.get('subj','math'),subBusy=false
    Off in summer (June–August) and until the end date of a term break. */
 const clsCfg=()=>Object.assign({on:false,from:'08:00',to:'13:30',free:''},cfg.cls||{});
 const hm=x=>{const [h,n]=String(x||'').split(':').map(Number);return (h||0)*60+(n||0)},fmtT=m=>`${String(Math.floor(m/60)%24).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+const onBreak=d=>{const c=clsCfg(),mo=d.getMonth();return (mo>=5&&mo<=7)||!!(c.free&&ymd(d)<=c.free)};
+const isLesson=e=>e.t&&(e.cat==='exam'||(e.cat==='study'&&e.wk));
+// the school day itself: from the timetable, or the typed hours when no schedule is entered anywhere
+function schoolMain(d){
+  if(onBreak(d))return null;
+  const c=clsCfg(),T=store.get('tt',{}),day=d.getDay(),n=(T[day]||[]).length;
+  if(n)return [hm(c.from),hm(c.from)+n*40+(n-1)*5+(n>2?15:0)];
+  return day>=1&&day<=5&&!Object.values(T).some(a=>a&&a.length)&&!cal().some(isLesson)?[hm(c.from),hm(c.to)]:null;
+}
 function schoolBlocks(d=new Date()){
-  const c=clsCfg(),ds=ymd(d),day=d.getDay(),mo=d.getMonth();
-  if((mo>=5&&mo<=7)||(c.free&&ds<=c.free))return[];
-  const T=store.get('tt',{}),n=(T[day]||[]).length,isLesson=e=>e.t&&(e.cat==='exam'||(e.cat==='study'&&e.wk));
-  const B=evOn(ds).filter(isLesson).map(e=>[hm(e.t),hm(e.t)+45]);
-  if(n)B.push([hm(c.from),hm(c.from)+n*40+(n-1)*5+(n>2?15:0)]);
-  else if(day>=1&&day<=5&&!Object.values(T).some(a=>a&&a.length)&&!cal().some(isLesson))B.push([hm(c.from),hm(c.to)]);
+  if(onBreak(d))return[];
+  const M=schoolMain(d),B=evOn(ymd(d)).filter(isLesson).map(e=>[hm(e.t),hm(e.t)+45]);if(M)B.push(M);
   const out=[];B.sort((a,b)=>a[0]-b[0]).forEach(b=>{const l=out[out.length-1];if(l&&b[0]<=l[1]+20)l[1]=Math.max(l[1],b[1]);else out.push(b)});   // back-to-back lessons are one block
   return out;
 }
@@ -1432,6 +1446,7 @@ function meHome(box){
   const q=MOTIV[today()%MOTIV.length];
   box.innerHTML=`<div class="prof pop"><div class="pav">${esc(cfg.th.av)}</div><div class="pinfo"><small>${esc(cfg.th.app)}</small><h2>${esc(cfg.name)}</h2><p>${esc(cfg.th.motto)}</p></div></div>
    <div class="stat4"><div><b>🔥 ${st.streak}</b><span>өдөр</span></div><div><b>📚 ${st.learned}</b><span>үг</span></div><div><b>✍️ ${st.hz}</b><span>ханз</span></div><div><b>📖 ${st.gram}</b><span>дүрэм</span></div></div>
+   ${homePlan()}
    <div class="card quote"><div class="muted" style="font-size:13px">✨ Өнөөдрийн урам</div><div style="font-size:18px;font-weight:700;margin-top:4px">${esc(q)}</div></div>
    <div class="card" style="margin-top:10px"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">📅 ${esc(mnDate(td))}</h3><button class="btn ghost" data-mv2="cal" style="min-height:36px">＋ Нэмэх</button></div>
     ${evs.length?evs.map(e=>{const c=catOf(e.cat);return `<div class="ev"><span class="evdot" style="background:${c[3]}"></span><b>${esc(e.t||'')}</b> ${c[1]} ${esc(e.title)}</div>`}).join(''):'<p class="note">Өнөөдөр хуваарь алга. Волейбол, бүжгийн цагаа 📅 Хуанлид нэмээрэй.</p>'}</div>
@@ -1442,6 +1457,7 @@ function meHome(box){
    <p class="credit">${esc(cfg.th.av)} <b>${esc(cfg.th.app)}</b> · Дизайн: ${esc(cfg.name)} · Хөгжүүлэлт: <b>NODERA</b> × Claude</p>`;
 }
 $('meBox').addEventListener('click',e=>{
+  if(e.target.closest('[data-bell]')){openBell();return}
   const v=e.target.closest('[data-mv2]');if(v){meView=v.dataset.mv2;store.set('meView',meView);if(meView==='cal'){calSel=ymd(new Date());evForm=true}renderMe();window.scrollTo({top:0});return}
   const qm=e.target.closest('[data-qm]');if(qm){const D=diary(),td=ymd(new Date());D[td]=Object.assign({text:'',good:''},D[td],{mood:qm.dataset.qm});store.set('diary',D);bump();renderMe();toast(`${qm.dataset.qm} Тэмдэглэлд хадгаллаа`,1800)}
 });
@@ -1699,6 +1715,200 @@ function ttEditor(box){
 }
 
 /* ---------- 🌙 cycle: private period tracker (stays on this phone, never sent to AI) ---------- */
+/* ---------- daily plan and reminders (🔔) ----------
+   The day's steps are worked out from what is already entered — timetable, calendar, the lesson log, word practice — plus four
+   times she sets herself (homework, words, packing for tomorrow, bedtime). Every step is a reminder with a time and a reason;
+   a step she has finished drops out. The list is shown under 🔔, and once phone notifications are on, the coming two weeks are
+   sent ahead to the push relay (push.json → url, see push/), which delivers each one at its minute while the app is closed.
+   Nothing is timed inside a lesson or after bedtime. */
+const ntCfg=()=>Object.assign({on:true,hw:'16:30',lang:'19:00',eve:'20:30',bed:'22:00',off:{}},cfg.nt||{});
+const NT_KINDS=[['am','☀️ Өглөө'],['log','📝 Тэмдэглэх'],['hw','📚 Даалгавар'],['lang','🃏 Үг'],['ev','📅 Хуваарь'],['eve','🎒 Бэлтгэл'],['bed','🌙 Унтах']];
+const NT_TIMES=[['hw','📚 Даалгавар хийх цаг'],['lang','🃏 Үг давтах цаг'],['eve','🎒 Маргаашийн бэлтгэл'],['bed','🌙 Унтах цаг']];
+const HW_TIP=['Утсаа дуугүй болгоод хорин таван минут төвлөр, дараа нь таван минут амар.','Хамгийн хэцүүгээс нь эхэл — дараагийнх нь амархан санагдана.','Одоо хийвэл орой чөлөөтэй, маргааш ангидаа тайван сууна.'];
+const HW_WHY=['Хойшлуулах тусам маргаашийнхтай давхцаж хэцүү болно. Ердөө арван минут эхлээд үз.','Даалгавраа хийгээгүй очвол шинэ сэдвийг ойлгоход хэцүү болдог. Одоо эхэлье.'];
+const EV_WHY={exam:'Үзэг, харандаа, хэрэгтэй зүйлээ шалгаад тайван ороорой.',study:'Дэвтэр, даалгавраа аваад цагтаа гараарай — хоцорвол эхний тайлбарыг алдана.',volley:'Хувцас, гутал, усаа бэлдээд цагтаа гараарай — хоцорвол бэлтгэл дутуу эхэлнэ.',dance:'Хувцас, гутал, усаа бэлдээд цагтаа гараарай — хоцорвол бэлтгэл дутуу эхэлнэ.',music:'Хөгжим, нотоо аваад цагтаа гараарай — хоцорвол бэлтгэл дутуу эхэлнэ.'};
+const PLAN_GO={school:'📝 Тэмдэглэх',cards:'🃏 Давтах',cal:'📅 Харах',home:'Нээх'},PLAN_OK={hw:'Хийлээ ✓',eve:'Бэлдлээ ✓'};
+const addDays=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+function planDay(d){
+  const c=ntCfg(),ds=ymd(d),isToday=ds===ymd(new Date()),dn=Math.round(addDays(d,0)/864e5),M=schoolMain(d),B=schoolBlocks(d),L=M?ttOn(ds):[],evs=evOn(ds);
+  const tm=addDays(d,1),tM=schoolMain(tm),tL=tM?ttOn(ymd(tm)):[],S=sch()[ds]||{},chk=store.get('plan',{})[ds]||{};
+  const open=L.filter(s=>!S[s]||!S[s].hw||S[s].hw==='todo'),late=[...new Set(hwTodo(ds).map(x=>x[1]))];
+  const nm=a=>a.map(x=>tx(x)).join(', '),evTxt=a=>a.map(e=>`${e.t?e.t+' ':''}${catOf(e.cat)[1]} ${e.title}`).join(', ');
+  const out=[],bed=hm(c.bed),lo=390;
+  const free=m=>{for(const b of B)if(m>=b[0]-5&&m<b[1])m=b[1]+5;return m};                    // nothing rings during a lesson
+  const add=(k,m,title,body,to,done,id)=>{if(c.off[k])return;m=free(Math.max(lo,Math.round(m)));if(m>bed&&k!=='bed')return;out.push({k,id:id||k,m,title,body,to,done})};
+  // ☀️ morning: what the day holds
+  const timed=evs.filter(e=>e.t),exams=evs.filter(e=>e.cat==='exam'),rest=timed.filter(e=>e.cat!=='exam');
+  if(M||timed.length){
+    const p=[M?(L.length?tx(`Өнөөдөр ${L.length} цаг: ${nm(L)}.`):tx('Өнөөдөр хичээлтэй.')):tx('Өнөөдөр хичээлгүй.')];
+    if(M)p.push(tx(`Хичээл ${fmtT(M[0])}-д эхэлнэ.`));
+    if(exams.length)p.push(tx(`📝 Шалгалт: ${exams.map(e=>e.title).join(', ')}.`));
+    if(rest.length)p.push(tx(`Өнөөдөр мөн: ${evTxt(rest)}.`));
+    add('am',M?M[0]-60:Math.min(540,hm(timed[0].t)-90),cfg.name?tx(`☀️ Өглөөний мэнд, ${cfg.name}!`):tx('☀️ Өглөөний мэнд!'),p.join(' '),'home',null);
+  }
+  // 📅 before each timed entry of the calendar: get ready and leave on time
+  timed.forEach(e=>{const t=hm(e.t),m=free(Math.max(lo,t-(e.cat==='exam'?60:45)));if(m>t-5)return;
+    add('ev',m,`${catOf(e.cat)[1]} ${e.title} · ${e.t}`,tx(`${t-m} минутын дараа эхэлнэ.`)+' '+tx(EV_WHY[e.cat]||'Цагтаа бэлдээд гараарай.'),'cal',null,'ev:'+e.id)});
+  // 📝 after school: write down homework and what was understood, while it is fresh
+  if(M&&L.length)add('log',M[1]+20,tx('📝 Хичээл тарлаа'),tx(`Хоёр минут гаргаад өнөөдрийн ${L.length} хичээлийн даалгавар, ойлгосон эсэхээ тэмдэглээрэй.`)+' '+tx('Одоо бичвэл орой юу хийхээ мартахгүй.'),'school',isToday?L.every(s=>S[s]&&(S[s].hw||S[s].ok)):false);
+  // 📚 homework time, and one follow-up if it is still open
+  let hwT=hm(c.hw);if(M&&hwT<M[1]+45&&hwT+60>M[0])hwT=M[0]>=720?Math.max(lo+60,M[0]-150):M[1]+90;
+  // homework before school (afternoon shift) is for yesterday's lessons — today's have not happened yet
+  const pre=!!M&&hwT<M[0],yd=addDays(d,-1),yS=sch()[ymd(yd)]||{},openHw=pre?(schoolMain(yd)?ttOn(ymd(yd)):[]).filter(x=>!yS[x]||!yS[x].hw):open;
+  if((M&&L.length)||late.length){
+    const done=isToday?(!openHw.length&&!late.length)||!!chk.hw:false,p=[];
+    if(openHw.length)p.push(pre?tx(`Өчигдрийн хичээл: ${nm(openHw)}.`):tx(`Өнөөдрийн хичээл: ${nm(openHw)}.`));if(late.length)p.push(tx(`Өмнөхөөс үлдсэн: ${nm(late)}.`));p.push(tx(HW_TIP[dn%3]));
+    add('hw',hwT,tx(M&&L.length?'📚 Даалгаврын цаг':'⏳ Хийгээгүй даалгавар'),p.join(' '),'school',done);
+    add('hw',hwT+45,tx('⏳ Даалгавраа эхэлсэн үү?'),tx(HW_WHY[dn%2])+' '+tx('Хийсэн бол 🔔 дээр тэмдэглээрэй.'),'school',done,'hw2');
+  }
+  // 📝 an exam in three days / tomorrow: revise a little now
+  [3,1].forEach(k=>evOn(ymd(addDays(d,k))).filter(e=>e.cat==='exam').forEach(e=>add('ev',hwT+100,tx('📝 Шалгалтын бэлтгэл'),k===1?tx(`Маргааш: ${e.title}.`)+' '+tx('Гол дүрэм, томьёогоо нэг гүйлгэж хараад эрт унтаарай.'):tx(`${e.title} — гурав хоногийн дараа.`)+' '+tx('Өнөөдөр хорин минут давтвал сүүлийн өдөр амар болно.'),'cal',null,'ex:'+e.id)));
+  // 🃏 ten minutes of words every day
+  {const s=store.get('streak',{last:0,n:0});
+   add('lang',hm(c.lang),tx('🃏 Үгээ давтах арван минут'),isToday&&s.n>=2&&s.last>=today()-1?tx(`🔥 ${s.n} өдөр дараалан сурч байна — өнөөдөр бүү тасалъя!`):tx('Өдөр бүрийн арван минут долоо хоногт нэг удаагийн нэг цагаас илүү үр дүнтэй.'),'cards',isToday?store.get('lp',0)===today()||!!chk.lang:false)}
+  // 🗓 Sunday: look at the week ahead
+  if(d.getDay()===0){let ne=0,nx=0;for(let i=1;i<=7;i++)evOn(ymd(addDays(d,i))).forEach(e=>e.cat==='exam'?nx++:ne++);
+    add('eve',hm(c.eve)-90,tx('🗓 Шинэ долоо хоног'),tx(`Ирэх долоо хоногт ${ne} хуваарь, ${nx} шалгалт байна.`)+' '+tx('Таван минут гаргаад долоо хоногоо хараарай.'),'cal',null,'week')}
+  // 🎒 the evening before a school day: pack, and 🌙 wind down
+  if(tM){
+    const p=[tL.length?tx(`Маргааш ${tL.length} цаг: ${nm(tL)}.`):tx('Маргааш хичээлтэй.'),tx('Цүнх, дэвтэр, номоо одоо бэлдээрэй.')],te=evOn(ymd(tm)),od=[...new Set([...open,...late])];
+    if(tL.includes('Биеийн тамир'))p.push(tx('Биеийн тамирын хувцсаа бүү мартаарай.'));
+    if(te.length)p.push(tx(`Маргааш мөн: ${evTxt(te)}.`));
+    if(isToday&&od.length&&!chk.hw)p.push(tx(`Дуусаагүй даалгавар: ${nm(od)}.`));
+    add('eve',hm(c.eve),tx('🎒 Маргаашийн бэлтгэл'),p.join(' '),'school',isToday?!!chk.eve:false);
+    add('bed',bed-20,tx('🌙 Унтах цаг ойртлоо'),tx(`Утсаа цэнэглэгчид тавиад амраарай — маргааш хичээл ${fmtT(tM[0])}-д эхэлнэ.`)+' '+tx('Сайн унтсан өдөр хичээл амархан ордог.'),'home',null);
+  }
+  out.sort((a,b)=>a.m-b.m);out.forEach((s,i)=>{if(i&&s.m<out[i-1].m+10)s.m=out[i-1].m+10});   // never two at once
+  return out.map(s=>({...s,at:new Date(d.getFullYear(),d.getMonth(),d.getDate(),0,s.m).getTime(),tag:ds+':'+s.id}));
+}
+// What is sent ahead to the phone: every step of the next 14 days that is still to come and not done.
+function planItems(){
+  if(!ntCfg().on)return [];
+  const now=new Date(),url=new URL('./?n=1',location.href).href,out=[];
+  for(let i=0;i<14;i++)planDay(addDays(now,i)).forEach(s=>{if(s.at>now.getTime()&&s.done!==true)out.push({at:s.at,title:s.title,body:s.body,tag:s.tag,url})});
+  const end=addDays(now,14);end.setHours(18);
+  out.push({at:end.getTime(),title:tx('💛 Апп-аа нээгээрэй'),body:tx('Сануулга үргэлжлэхийн тулд апп-аа нэг нээхэд хангалттай.'),tag:'open',url});
+  return out;
+}
+const planToday=()=>planDay(new Date()).filter(s=>s.id!=='hw2');
+const planDue=()=>{const n=Date.now();return ntCfg().on?planToday().filter(s=>s.done===false&&s.at<=n):[]};
+function homePlan(){
+  if(!ntCfg().on)return '';
+  const n=Date.now(),P=planToday(),s=P.find(x=>x.done===false&&x.at<=n)||P.find(x=>x.at>n&&x.done!==true);if(!s)return '';
+  return `<div class="card ${s.at<=n?'hl':''}" style="margin-bottom:10px"><button class="dl" data-bell="1" style="border:0;padding:0"><span>🔔</span><span class="x"><b>${fmtT(s.m)}</b> <span translate="no">${esc(s.title)}</span></span><span class="muted">›</span></button><p class="note" translate="no" style="margin-bottom:0">${esc(s.body)}</p></div>`;
+}
+// Keeps, per day, which of the daily duties were done — the «last 7 days» line is counted from it.
+function planMark(P){
+  const A=store.get('planlog',{}),now=new Date(),ds=ymd(now),was=JSON.stringify(A),rec=(P,day)=>{const r={};P.forEach(s=>{if(s.done!==null&&s.id===s.k&&s.k!=='log')r[s.k]=s.done?1:0});
+    if(day&&'hw' in r){const L=ttOn(day),S=sch()[day]||{};r.hw=L.length&&L.every(x=>S[x]&&(S[x].hw==='done'||S[x].hw==='none'))?1:0}return r};
+  const first=Object.keys(A).sort()[0];
+  for(let i=1;i<7&&first;i++){const d=addDays(now,-i),k=ymd(d);if(k>first&&!A[k])A[k]=rec(planDay(d),k)}        // a day the app was not opened still counts
+  A[ds]=rec(P);const old=ymd(addDays(now,-40));Object.keys(A).forEach(k=>{if(k<old)delete A[k]});
+  if(JSON.stringify(A)!==was)store.set('planlog',A);return A;
+}
+function bellCount(){const P=planToday(),n=Date.now(),c=ntCfg().on?P.filter(s=>s.done===false&&s.at<=n).length:0,b=$('bellN');planMark(P);b.hidden=!c;b.textContent=c;return c}
+function planTo(to){$('bell').classList.remove('on');if(to==='cards'){go('cards');return}meView=to;store.set('meView',meView);if(to==='school'){schDay=null;ttEdit=false}if(to==='cal'){calSel=ymd(new Date());calMonth=null;evForm=false}go('me');window.scrollTo({top:0})}
+function renderBell(){
+  const now=new Date(),c=ntCfg(),P=planToday(),T=planDay(addDays(now,1)).filter(s=>s.id!=='hw2'),A=planMark(P),tick=P.filter(s=>s.done!==null);
+  const row=s=>{const past=s.at<=now.getTime(),st=s.done===true?'ok':past&&s.done===false?'due':past?'past':'';
+    return `<div class="pl ${st}"><b class="pt">${fmtT(s.m)}</b><div class="grow"><div class="ph" translate="no">${s.done===true?'✅ ':''}${esc(s.title)}</div><div class="pb" translate="no">${esc(s.body)}</div>
+     ${s.done===false?`<div class="row" style="margin-top:8px"><button class="btn ${past?'pri':''}" data-pto="${s.to}">${PLAN_GO[s.to]}</button>${PLAN_OK[s.k]?`<button class="btn" data-pok="${s.k}">${PLAN_OK[s.k]}</button>`:''}</div>`:''}</div></div>`};
+  const wk=[['hw','📚 Даалгавар'],['lang','🃏 Үг'],['eve','🎒 Бэлтгэл']].map(([k,n])=>{let a=0,b=0;for(let i=0;i<7;i++){const r=A[ymd(addDays(now,-i))];if(r&&k in r){b++;a+=r[k]}}return b?`<div class="wk"><b>${a}/${b}</b><span>${n}</span></div>`:''}).join('');
+  const ps=pushState(),st=pushSt(),nx=planItems()[0];
+  const phone={nourl:'<p class="note">Утсанд мэдэгдэл илгээх сервер хараахан холбогдоогүй байна. Одоогоор апп нээлттэй үед л сануулна.</p>',
+    install:'<p class="note">Утсандаа мэдэгдэл авахын тулд: Safari-аар нээгээд Хуваалцах (□↑) → «Нүүр дэлгэцэнд нэмэх», дараа нь аппаа нүүр дэлгэцээс нээгээрэй.</p>',
+    none:'<p class="note">Энэ хөтөч мэдэгдэл дэмжихгүй байна. Одоогоор апп нээлттэй үед л сануулна.</p>',
+    denied:'<p class="note">Мэдэгдлийг хаасан байна. Утасны Тохиргоо → Мэдэгдэл хэсгээс энэ аппыг зөвшөөрөөрэй.</p>',
+    ready:'<p class="note">Апп хаалттай байсан ч цаг нь болоход утсанд чинь мэдэгдэл ирнэ.</p><button class="btn pri" id="pushOn" style="width:100%">🔔 Утсанд мэдэгдэл авах</button>',
+    on:`<p class="note"><span>✅ Утсанд мэдэгдэл ирнэ.</span>${nx?` <span translate="no">${esc(tx('Дараагийнх:'))} ${esc(new Intl.DateTimeFormat(LOC[cfg.ui],{weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date(nx.at)))} · ${esc(nx.title)}</span>`:''}</p><div class="row"><button class="btn grow" id="pushTest">Туршиж үзэх</button><button class="btn grow" id="pushOff">Унтраах</button></div>${st.t&&st.h?'':'<p class="note">⚠️ Төлөвлөгөө серверт хараахан очоогүй байна. Интернэттэй үед апп-аа нээгээрэй.</p>'}`}[ps];
+  $('bellBox').innerHTML=`<div class="row" style="justify-content:space-between;align-items:center;flex-wrap:nowrap"><h2 style="font-size:21px;min-width:0">🔔 Өнөөдрийн төлөвлөгөө</h2><button class="btn" id="closeBell" style="flex:none">Хаах ✕</button></div>
+   ${c.on?`<p class="note">${tick.length?`<span>✅ ${tick.filter(s=>s.done).length}/${tick.length} алхам хийсэн</span>`:'<span>Өнөөдөр хийх алхам алга.</span>'}${planDue().length?` · <span>⏳ ${planDue().length} хүлээж байна</span>`:''}</p>
+   <div class="card">${P.length?P.map(row).join(''):'<p class="note" style="margin:0">Өнөөдөр сануулах зүйл алга. 🗓 Хичээлийн хуваарь, 📅 хуанлиа оруулбал төлөвлөгөө өөрөө гарна.</p>'}</div>
+   ${T.length?`<h3>Маргааш</h3><div class="card">${T.map(s=>`<div class="pl sm"><b class="pt">${fmtT(s.m)}</b><div class="grow ph" translate="no">${esc(s.title)}</div></div>`).join('')}</div>`:''}
+   ${wk?`<h3>Сүүлийн 7 хоног</h3><div class="card"><div class="wks">${wk}</div><p class="note" style="margin-bottom:0">Хэдэн өдрөөс хэдэд нь хийснийг харуулна. Нэг өдөр алгассан ч маргааш нь үргэлжлүүлээрэй — тасралтгүй хийсэн зүйл зуршил болдог.</p></div>`:''}`
+   :'<p class="note">Сануулга унтраалттай байна.</p>'}
+   <h3>Утсанд мэдэгдэл</h3>${phone}
+   <h3>Тохиргоо</h3><div class="seg"><button id="ntOn" aria-pressed="${c.on}">Сануулга асаалттай</button></div>
+   ${NT_TIMES.map(([k,n])=>`<div class="row" style="margin-top:8px;align-items:center;justify-content:space-between"><span>${n}</span><input type="time" data-ntt="${k}" value="${c[k]}" aria-label="${n}"></div>`).join('')}
+   <p class="note">Юуг сануулах вэ?</p><div class="modes wrapm">${NT_KINDS.map(([k,n])=>`<button class="chip" data-ntk="${k}" aria-pressed="${!c.off[k]}">${n}</button>`).join('')}</div>
+   <p class="note">Хичээлийн цагт болон унтах цагаас хойш сануулга ирэхгүй. Хийсэн алхмыг дахин сануулахгүй.</p>`;
+  bellCount();
+}
+function openBell(){renderBell();$('bell').classList.add('on');$('bell').scrollTop=0}
+$('openBell').onclick=openBell;
+$('bell').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='closeBell'){$('bell').classList.remove('on');go(tab);return}
+  if(b.dataset.pto){planTo(b.dataset.pto);return}
+  if(b.dataset.pok){const A=store.get('plan',{}),ds=ymd(new Date()),old=ymd(addDays(new Date(),-40));A[ds]=Object.assign({},A[ds],{[b.dataset.pok]:1});Object.keys(A).forEach(k=>{if(k<old)delete A[k]});store.set('plan',A);bump();toast('Сайн байна! ✅',1500);renderBell();return}
+  if(b.id==='ntOn'){cfg.nt={...ntCfg(),on:!ntCfg().on};saveCfg();renderBell();return}
+  if(b.dataset.ntk){const c=ntCfg(),off={...c.off};if(off[b.dataset.ntk])delete off[b.dataset.ntk];else off[b.dataset.ntk]=1;cfg.nt={...c,off};saveCfg();renderBell();return}
+  if(b.id==='pushOn'){pushEnable();return}
+  if(b.id==='pushOff'){pushDisable();return}
+  if(b.id==='pushTest'){pushTest(b)}
+});
+$('bell').addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.ntt;if(!k)return;cfg.nt={...ntCfg(),[k]:e.target.value||ntCfg()[k]};saveCfg();renderBell()});
+
+/* phone notifications (Web Push). On iPhone they work only for the app opened from the Home Screen, iOS 16.4 or newer. */
+let PUSH_URL='',syncT=0;
+const pushLoad=fetch('push.json').then(r=>r.ok?r.json():{}).then(j=>{PUSH_URL=String(j.url||'').trim().replace(/\/+$/,'')}).catch(()=>{});
+const pushSt=()=>Object.assign({id:'',on:false,h:'',t:0},store.get('push',{}));
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),ub64=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+const standalone=()=>navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+function pushState(){
+  if(!PUSH_URL)return 'nourl';
+  if(IOS&&!standalone())return 'install';
+  if(!window.isSecureContext||!('serviceWorker' in navigator)||!('PushManager' in window)||!('Notification' in window))return 'none';
+  if(Notification.permission==='denied')return 'denied';
+  return pushSt().on&&Notification.permission==='granted'?'on':'ready';
+}
+async function pushSub(reg){
+  const {key}=await (await fetch(PUSH_URL+'/key')).json();
+  let sub=await reg.pushManager.getSubscription();const P=pushSt();
+  if(sub&&P.key&&P.key!==key){await sub.unsubscribe();sub=null}                       // the relay has a new key: the old subscription cannot be used
+  if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:ub64(key)});
+  if(P.key!==key)store.set('push',{...pushSt(),key});
+  return sub;
+}
+async function pushSync(force){
+  const P=pushSt();if(!P.on||pushState()!=='on')return false;
+  try{
+    const reg=await navigator.serviceWorker.getRegistration();if(!reg)return false;
+    const sub=await pushSub(reg),items=planItems(),body=JSON.stringify({id:P.id,sub:sub.toJSON(),items}),h=hashPin(body);
+    if(!force&&h===P.h&&Date.now()-P.t<432e5)return true;
+    const r=await fetch(PUSH_URL+'/sync',{method:'POST',headers:{'Content-Type':'application/json'},body});if(!r.ok)throw 0;
+    store.set('push',{...pushSt(),h,t:Date.now()});return true;
+  }catch(e){return false}
+}
+const syncSoon=()=>{clearTimeout(syncT);syncT=setTimeout(()=>{pushSync().catch(()=>{})},2500)};
+async function pushEnable(){
+  let perm='denied';try{perm=await Notification.requestPermission()}catch(e){}        // asked first, straight from the tap, as iOS requires
+  if(perm==='granted'){
+    const P=pushSt();store.set('push',{...P,id:P.id||b64u(crypto.getRandomValues(new Uint8Array(18))),on:true,h:'',t:0});
+    toast(await pushSync(true)?'Мэдэгдэл аслаа 🔔 Цаг нь болоход утсанд чинь ирнэ.':'Мэдэгдэл асаахад алдаа гарлаа. Интернэтээ шалгаад дахин оролдоорой.');
+    if(!pushSt().h)store.set('push',{...pushSt(),on:false});
+  }
+  renderBell();
+}
+async function pushDisable(){
+  const P=pushSt();store.set('push',{...P,on:false,h:'',t:0});renderBell();
+  try{await fetch(PUSH_URL+'/off',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:P.id})})}catch(e){}
+}
+async function pushTest(btn){
+  btn.disabled=true;let ok=false,code='';
+  try{await pushSync(true);const r=await fetch(PUSH_URL+'/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:pushSt().id,title:tx('🔔 Туршилтын мэдэгдэл'),body:tx('Мэдэгдэл ажиллаж байна. Төлөвлөгөөгөө эндээс сануулна.')})});const j=await r.json();ok=r.ok&&j.ok;code=j.push||r.status}catch(e){}
+  btn.disabled=false;toast(ok?'Илгээлээ. Хэдэн секундэд утсанд чинь ирнэ.':tx('Илгээж чадсангүй. Интернэтээ шалгаад дахин оролдоорой.')+(code?` [${code}]`:''));
+}
+// Anything the plan is made from changed → refresh the bell and send the new list ahead.
+{const set0=store.set;store.set=(k,v)=>{set0(k,v);if(/^(tt|cal|sch|cfg|plan|lp|streak)$/.test(k)){bellCount();syncSoon()}}}
+// While the app is open: the count on the bell stays current, and without phone notifications a due step is shown as a message.
+{let last=Date.now();setInterval(()=>{const n=Date.now();bellCount();if(ntCfg().on&&pushState()!=='on'&&!document.hidden){const s=planToday().find(x=>x.at>last&&x.at<=n&&x.done!==true);if(s)toast(`${s.title} — ${s.body}`,15000)}last=n},30000)}
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){const n=planDue().length;try{n?navigator.setAppBadge&&navigator.setAppBadge(n):navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}}
+  else{bellCount();syncSoon();if($('bell').classList.contains('on'))renderBell()}
+});
+if('serviceWorker' in navigator)navigator.serviceWorker.addEventListener('message',e=>{if(e.data&&e.data.open)openBell()});
+
 const cyc=()=>Object.assign({p:[],sym:{}},store.get('cyc',{}));
 const dd=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
 const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
@@ -1821,6 +2031,10 @@ applyTheme();renderLangs();
  if(!cfg.setup||ro==='first')openProfile(true);else if(ro==='edit')openProfile(false)}
 go(cfg.setup?'cards':'me');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+bellCount();
+// opened from a notification → straight to the plan
+if(new URLSearchParams(location.search).has('n')){history.replaceState(null,'',location.pathname);if(cfg.setup)openBell()}
+pushLoad.then(()=>{if($('bell').classList.contains('on'))renderBell();if(pushSt().on)pushSync().catch(()=>{})});
 </script>
 </body>
 </html>
