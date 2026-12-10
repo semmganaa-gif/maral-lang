@@ -465,10 +465,16 @@ function speak(text,l,slow){
 
 /* ---------- voice in ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let stopCur=null;
-const RERR={'not-allowed':'Микрофоны зөвшөөрөл алга. iPhone: Тохиргоо → Safari → Микрофон → Зөвшөөрөх.','service-not-allowed':'Утасны дуу таних үйлчилгээ хаалттай байна (Тохиргоо → Siri → Dictation асаах).','language-not-supported':'Энэ хэлний дуу таних утсанд алга.','network':'Дуу таних интернэт шаарддаг.','audio-capture':'Микрофон олдсонгүй.'};
+let stopCur=null,srOff=false;
+/* iPhone: a web app opened from the Home Screen has the recognition object but the system refuses to run it */
+const IOSAPP=navigator.standalone===true;
+const SR_KB='iPhone нүүр дэлгэцийн апп дотор энэ товч ажиллахгүй байж магадгүй. Бичих талбар дээр дараад гарын 🎤-аар яриарай. Гар дээр 🎤 алга бол: Settings → General → Keyboard → Enable Dictation.';
+const SR_NO='iPhone нүүр дэлгэцийн апп дотор дуу таних ажиллахгүй байж магадгүй. Settings → General → Keyboard → Enable Dictation асаалттай эсэхийг шалгаарай.';
+const SR_NOTE='Энэ утсан дээр дуу таних ажиллахгүй байна. Сонсоод чангаар дагаж хэлээрэй — энэ ч бас сайн дасгал!';
+document.addEventListener('visibilitychange',()=>{srOff=false});
+const RERR={'not-allowed':'Микрофоны зөвшөөрөл алга. iPhone: Тохиргоо → Safari → Микрофон → Зөвшөөрөх.','service-not-allowed':'Утасны дуу таних үйлчилгээ хаалттай байна. iPhone дээр Settings → General → Keyboard → Enable Dictation-ийг асаана.','language-not-supported':'Энэ хэлний дуу таних утсанд алга.','network':'Дуу таних интернэт шаарддаг.','audio-capture':'Микрофон олдсонгүй.'};
 /* tap to start, tap again to finish; Chrome/Safari stop at the first pause, so restart and join the pieces */
-function listen(code,{ready,partial,end}){
+function listen(code,{ready,partial,end,kb}){
   if(stopCur)stopCur(true);
   let acc='',cur='',done=false,err='',r=null,userStop=false,first=true,cap=0;
   const text=()=>(acc+' '+cur).replace(/\s+/g,' ').trim();
@@ -482,7 +488,10 @@ function listen(code,{ready,partial,end}){
     x.onstart=()=>{if(first){first=false;try{navigator.vibrate&&navigator.vibrate(50)}catch(e){}ready&&ready()}};
     x.onresult=e=>{let t='',isF=false;for(const res of e.results){t+=res[0].transcript;if(res.isFinal)isF=true}
       if(isF){acc=(acc+' '+t).trim();cur='';clearTimeout(fin);fin=setTimeout(()=>{try{x.abort()}catch(e){}next()},500)}else cur=t;partial&&partial(text())};
-    x.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;err=e.error;toast((RERR[e.error]||('Дуу таних алдаа: '+e.error))+' Гарын 🎤-аар ярьж бас болно.');finish(false)};
+    x.onerror=e=>{if(e.error==='no-speech'||e.error==='aborted')return;err=e.error;
+      if(IOSAPP&&err==='service-not-allowed'){srOff=true;toast(kb?SR_KB:SR_NO,9000)}
+      else toast((RERR[err]||('Дуу таних алдаа: '+err))+(kb?' Гарын 🎤-аар ярьж бас болно.':''));
+      finish(false)};
     x.onend=next;r=x;
     try{x.start()}catch(e){err='start';toast('Микрофон асахгүй байна. Гарын 🎤-аар ярьж болно.');finish(true)}
   }
@@ -630,7 +639,7 @@ async function renderSay(){
       ${SR?'<button class="btn pri" id="sMic">🎤 Хэлэх</button>':''}
     </div>
     <div id="sRes" style="margin-top:12px;min-height:56px"></div>
-    ${SR?'':'<p class="note">Энэ утсан дээр дуу таних ажиллахгүй байна. Сонсоод чангаар дагаж хэлээрэй — энэ ч бас сайн дасгал!</p>'}
+    ${SR?'':`<p class="note">${SR_NOTE}</p>`}
   </div>
   <div class="row" style="margin-top:12px"><button class="btn grow" id="sPrev">← Өмнөх</button><button class="btn grow pri" id="sNext">Дараах →</button></div>`;
   $('sNorm').onclick=()=>speak(text,lang);$('sSlow').onclick=()=>speak(text,lang,true);
@@ -640,12 +649,13 @@ async function renderSay(){
   const mic=$('sMic');
   if(mic)mic.onclick=()=>{
     if(mic.dataset.on==='1'){stopCur&&stopCur(false);return}
+    if(srOff){$('sRes').innerHTML=`<p class="note">${SR_NOTE}</p>`;return}
     try{speechSynthesis.cancel()}catch(e){}
     mic.dataset.on='1';mic.textContent='⏹ Дууслаа';$('sRes').innerHTML='<span class="muted">Сонсож байна…</span>';
     listen(LANGS[lang].v,{
       partial:t=>{$('sRes').innerHTML=`<span class="muted">${esc(t)}</span>`},
       end:(t,err)=>{mic.dataset.on='';mic.textContent='🎤 Хэлэх';
-        if(!t){if(!err)$('sRes').innerHTML='<span class="muted">Юу ч сонсогдсонгүй. Дахиад оролдоорой.</span>';else $('sRes').innerHTML='';return}
+        if(!t){if(!err)$('sRes').innerHTML='<span class="muted">Юу ч сонсогдсонгүй. Дахиад оролдоорой.</span>';else $('sRes').innerHTML=err==='service-not-allowed'?`<p class="note">${SR_NOTE}</p>`:'';return}
         const s=sim(t,c,sayKind),pct=Math.round(s*100);
         const [cls,msg]=s>=.85?['ok','🎉 Гайхалтай!']:s>=.6?['mid','👍 Ойрхон! Дахиад нэг удаа']:['bad','🔁 Дахиад сонсоод оролдоорой'];
         $('sRes').innerHTML=`<div class="score ${cls}">${msg} · ${pct}%</div><div class="muted" style="font-size:14px">Сонссон: <span lang="${lang}">${esc(t)}</span></div>`;
@@ -782,9 +792,10 @@ $('newChat').onclick=()=>{if(!confirm('Энэ яриаг устгаад шинэ
 $('chatMic').hidden=!SR;
 $('chatMic').onclick=()=>{
   const b=$('chatMic');if(b.dataset.on==='1'){stopCur&&stopCur(false);return}
+  if(srOff){$('msgIn').focus();toast(SR_KB,9000);return}
   try{speechSynthesis.cancel()}catch(e){}
   b.dataset.on='1';const base=$('msgIn').value?$('msgIn').value+' ':'';
-  listen(tab==='hw'||tab==='me'||mode==='ask'?'mn-MN':LANGS[lang].v,{partial:t=>{$('msgIn').value=base+t;autoGrow()},end:(t)=>{b.dataset.on='';if(t){$('msgIn').value=base+t;autoGrow()}}});
+  listen(tab==='hw'||tab==='me'||mode==='ask'?'mn-MN':LANGS[lang].v,{kb:1,partial:t=>{$('msgIn').value=base+t;autoGrow()},end:(t)=>{b.dataset.on='';if(t){$('msgIn').value=base+t;autoGrow()}}});
 };
 
 /* ---------- words list ---------- */
