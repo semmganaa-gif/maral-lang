@@ -2042,12 +2042,12 @@ async function csRound(mode){
     for(const b of batch){if(j.ok.includes(b.rec.k)){S.m[b.k]={h:b.h,t:b.t,s:j.seq};if(S.d&&S.d[b.k]<=b.t)delete S.d[b.k]}else refused++}
     if(S.since===j.seq-1)S.since=j.seq;
     S.at=Date.now();csSave();batch.length=0;size=0};
-  for(const k of Object.keys(dirty)){
+  for(const k of Object.keys(dirty).sort((a,b)=>(val(a)||'').length-(val(b)||'').length)){   // small things first, so a big photo chat does not hold up the rest
     if(csHeld&&remote.some(R=>R.k===k))continue;
     const base=S.m[k]?S.m[k].s:0,t=Math.max(touched(k),S.m[k]?S.m[k].t+1:0),rid=await csRid(K,k),u=await csSeal(K,rid,{k,v:val(k),t});let head,keep='';
     if(u.length<=CS_INLINE)head='1.'+csB64(u);
     else{                                                                // too big for one record: pieces first, then the record that points at them
-      keep=csB64(crypto.getRandomValues(new Uint8Array(6)));const n=Math.ceil(u.length/CS_PIECE);
+      await flush();keep=csB64(crypto.getRandomValues(new Uint8Array(6)));const n=Math.ceil(u.length/CS_PIECE);
       for(let i=0;i<n;i++)await csApi(K,`part/${rid}.${keep}.${i}`,csB64(u.subarray(i*CS_PIECE,(i+1)*CS_PIECE)),'PUT');
       head=`p.${keep}.${n}`}
     if(batch.length>=15||(batch.length&&size+head.length>400000))await flush();
@@ -2063,7 +2063,7 @@ function csGo(mode){
   if(!CS||!PUSH_URL)return Promise.resolve();
   if(csJob){csNext=[csNext,mode].includes('now')?'now':[csNext,mode].includes('auto')?'auto':'bg';return csJob}
   clearTimeout(csTimer);csFirst=0;
-  return csJob=(async()=>{
+  csJob=(async()=>{
     let res='';
     try{for(let i=0;i<3&&CS;i++){res=await csRound(mode);if(res!=='again')break}csErr=''}
     catch(e){
@@ -2074,6 +2074,7 @@ function csGo(mode){
     if(res!=='reload'&&csNext&&CS){const m=csNext;csNext='';return csGo(m)}
     csNext='';
   })();
+  csDraw();return csJob;
 }
 function csSoon(k){if(!CS)return;if(k){(CS.d||(CS.d={}))[k]=Date.now();csSave()}const n=Date.now();if(!csFirst)csFirst=n;clearTimeout(csTimer);csTimer=setTimeout(()=>csGo('bg'),Math.max(500,Math.min(8000,csFirst+60000-n)))}
 const csWhen=t=>{const d=new Date(t);return UIMN?`${d.getMonth()+1}-р сарын ${d.getDate()}, ${fmtT(d.getHours()*60+d.getMinutes())}`:new Intl.DateTimeFormat(LOC[cfg.ui],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(d)};
