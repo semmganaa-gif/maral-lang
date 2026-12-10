@@ -131,6 +131,8 @@ section[hidden]{display:none}
 .seg{display:flex;gap:6px;flex-wrap:wrap}
 .seg button{flex:1;border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:44px;font-weight:600}
 .seg button[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+#csBar{position:fixed;left:16px;right:16px;top:calc(10px + env(safe-area-inset-top));z-index:31;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:15px;max-width:528px;margin:0 auto;box-shadow:0 8px 30px rgba(0,0,0,.25)}#csBar[hidden]{display:none}#csBar span{flex:1}
+#csCode{font:700 min(19px,4.3vw)/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;user-select:all;-webkit-user-select:all}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));z-index:30;background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 14px;font-size:15px;max-width:528px;margin:0 auto;box-shadow:0 8px 30px rgba(0,0,0,.25)}
 #toast[hidden]{display:none}
 .credit{text-align:center;color:var(--mute);font-size:13px;margin:26px 0 8px}
@@ -340,6 +342,16 @@ section[hidden]{display:none}
   <h3>Утсанд суулгах</h3>
   <p class="note" id="inst">Safari-аар нээгээд доод талын Хуваалцах (□↑) товч → «Нүүр дэлгэцэнд нэмэх». Ингэвэл апп шиг нээгдэж, картууд интернэтгүй ч ажиллана.</p>
 
+  <h3>☁️ Синк</h3>
+  <p class="note">Ахиц, хуанли, мөчлөг, тэмдэглэл, тохиргоо чинь нууцлагдсан хэлбэрээр үүлэнд хадгалагдаж, утас болон компьютер дээр чинь ижил байна. Утас алга болсон ч сэргээх кодоороо бүгдийг буцааж авна. AI түлхүүр синкт орохгүй.</p>
+  <div id="csBox"></div>
+
+  <h3>Нөөцлөлт</h3>
+  <p class="note">Синк асаагаагүй бол ахиц, хуваарь, тэмдэглэл чинь зөвхөн энэ утсан дээр хадгалагддаг. Утсаа солих, аппын дүрсийг устгахаас өмнө нөөц файл аваад «Файлс» эсвэл iCloud-д хадгалаарай. AI түлхүүр нөөцөд орохгүй.</p>
+  <div class="row"><button class="btn pri grow" id="bkSave">💾 Нөөц файл авах</button><button class="btn grow" id="bkLoad">Нөөцөөс сэргээх</button></div>
+  <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+  <p class="note" id="bkMsg"></p>
+
   <h3>Ахиц</h3>
   <button class="btn" id="resetLang">Энэ хэлний ахицыг тэглэх</button>
 
@@ -351,6 +363,7 @@ section[hidden]{display:none}
 <div id="wel" role="dialog" aria-modal="true" aria-label="Профайл"><div class="wrap" id="welBox"></div></div>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
+<div id="csBar" role="status" hidden><span>🔄 Өөр төхөөрөмжөөс шинэ өгөгдөл ирлээ.</span><button class="btn pri" id="csApply">Шинэчлэх</button></div>
 
 <script type="module">
 const MODEL='claude-opus-5-5';
@@ -1351,7 +1364,7 @@ $('hwBox').addEventListener('click',e=>{
 function saveSub(k,msgs){
   // keep photos only on the 3 most recent picture messages (phone storage is small)
   let n=0;for(let i=msgs.length-1;i>=0;i--){if(msgs[i].img){if(++n>3){delete msgs[i].img;msgs[i].imgGone=1}}}
-  try{localStorage.setItem('ml.'+k,JSON.stringify(msgs.slice(-40)))}catch(e){msgs.forEach(m=>{if(m.img){delete m.img;m.imgGone=1}});store.set(k,msgs.slice(-40))}
+  try{localStorage.setItem('ml.'+k,JSON.stringify(msgs.slice(-40)));csSoon(k)}catch(e){msgs.forEach(m=>{if(m.img){delete m.img;m.imgGone=1}});store.set(k,msgs.slice(-40))}
 }
 async function subSend(text){
   text=(text||'').trim();if((!text&&!pendImg)||subBusy)return;
@@ -1609,7 +1622,7 @@ function openProfile(first){
   const f={name:cfg.name||'',grade:gradeN(),ints:(cfg.ints||[]).slice(),dream:cfg.dream||'',langs:ORDER_ALL.filter(k=>(cfg.langs||ORDER_ALL).includes(k)),lv:Object.assign({},cfg.lv),ui:cfg.ui||'mn'};
   const keep=()=>{if($('wName')){f.name=$('wName').value.trim();f.dream=$('wDream').value.trim()}};
   const draw=()=>{
-    $('welBox').innerHTML=`<div style="text-align:center"><div style="font-size:54px">${first?'🌸':esc(cfg.th.av)}</div><h2 style="margin:4px 0">${first?'Сайн уу! Энэ апп хэнийх вэ?':'👤 Миний профайл'}</h2>${first?'<p class="note">Хэл сурах, хичээл, хуанли, тэмдэглэл — бүгд чиний өөрийнх болно.</p>':''}</div>
+    $('welBox').innerHTML=`<div style="text-align:center"><div style="font-size:54px">${first?'🌸':esc(cfg.th.av)}</div><h2 style="margin:4px 0">${first?'Сайн уу! Энэ апп хэнийх вэ?':'👤 Миний профайл'}</h2>${first?'<p class="note">Хэл сурах, хичээл, хуанли, тэмдэглэл — бүгд чиний өөрийнх болно.</p><button class="btn ghost" id="wSync">☁️ Өмнө нь ашиглаж байсан уу? Сэргээх кодоороо өгөгдлөө татаарай</button>':''}</div>
     <h3>🌐 Апп-ын хэл</h3><div class="seg uil" translate="no">${UIL.map(([k,fl,n])=>`<button data-wu="${k}" aria-pressed="${f.ui===k}">${fl} ${n}</button>`).join('')}</div>
     <h3>Нэр</h3><input type="text" id="wName" maxlength="24" autocomplete="off" value="${esc(f.name)}" placeholder="Нэрээ бичээрэй">
     <h3>Хэддүгээр анги?</h3><div class="seg g6">${Array.from({length:12},(_,i)=>`<button data-wg="${i+1}" aria-pressed="${f.grade===i+1}">${i+1}</button>`).join('')}</div>
@@ -1626,6 +1639,7 @@ function openProfile(first){
     if(t.dataset.wg)f.grade=+t.dataset.wg;
     if(t.dataset.wi){const k=t.dataset.wi;f.ints=f.ints.includes(k)?f.ints.filter(x=>x!==k):[...f.ints,k]}
     if(t.dataset.wl){const [k,x]=t.dataset.wl.split(':');if(x==='off')f.langs=f.langs.filter(y=>y!==k);else{if(!f.langs.includes(k))f.langs.push(k);f.lv[k]=x}}
+    if(t.id==='wSync'){csJoinCode();return}
     if(t.id==='wX'){$('wel').classList.remove('on');return}
     if(t.id==='wGo'){
       if(!f.name){toast('Нэрээ бичээрэй 🙂');$('wName').focus();return}
@@ -1900,7 +1914,209 @@ async function pushTest(btn){
   btn.disabled=false;toast(ok?'Илгээлээ. Хэдэн секундэд утсанд чинь ирнэ.':tx('Илгээж чадсангүй. Интернэтээ шалгаад дахин оролдоорой.')+(code?` [${code}]`:''));
 }
 // Anything the plan is made from changed → refresh the bell and send the new list ahead.
-{const set0=store.set;store.set=(k,v)=>{set0(k,v);if(/^(tt|cal|sch|cfg|plan|lp|streak)$/.test(k)){bellCount();syncSoon()}}}
+/* Cloud sync («Синк»): the same data on her phone and her computer, and a copy that outlives a lost phone.
+   Each stored key is one record. Before a record leaves the device it is encrypted with a key made from her recovery
+   code, so the server (push/worker.js) keeps only unreadable text and never sees the code. A record is sent when its
+   text changed here and fetched when another device changed it; when both changed it, the two are put together:
+   lists and date-keyed entries keep what either side has, a plain value takes the newer one.
+   Left on each device: the AI key, the notification registration, and which screen was open. */
+const CS_SKIP=/^(sync|push|bk|hw|meView|lang|mode|hwView|frMode|subj|scene|sayMode)$/,CS_ABC='0123456789ABCDEFGHJKMNPQRSTVWXYZ',CS_INLINE=180000,CS_PIECE=1200000;
+const CS_ERR={net:'Сервертэй холбогдож чадсангүй. Дараа дахин оролдоно.',full:'Серверийн зай дүүрсэн байна.',auth:'Сэргээх код серверт таарахгүй байна.',space:'Энэ төхөөрөмжийн зай хүрэлцэхгүй байна.',err:'Синк хийж чадсангүй. Дараа дахин оролдоно.'};
+let CS=store.get('sync',null),csK=null,csJob=null,csNext='',csErr='',csHeld=false,csFrozen=false,csShown=false,csTimer=0,csFirst=0,csBad=0;
+const csSeen=new Map(),csE=new TextEncoder(),csD=new TextDecoder();
+const csSave=()=>{if(CS)try{localStorage.setItem('ml.sync',JSON.stringify(CS))}catch(e){}};
+const csNorm=s=>String(s||'').toUpperCase().replace(/O/g,'0').replace(/[IL]/g,'1').replace(/[^0-9A-Z]/g,'');
+const csOk=c=>c.length===25&&[...c].every(x=>CS_ABC.includes(x));
+const csFmt=c=>c.match(/.{5}/g).join('-');
+const csNew=()=>[...crypto.getRandomValues(new Uint8Array(25))].map(x=>CS_ABC[x&31]).join('');
+const csFail=cs=>Object.assign(new Error(cs),{cs});
+if(CS&&!(typeof CS.code==='string'&&csOk(CS.code)&&CS.m&&typeof CS.m==='object'))CS=null;
+function csB64(u){let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function csHash(s){let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}
+  a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return (4294967296*(2097151&b)+(a>>>0)).toString(36)+'.'+s.length}
+// From the recovery code: who she is to the server (id + login token), the encryption key, and a key that turns names like «diary» into meaningless record ids.
+async function csKeys(code){
+  const ikm=await crypto.subtle.importKey('raw',csE.encode(code),'HKDF',false,['deriveBits']);
+  const d=async(info,n)=>new Uint8Array(await crypto.subtle.deriveBits({name:'HKDF',hash:'SHA-256',salt:csE.encode('maral-lang sync v1'),info:csE.encode(info)},ikm,n*8));
+  return {id:csB64(await d('id',16)),auth:csB64(await d('auth',32)),ids:{},
+    ek:await crypto.subtle.importKey('raw',await d('enc',32),'AES-GCM',false,['encrypt','decrypt']),
+    hk:await crypto.subtle.importKey('raw',await d('rid',32),{name:'HMAC',hash:'SHA-256'},false,['sign'])};
+}
+const csRid=async(K,k)=>K.ids[k]||(K.ids[k]=csB64(new Uint8Array(await crypto.subtle.sign('HMAC',K.hk,csE.encode(k))).subarray(0,16)));
+const csPipe=async(u,T)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new T('gzip'))).arrayBuffer());
+async function csSeal(K,rid,o){                      // → [0 plain | 1 gzip][12-byte iv][AES-GCM text], bound to its record id
+  let d=csE.encode(JSON.stringify(o)),f=0;
+  if(d.length>300&&typeof CompressionStream==='function'&&typeof DecompressionStream==='function')try{const z=await csPipe(d,CompressionStream);if(z.length<d.length){d=z;f=1}}catch(e){}
+  const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:csE.encode(rid)},K.ek,d));
+  const out=new Uint8Array(13+ct.length);out[0]=f;out.set(iv,1);out.set(ct,13);return out;
+}
+async function csUnseal(K,rid,u){
+  let d=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.subarray(1,13),additionalData:csE.encode(rid)},K.ek,u.subarray(13)));
+  if(u[0]===1)d=await csPipe(d,DecompressionStream);
+  return JSON.parse(csD.decode(d));
+}
+async function csApi(K,path,body,method){
+  const get=method==='GET',text=typeof body==='string';let r;
+  try{r=await fetch(PUSH_URL+'/s/'+path,{method:method||'POST',headers:Object.assign({Authorization:`Bearer ${K.id}.${K.auth}`},get?{}:{'Content-Type':text?'text/plain':'application/json'}),body:get?undefined:text?body:JSON.stringify(body)})}catch(e){throw csFail('net')}
+  if(get){if(!r.ok)throw csFail(r.status===404?'gone':'err');return r.text()}
+  let j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok||!j)throw csFail(r.status===404&&j&&j.error==='unknown'?'unknown':r.status===413||r.status===429?'full':r.status===401||r.status===403?'auth':'err');
+  return j;
+}
+// What is synced of a key: its stored text, except that the AI key is taken out of the settings and put back on the way in.
+function csView(k,s){if(k!=='cfg')return s;try{const c=JSON.parse(s);delete c.key;return JSON.stringify(c)}catch(e){return s}}
+function csLocal(){const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ml.')&&!CS_SKIP.test(k.slice(3)))o[k.slice(3)]=csView(k.slice(3),localStorage.getItem(k))}return o}
+function csWrite(k,s){
+  if(s==null){localStorage.removeItem('ml.'+k);return}
+  if(k==='cfg')try{const c=JSON.parse(s);c.key=cfg.key||'';s=JSON.stringify(c)}catch(e){}
+  localStorage.setItem('ml.'+k,s);
+}
+// Both devices changed the same key. Keep what either has: entries of an object, items of a list that carry an id
+// (calendar events by id, periods by start day, words by the word). Where one value differs, `a` wins if aNew, else `b`.
+function csMerge(a,b,aNew){
+  let x,y;try{x=JSON.parse(a);y=JSON.parse(b)}catch(e){return aNew?a:b}
+  const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v),
+    idOf=all=>['id','s',0].find(f=>all.every(e=>e&&typeof e==='object'&&(typeof e[f]==='string'||typeof e[f]==='number')&&e[f]!=='')),
+    mix=(p,q)=>{
+      if(obj(p)&&obj(q)){const o={};for(const k of Object.keys(p))o[k]=k in q?mix(p[k],q[k]):p[k];for(const k of Object.keys(q))if(!(k in p))o[k]=q[k];return o}
+      if(Array.isArray(p)&&Array.isArray(q)){
+        if(!p.length||!q.length)return p.length?p:q;
+        const f=idOf([...p,...q]);if(f===undefined)return p;
+        const other=new Map(q.map(e=>[e[f],e])),have=new Set(p.map(e=>e[f])),out=p.map(e=>other.has(e[f])?mix(e,other.get(e[f])):e);
+        q.forEach(e=>{if(!have.has(e[f]))out.push(e)});return out}
+      return p};
+  return JSON.stringify(aNew?mix(x,y):mix(y,x));
+}
+// Is she in the middle of something a reload would lose (an answer being written, text typed but not sent)?
+const csCalm=()=>!document.querySelector('.typing,.gen .spin')&&![...document.querySelectorAll('textarea,input[type=text],input:not([type])')].some(e=>e.offsetParent&&e.value.trim());
+const csBar=on=>{$('csBar').hidden=!on};
+// One round. mode: 'now' she asked · 'auto' app opened or came back to the front · 'bg' in the background (never reloads).
+async function csRound(mode){
+  const S=CS,K=csK||(csK=await csKeys(S.code)),now=Date.now();
+  // 1. what did other devices change?
+  const rows=new Map();let since=S.since||0,after='';
+  for(;;){const j=await csApi(K,'pull',{since,after});if(!j.rows.length)break;for(const r of j.rows){rows.set(r.k,r);since=r.seq;after=r.k}}
+  const mine={};for(const k in S.m)mine[await csRid(K,k)]=k;
+  const remote=[];
+  for(const r of rows.values()){
+    if(mine[r.k]&&S.m[mine[r.k]].s===r.seq)continue;                     // our own upload coming back
+    let o=null;const seen=csSeen.get(r.k);
+    if(seen&&seen.seq===r.seq)o=seen.o;                                   // read in an earlier round and still waiting
+    else try{
+      let u;
+      if(r.v.startsWith('p.')){const [,tok,n]=r.v.split('.'),ps=[];for(let i=0;i<+n;i++)ps.push(ub64(await csApi(K,`part/${r.k}.${tok}.${i}`,null,'GET')));
+        u=new Uint8Array(ps.reduce((a,p)=>a+p.length,0));let at=0;ps.forEach(p=>{u.set(p,at);at+=p.length})}
+      else u=ub64(r.v.slice(2));
+      o=await csUnseal(K,r.k,u);csSeen.set(r.k,{seq:r.seq,o});
+    }catch(e){if(e&&e.cs)throw e}                                        // unreadable record: leave it, the rest still syncs
+    if(!o||typeof o.k!=='string'||CS_SKIP.test(o.k)||!(o.v===null||typeof o.v==='string')||await csRid(K,o.k)!==r.k)continue;
+    remote.push({k:o.k,v:o.v,t:+o.t||0,seq:r.seq});
+  }
+  // 2. what changed here?
+  const L=csLocal(),dirty={};
+  for(const k in L){const h=csHash(L[k]);if(!S.m[k]||S.m[k].h!==h)dirty[k]=h}
+  for(const k in S.m)if(!(k in L)&&S.m[k].h!=='-')dirty[k]='-';
+  // 3. put the two together. A key this device has never synced counts as older than anything in the cloud.
+  const put=[],meta={},val=k=>k in L?L[k]:null,touched=k=>(S.d&&S.d[k])||now;   // when she changed it, if the app saw it happen
+  for(const R of remote){
+    const k=R.k,cur=val(k);meta[k]={h:R.v==null?'-':csHash(R.v),t:R.t,s:R.seq};
+    if(!(k in dirty)||cur===R.v){if(cur!==R.v)put.push([k,R.v]);delete dirty[k];continue}
+    const newer=(S.m[k]?touched(k):0)>=R.t,mg=cur==null||R.v==null?(newer?cur:R.v):csMerge(cur,R.v,newer);
+    if(mg===R.v){put.push([k,R.v]);delete dirty[k];continue}
+    if(mg!==cur){put.push([k,mg]);delete dirty[k]}                       // sent after the reload, when the merged text is what is stored
+  }
+  if(put.length&&!(mode==='now'||(mode==='auto'&&csCalm()&&now-(+sessionStorage.getItem('ml.csr')||0)>20000))){csHeld=true;csBar(true)}
+  else{
+    if(put.length){
+      const old=put.map(([k])=>[k,localStorage.getItem('ml.'+k)]);csFrozen=true;
+      try{put.forEach(([k,v])=>csWrite(k,v))}catch(e){try{old.forEach(([k,v])=>v==null?localStorage.removeItem('ml.'+k):localStorage.setItem('ml.'+k,v))}catch(e2){}csFrozen=false;throw csFail('space')}
+    }
+    Object.assign(S.m,meta);if(S.d)put.forEach(([k])=>delete S.d[k]);S.since=since;S.at=now;csSave();csHeld=false;csBar(false);csSeen.clear();
+    if(put.length){sessionStorage.setItem('ml.csr',String(now));location.reload();return 'reload'}
+  }
+  // 4. send what changed here (while remote changes wait for a quiet moment, only keys they do not touch)
+  const batch=[];let size=0,refused=0;
+  const flush=async()=>{
+    if(!batch.length)return;
+    const j=await csApi(K,'push',{recs:batch.map(b=>b.rec)});
+    for(const b of batch){if(j.ok.includes(b.rec.k)){S.m[b.k]={h:b.h,t:b.t,s:j.seq};if(S.d&&S.d[b.k]<=b.t)delete S.d[b.k]}else refused++}
+    if(S.since===j.seq-1)S.since=j.seq;
+    S.at=Date.now();csSave();batch.length=0;size=0};
+  for(const k of Object.keys(dirty)){
+    if(csHeld&&remote.some(R=>R.k===k))continue;
+    const base=S.m[k]?S.m[k].s:0,t=Math.max(touched(k),S.m[k]?S.m[k].t+1:0),rid=await csRid(K,k),u=await csSeal(K,rid,{k,v:val(k),t});let head,keep='';
+    if(u.length<=CS_INLINE)head='1.'+csB64(u);
+    else{                                                                // too big for one record: pieces first, then the record that points at them
+      keep=csB64(crypto.getRandomValues(new Uint8Array(6)));const n=Math.ceil(u.length/CS_PIECE);
+      for(let i=0;i<n;i++)await csApi(K,`part/${rid}.${keep}.${i}`,csB64(u.subarray(i*CS_PIECE,(i+1)*CS_PIECE)),'PUT');
+      head=`p.${keep}.${n}`}
+    if(batch.length>=15||(batch.length&&size+head.length>400000))await flush();
+    batch.push({k,h:dirty[k],t,rec:{k:rid,v:head,base,keep}});size+=head.length;
+  }
+  await flush();
+  if(!refused){csBad=0;return 'ok'}
+  if(++csBad>=2){S.since=0;csSave()}                                     // still refused after a fresh look: read everything again
+  return 'again';
+}
+// One round at a time; a request that arrives meanwhile runs right after.
+function csGo(mode){
+  if(!CS||!PUSH_URL)return Promise.resolve();
+  if(csJob){csNext=[csNext,mode].includes('now')?'now':[csNext,mode].includes('auto')?'auto':'bg';return csJob}
+  clearTimeout(csTimer);csFirst=0;
+  return csJob=(async()=>{
+    let res='';
+    try{for(let i=0;i<3&&CS;i++){res=await csRound(mode);if(res!=='again')break}csErr=''}
+    catch(e){
+      csErr=e&&e.cs||'err';
+      if(csErr==='unknown')try{await csApi(csK,'open',{create:1});CS.m={};CS.since=0;csSave();csErr='';csNext=csNext||'bg'}catch(e2){csErr=e2&&e2.cs||'err'}   // the server was emptied: this device fills it again
+      if(csErr==='gone'){csErr='';csNext=csNext||'bg'}}                  // a piece was replaced while we read: look again
+    csJob=null;csDraw();
+    if(res!=='reload'&&csNext&&CS){const m=csNext;csNext='';return csGo(m)}
+    csNext='';
+  })();
+}
+function csSoon(k){if(!CS)return;if(k){(CS.d||(CS.d={}))[k]=Date.now();csSave()}const n=Date.now();if(!csFirst)csFirst=n;clearTimeout(csTimer);csTimer=setTimeout(()=>csGo('bg'),Math.max(500,Math.min(8000,csFirst+60000-n)))}
+const csWhen=t=>{const d=new Date(t);return UIMN?`${d.getMonth()+1}-р сарын ${d.getDate()}, ${fmtT(d.getHours()*60+d.getMinutes())}`:new Intl.DateTimeFormat(LOC[cfg.ui],{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}).format(d)};
+function csDraw(){
+  const box=$('csBox');if(!box)return;
+  if(!PUSH_URL){box.innerHTML='<p class="note">Синкийн сервер холбогдоогүй байна.</p>';return}
+  if(!CS){box.innerHTML='<div class="row"><button class="btn pri grow" id="csOn">☁️ Синк асаах</button><button class="btn grow" id="csJoin">Сэргээх кодоор холбох</button></div>';return}
+  const st=csJob?'<span>Синк хийж байна…</span>':csErr?`<span>⚠️ ${esc(CS_ERR[csErr]||CS_ERR.err)}</span>`:csHeld?'<span>🔄 Өөр төхөөрөмжөөс шинэ өгөгдөл ирсэн. «Одоо синк хийх» дээр дарж шинэчлээрэй.</span>'
+    :`<span>Синк асаалттай ✓</span>${CS.at?` <span>Сүүлд синк хийсэн:</span> <span translate="no">${esc(csWhen(CS.at))}</span>`:''}`;
+  box.innerHTML=`<p class="note" id="csSt">${st}</p>
+   ${csShown?`<div class="card" style="margin:8px 0;text-align:center"><div id="csCode" translate="no">${csFmt(CS.code)}</div><p class="note">Энэ кодыг цаасан дээр бичээд найдвартай газар хадгалаарай. Өөр төхөөрөмж холбох, утас алга болсон үед өгөгдлөө сэргээхэд хэрэгтэй. Код алдагдвал үүлэн дэх өгөгдлийг хэн ч нээж чадахгүй. Кодоо хэнд ч бүү өг.</p><button class="btn" id="csCopy">Хуулах</button></div>`:''}
+   <div class="row"><button class="btn pri grow" id="csNow"${csJob?' disabled':''}>Одоо синк хийх</button><button class="btn grow" id="csShow">${csShown?'Кодыг нуух':'Сэргээх кодоо харах'}</button></div>
+   <button class="btn ghost" id="csOff" style="width:100%;margin-top:8px">Энэ төхөөрөмж дээр синкийг унтраах</button>`;
+}
+async function csCreate(){
+  const c=csNew();
+  try{const K=await csKeys(c);await csApi(K,'open',{create:1});csK=K;CS={code:c,since:0,m:{}};csErr='';csSave();csShown=true;csDraw();csGo('bg')}
+  catch(e){toast(CS_ERR[e&&e.cs]||CS_ERR.err)}
+}
+async function csJoinCode(){
+  await pushLoad;if(!PUSH_URL){toast('Синкийн сервер холбогдоогүй байна.');return}
+  const c=csNorm(prompt('Сэргээх кодоо бичээрэй:')||'');if(!c)return;
+  if(!csOk(c)){toast('Код буруу байна. Сэргээх код нь 25 тэмдэгттэй.');return}
+  if(cfg.setup&&!confirm('Энэ төхөөрөмж дээрх өгөгдөл үүлэн дэх өгөгдөлтэй нийлнэ. Тохиргоо зөрвөл үүлэн дэх нь үлдэнэ. Үргэлжлүүлэх үү?'))return;
+  toast('Холбогдож байна…',30000);
+  try{const K=await csKeys(c);await csApi(K,'open',{});csK=K;CS={code:c,since:0,m:{}};csErr='';csSave();csDraw();await csGo('now');toast(csErr?CS_ERR[csErr]||CS_ERR.err:'Синк холбогдлоо ☁️',2500)}
+  catch(e){toast(e&&e.cs==='unknown'?'Ийм кодтой бүртгэл олдсонгүй. Кодоо шалгаарай.':CS_ERR[e&&e.cs]||CS_ERR.err)}
+}
+$('csBox').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='csOn'){b.disabled=true;csCreate()}
+  if(b.id==='csJoin')csJoinCode();
+  if(b.id==='csNow'){csGo('now');csDraw()}
+  if(b.id==='csShow'){if(!csShown&&cfg.pin){const p=prompt('Нууц кодоо оруулна уу:');if(p==null)return;if(hashPin(p)!==cfg.pin){toast('Код буруу байна');return}}csShown=!csShown;csDraw()}
+  if(b.id==='csCopy')navigator.clipboard.writeText(csFmt(CS.code)).then(()=>toast('Хууллаа ✓',1500)).catch(()=>{});
+  if(b.id==='csOff'){if(!confirm('Энэ төхөөрөмж дээр синкийг унтраах уу? Энд байгаа өгөгдөл хэвээр үлдэнэ, үүлэн дэх хуулбар ч устахгүй.'))return;
+    const off=()=>{clearTimeout(csTimer);localStorage.removeItem('ml.sync');CS=null;csK=null;csNext='';csShown=false;csHeld=false;csErr='';csSeen.clear();csBar(false);csDraw()};
+    csNext='';if(csJob)csJob.then(off);else off()}
+};
+$('csApply').onclick=()=>csGo('now');
+document.addEventListener('visibilitychange',()=>{if(CS)csGo(document.hidden?'bg':'auto')});
+setInterval(()=>{if(CS&&!document.hidden)csGo('bg')},120000);
+{const set0=store.set;store.set=(k,v)=>{if(csFrozen)return;set0(k,v);if(/^(tt|cal|sch|cfg|plan|lp|streak)$/.test(k)){bellCount();syncSoon()}if(!CS_SKIP.test(k))csSoon(k)}}
 // While the app is open: the count on the bell stays current, and without phone notifications a due step is shown as a message.
 {let last=Date.now();setInterval(()=>{const n=Date.now();bellCount();if(ntCfg().on&&pushState()!=='on'&&!document.hidden){const s=planToday().find(x=>x.at>last&&x.at<=n&&x.done!==true);if(s)toast(`${s.title} — ${s.body}`,15000)}last=n},30000)}
 document.addEventListener('visibilitychange',()=>{
@@ -2001,6 +2217,8 @@ function renderSet(){
   {const c=clsCfg();$('clsOn').setAttribute('aria-pressed',c.on);$('clsFrom').value=c.from;$('clsTo').value=c.to;$('clsFree').value=c.free;const B=schoolBlocks();$('clsNow').textContent=B.length?`Өнөөдрийн сургуулийн цаг: ${B.map(b=>fmtT(b[0])+'–'+fmtT(b[1])).join(', ')}`:'Өнөөдөр сургуулийн цаг алга.'}
   loadVoices();$('voices').textContent='Утсанд байгаа дуу хоолой: '+ORDER.map(k=>`${LANGS[k].f} ${voiceFor(k)?'✓':'✗'}`).join('  ');
   $('resetLang').textContent=`${LANGS[lang].f} ${LANGS[lang].n} хэлний ахицыг тэглэх`;
+  {const t=store.get('bk',0);$('bkMsg').textContent=t?`Сүүлд нөөцөлсөн: ${mnDate(ymd(new Date(t)))}`:'Одоогоор нөөц аваагүй байна.'}
+  csDraw();
   if(!IOS)$('inst').textContent='Chrome-ын ⋮ цэс → «Апп суулгах» / «Нүүр дэлгэцэнд нэмэх».';
 }
 function openSet(){renderSet();$('set').classList.add('on')}
@@ -2024,6 +2242,40 @@ $('testKey').onclick=async()=>{
   catch(e){$('keyMsg').textContent=errText(e)}
   finally{btn.disabled=false}
 };
+/* Backup: everything the app keeps on this phone goes into one file she can put in Files / iCloud and load back on any phone.
+   Left out: the AI key (a secret, entered again by hand), this phone's notification registration and its sync recovery code. */
+const BK_SKIP=['push','bk','sync'];
+function backupData(){
+  const data={};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ml.')&&!BK_SKIP.includes(k.slice(3)))data[k.slice(3)]=localStorage.getItem(k)}
+  try{const c=JSON.parse(data.cfg||'{}');delete c.key;data.cfg=JSON.stringify(c)}catch(e){}
+  return {app:'maral-lang',v:1,at:new Date().toISOString(),name:cfg.name||'',data};
+}
+$('bkSave').onclick=async()=>{
+  const text=JSON.stringify(backupData()),name=`maral-od-${ymd(new Date())}.json`;let shared=false;
+  try{const f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});shared=true}}
+  catch(e){if(e&&e.name==='AbortError')return}                                    // she closed the share sheet: nothing was saved
+  if(!shared){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+  store.set('bk',Date.now());renderSet();toast('Нөөц файл бэлэн боллоо 💾 «Файлс» эсвэл iCloud-д хадгалаарай.');
+};
+$('bkLoad').onclick=()=>{$('bkFile').value='';$('bkFile').click()};
+$('bkFile').onchange=async()=>{
+  const file=$('bkFile').files[0];if(!file)return;
+  let b=null;try{b=JSON.parse(await file.text())}catch(e){}
+  if(!b||b.app!=='maral-lang'||!b.data||typeof b.data.cfg!=='string'){toast('Энэ файл аппын нөөц биш байна.');return}
+  try{JSON.parse(b.data.cfg)}catch(e){toast('Энэ файл аппын нөөц биш байна.');return}
+  if(!confirm(`${String(b.at||'').slice(0,10)}-ны нөөцийг сэргээх үү? Энэ утсан дээрх одоогийн ахиц түүгээр солигдоно.`))return;
+  const old={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ml.'))old[k]=localStorage.getItem(k)}
+  const put=o=>{Object.keys(localStorage).filter(k=>k.startsWith('ml.')).forEach(k=>localStorage.removeItem(k));for(const k in o)localStorage.setItem(k,o[k])};
+  try{
+    const next={};for(const [k,v] of Object.entries(b.data))if(typeof v==='string')next['ml.'+k]=v;
+    const c=JSON.parse(b.data.cfg);c.key=cfg.key||'';next['ml.cfg']=JSON.stringify(c);                 // this phone keeps its own AI key
+    BK_SKIP.forEach(k=>{if(old['ml.'+k]!=null)next['ml.'+k]=old['ml.'+k]});next['ml.bk']=JSON.stringify(Date.now());
+    if(CS){CS.d={};next['ml.sync']=JSON.stringify(CS)}                                                  // with sync on, what was restored counts as changed now
+    put(next);
+  }catch(e){try{put(old)}catch(e2){}toast('Сэргээж чадсангүй — утасны зай хүрэлцэхгүй байна. Өмнөх ахиц хэвээр үлдлээ.');return}
+  location.reload();
+};
 $('resetLang').onclick=()=>{if(!confirm(`${LANGS[lang].n} хэлний бүх ахиц устах уу?`))return;store.set('srs.'+lang,{});store.set('meta.'+lang,{day:0,newToday:0});queue=[];toast('Тэглэлээ.')};
 
 applyTheme();renderLangs();
@@ -2031,10 +2283,11 @@ applyTheme();renderLangs();
  if(!cfg.setup||ro==='first')openProfile(true);else if(ro==='edit')openProfile(false)}
 go(cfg.setup?'cards':'me');
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{navigator.storage.persist().catch(()=>{})}catch(e){}        // ask the browser not to clear the app's data on its own
 bellCount();
 // opened from a notification → straight to the plan
 if(new URLSearchParams(location.search).has('n')){history.replaceState(null,'',location.pathname);if(cfg.setup)openBell()}
-pushLoad.then(()=>{if($('bell').classList.contains('on'))renderBell();if(pushSt().on)pushSync().catch(()=>{})});
+pushLoad.then(()=>{if($('bell').classList.contains('on'))renderBell();if($('set').classList.contains('on'))csDraw();if(pushSt().on)pushSync().catch(()=>{});if(CS)csGo('auto')});
 </script>
 </body>
 </html>
