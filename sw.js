@@ -1,8 +1,8 @@
 // Offline cache: app shell, word decks and UI translations, so cards and pronunciation work without internet.
 // Files fetched later (Hanzi stroke data) are cached as they are used and carried over when C changes.
-const C='ml-v10';
+const C='ml-v11';
 const SHELL=['./','index.html','sdk.js','manifest.webmanifest','icon.svg','icon-192.png','icon-512.png',
-  'data/en.json','data/zh.json','data/ru.json','data/ko.json','data/de.json','data/ja.json','hanzi-writer.min.js','noto-sans-mongolian.woff2','data/hz/index.json',
+  'data/en.json','data/zh.json','data/ru.json','data/ko.json','data/de.json','data/ja.json','hanzi-writer.min.js','noto-sans-mongolian.woff2','fonts/manrope-cyrillic.woff2','fonts/manrope-latin.woff2','fonts/unbounded-cyrillic.woff2','fonts/unbounded-latin.woff2','data/hz/index.json',
   'data/ui/en.json','data/ui/zh.json','data/ui/ru.json','data/ui/ko.json','data/ui/de.json','data/ui/ja.json','push.json'];
 // All or nothing: if one file fails, the install fails and the previous worker keeps serving its complete cache.
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
