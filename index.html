@@ -340,8 +340,8 @@ nav.tabs .in{padding:6px}
 body[data-bg=theme]:is([data-th=volley]){background:linear-gradient(180deg,rgba(253,230,138,.45),transparent 420px) no-repeat,linear-gradient(0deg,rgba(180,83,9,.10),transparent 260px) no-repeat,var(--bg)}
 .vb{position:absolute;left:-60px;top:var(--y);width:var(--s);height:var(--s);opacity:0}.vb i{display:block;width:100%;height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cdefs%3E%3CclipPath id='c'%3E%3Ccircle r='10.4'/%3E%3C/clipPath%3E%3C/defs%3E%3Cg clip-path='url(%23c)'%3E%3Ccircle r='10.4' fill='white'/%3E%3Cpath d='M-12-1C-6-7 4-8 12-4V2C4-3-5-2-12 4Z' fill='%23ffd23f'/%3E%3Cpath d='M-6 12C-4 6 2 2 10 1L12 6C5 6 0 9-1 12Z' fill='%233b82f6'/%3E%3Cpath d='M-12-1C-6-7 4-8 12-4M-12 4C-5-2 4-3 12 2M-6 12C-4 6 2 2 10 1M-1 12C0 9 5 6 12 6M-3-10C-6-4-4 2 0 5' fill='none' stroke='%2316121d' stroke-width='1.1'/%3E%3C/g%3E%3Ccircle r='10.4' fill='none' stroke='%2316121d' stroke-width='1.6'/%3E%3Cellipse cx='-4' cy='-5' rx='3' ry='1.6' fill='white' opacity='.7' transform='rotate(-30 -4 -5)'/%3E%3C/svg%3E") center/contain no-repeat}
 @media(prefers-reduced-motion:no-preference){.vb{animation:vbx var(--d) linear var(--dl) infinite}.vb i{animation:vby var(--d) linear var(--dl) infinite}
-@keyframes vbx{0%{opacity:1;transform:translateX(0)}30%{opacity:1;transform:translateX(calc(100vw + 120px))}30.1%,100%{opacity:0;transform:translateX(calc(100vw + 120px))}}
-@keyframes vby{0%{transform:translateY(0) rotate(0);animation-timing-function:ease-out}15%{transform:translateY(calc(var(--h) * -1)) rotate(260deg);animation-timing-function:ease-in}30%,100%{transform:translateY(0) rotate(520deg)}}}
+@keyframes vbx{0%{opacity:1;transform:translateX(0)}85%{opacity:1;transform:translateX(calc(100vw + 120px))}85.1%,100%{opacity:0;transform:translateX(calc(100vw + 120px))}}
+@keyframes vby{0%{transform:translateY(0) rotate(0);animation-timing-function:ease-out}42.5%{transform:translateY(calc(var(--h) * -1)) rotate(220deg);animation-timing-function:ease-in}85%,100%{transform:translateY(0) rotate(440deg)}}}
 @media(prefers-reduced-motion:reduce){.vb{left:var(--x);opacity:.9}}
 /* dance: two stage lights sweep, coloured sparks glint */
 body[data-bg=theme][data-th=dance]{background:radial-gradient(70% 40% at 50% 0,rgba(236,72,153,.18),transparent 70%) no-repeat,var(--bg)}
@@ -1594,7 +1594,7 @@ function fx(){
   }else if(k==='space'){
     b.innerHTML=Array.from({length:52},()=>`<span class="st" style="left:${n(R(0,100))}%;top:${n(R(0,100))}%;--s:${n(Math.random()<.85?R(1,2.2):R(2.4,3.4))}px;--d:${n(R(1.4,4.2))}s;--dl:-${n(R(0,4))}s"></span>`).join('')+'<span class="shoot"></span><span class="shoot" style="--sd:-5s;top:46%;left:96%"></span>';
   }else if(k==='volley'){
-    f.innerHTML=Array.from({length:2},(_,i)=>{const d=R(8,11);return `<span class="vb" style="--x:${n(R(10,80))}%;--y:${n(R(28,60))}vh;--s:${n(R(34,46))}px;--h:${n(R(80,150))}px;--d:${n(d)}s;--dl:-${n(i*d/2+R(0,2))}s"><i></i></span>`}).join('');
+    f.innerHTML=[[24,34],[44,42],[64,36]].map(([y,sz],i)=>`<span class="vb" style="--x:${n(R(15,75))}%;--y:${n(y+R(-4,4))}vh;--s:${sz}px;--h:${n(R(110,170))}px;--d:12s;--dl:-${n(i*4+R(0,1))}s"><i></i></span>`).join(''); // three balls, slow lobs, spaced so 2-3 are in the air
   }else if(k==='dance'){
     b.innerHTML=[['12%','rgba(236,72,153,.28)','-28deg','18deg'],['88%','rgba(139,92,246,.26)','26deg','-16deg']].map(([x,c,a0,a1],i)=>`<span class="beam" style="--x:${x};--c:${c};--a0:${a0};--a1:${a1};--d:${n(R(5,7))}s;--dl:-${i*2}s"></span>`).join('')
       +Array.from({length:26},()=>`<span class="gl" style="--x:${n(R(0,100))}%;--y:${n(R(4,90))}%;--s:${n(R(4,9))}px;--c:${['#f472b6','#a78bfa','#22d3ee','#fde047','#fff'][Math.random()*5|0]};--dx:${n(R(-40,40))}px;--dy:${n(R(-30,30))}px;--d:${n(R(3,6))}s;--dl:-${n(R(0,6))}s"></span>`).join('');
