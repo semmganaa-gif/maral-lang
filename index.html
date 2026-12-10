@@ -242,6 +242,8 @@ body[data-bg=theme]::before{content:"";position:fixed;left:0;right:0;top:0;botto
 #wel h3{font-size:15px;margin:20px 0 8px}#wel input[type=text]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;padding:0 14px;font:16px var(--sans);background:var(--card);color:var(--ink)}
 .seg.g6{display:grid;grid-template-columns:repeat(6,1fr)}.seg.uil{display:grid;grid-template-columns:repeat(2,1fr)}.seg.uil button:first-child{grid-column:span 2}
 .modes.wrapm{flex-wrap:wrap;overflow:visible}
+/* computer (mouse): rows that swipe sideways on a phone wrap instead, so every language can be clicked */
+@media (hover:hover) and (pointer:fine){.langs,.modes{flex-wrap:wrap;overflow:visible}}
 .lvr{display:flex;align-items:center;gap:8px;margin:6px 0}.lvr>span{width:92px;flex:none;font-weight:600;font-size:14px}.lvr .seg{flex:1;gap:4px;flex-wrap:nowrap}.lvr .seg button{min-height:38px;font-size:13px;padding:0 2px}
 .sbj{border-top:1px solid var(--line);padding:12px 0 4px;margin-top:6px}.seg.sm{gap:4px;flex-wrap:nowrap}.seg.sm button{min-height:38px;font-size:12.5px;padding:0 2px}
 .sc{display:inline-block;margin:0 8px 4px 0;font-size:14px}.card.hl{box-shadow:0 0 0 2px var(--acc) inset}
@@ -627,6 +629,8 @@ $('cardBox').addEventListener('click',e=>{
   if(e.target.closest('[data-hzw]')){const c=queue[qi];if(c){const cs=[...new Set([...c.w].filter(isHan))];openHz(cs[0],cs,'watch')}}
 });
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+// computer: the mouse wheel scrolls a sideways row (week strip, dates) when the row can move
+document.addEventListener('wheel',e=>{if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;const r=e.target.closest('.strip,.wkd,.langs,.modes');if(!r||r.scrollWidth<=r.clientWidth+1)return;const max=r.scrollWidth-r.clientWidth;if((e.deltaY<0&&r.scrollLeft<=0)||(e.deltaY>0&&r.scrollLeft>=max-1))return;r.scrollLeft+=e.deltaY;e.preventDefault()},{passive:false});
 
 /* ---------- pronunciation & listening ---------- */
 let sayMode=store.get('sayMode','speak'),sayKind='w',sayIdx=0,pool=[],quiz=null,qScore={ok:0,n:0};
