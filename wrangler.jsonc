@@ -14,5 +14,8 @@
   // sync: encrypted records. Found by its name in the account, so no id is needed here.
   "d1_databases": [{ "binding": "DB", "database_name": "maral-sync" }],
   // reminders are sent once a minute
-  "triggers": { "crons": ["* * * * *"] }
+  "triggers": { "crons": ["* * * * *"] },
+  // Cloudflare builds a preview of the server for every pull request and needs this block for it. Left empty on purpose:
+  // a preview gets no KV, no database and no cron, so it can never touch real reminders or synced data.
+  "previews": {}
 }
