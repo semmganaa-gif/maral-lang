@@ -539,8 +539,16 @@ body[data-bg=theme][data-th=music]{background:radial-gradient(80% 45% at 50% 100
 
   <h3>Нөөцлөлт</h3>
   <p class="note">Синк асаагаагүй бол ахиц, хуваарь, тэмдэглэл чинь зөвхөн энэ утсан дээр хадгалагддаг. Утсаа солих, аппын дүрсийг устгахаас өмнө нөөц файл аваад «Файлс» эсвэл iCloud-д хадгалаарай. AI түлхүүр нөөцөд орохгүй.</p>
+  <input type="password" id="bkPw" autocomplete="new-password" spellcheck="false" placeholder="Нөөц файлын нууц үг (8-аас дээш тэмдэгт)">
+  <input type="password" id="bkPw2" autocomplete="new-password" spellcheck="false" placeholder="Нууц үгээ дахин бичнэ үү" style="margin-top:8px" hidden>
+  <p class="note">Нууц үг тавибал файлыг нууц үггүй хүн уншиж чадахгүй. Нууц үгээ мартвал тэр файл нээгдэхгүй, сэргээх арга байхгүй.</p>
   <div class="row"><button class="btn pri grow" id="bkSave">💾 Нөөц файл авах</button><button class="btn grow" id="bkLoad">Нөөцөөс сэргээх</button></div>
   <input type="file" id="bkFile" accept=".json,application/json,text/plain" hidden>
+  <div id="bkAsk" hidden style="margin-top:10px">
+    <p class="note" style="margin:0 0 6px">🔐 Энэ нөөц файл нууц үгтэй. Нууц үгээ оруулна уу.</p>
+    <input type="password" id="bkPwIn" autocomplete="off" spellcheck="false" placeholder="Нөөц файлын нууц үг">
+    <div class="row" style="margin-top:8px"><button class="btn pri grow" id="bkOpen">Нээх</button><button class="btn grow" id="bkCancel">Болих</button></div>
+  </div>
   <p class="note" id="bkMsg"></p>
 
   <h3>Ахиц</h3>
@@ -1777,7 +1785,7 @@ const MOTIV=['Аварга болох нь нэг өдрийн хэрэг биш
 const DIARY_Q=['Өнөөдөр юунд инээсэн бэ?','Өнөөдөр шинээр юу сурсан бэ?','Хэнд баярлалаа гэмээр байна?','Маргааш юу хийхийг хүсэж байна?','Өнөөдрийн хамгийн гоё мөч юу байсан бэ?','Юу чамайг бахархуулсан бэ?','Хэцүү байсан зүйл юу вэ? Яаж давсан бэ?','Одоо ямар дуу сонсмоор байна? Яагаад?'];
 const FR_MODES=[['day','💬 Өдрийн яриа'],['school','🏫 Хичээл'],['volley','🏐 Волейбол коуч'],['kpop','💃 Бүжиг & K-pop'],['music','🎵 Хөгжим'],['video','🎬 Бичлэг & эвлүүлэг'],['girl','🌙 Охидын яриа'],['goal','🌟 Зорилго']];
 const FR_Q={volley:['🏋️ 15 минутын дасгал','🏐 Дамжуулалт сайжруулах','😰 Тэмцээний өмнө сандардаг'],kpop:['🕺 Бүжиг хурдан цээжлэх','🇰🇷 K-pop солонгос үг','🤸 Уян хатан болох сунгалт'],school:['📝 Даалгавраа төлөвлөх','🤔 Ойлгоогүй сэдэв байна','⏰ Цагаа зөв хуваарилах'],video:['💃 Бүжгийн бичлэг төлөвлөх','✂️ Эвлүүлгийн алхмууд','🌍 Олон хэлээр хадмал','🚁 Дроны зураг авалт'],girl:['🌙 Сарын тэмдгийн тухай','🧴 Арьс арчилгаа','💭 Сэтгэл санаа хэлбэлзэх'],music:['🎹 Өдрийн давтлагын төлөвлөгөө','🎤 Тайзны айдас']};
-let meView=store.get('meView','home'),frMode=store.get('frMode','day'),frBusy=false,calMonth=null,calSel=null,diaryDay=null,diaryOpen=false,evForm=false;
+let meView=store.get('meView','home'),frMode=store.get('frMode','day'),frBusy=false,calMonth=null,calSel=null,diaryDay=null,diaryOpen=false,diaryKeep=null,evForm=false;
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const mnDate=s=>{const d=pd(s);return UIMN?`${d.getMonth()+1}-р сарын ${d.getDate()}, ${WD[d.getDay()]}`:new Intl.DateTimeFormat(LOC[cfg.ui],{month:'long',day:'numeric',weekday:'short'}).format(d)};
@@ -1786,6 +1794,14 @@ const cal=()=>store.get('cal',[]),diary=()=>store.get('diary',{});
 const evOn=ds=>cal().filter(e=>e.d===ds||(e.wk&&e.d<=ds&&pd(e.d).getDay()===pd(ds).getDay())).sort((a,b)=>(a.t||'99').localeCompare(b.t||'99'));
 const catOf=k=>CATS.find(c=>c[0]===k)||CATS[6];
 const hashPin=p=>{let h=5381;for(const c of 'ml'+p)h=((h<<5)+h+c.charCodeAt(0))|0;return String(h)};
+/* With a code set, the diary and cycle lock again by themselves: when she leaves the app (or the screen goes off)
+   and after LOCK_IDLE without a touch. A page she was writing is saved first. */
+const LOCK_IDLE=3*60000;let lockSeen=Date.now();
+function lockNow(){if(!cfg.pin||!diaryOpen)return;if(diaryKeep)try{diaryKeep()}catch(e){}diaryOpen=false;if(tab==='me')renderMe()}
+['pointerdown','keydown','input','scroll'].forEach(t=>addEventListener(t,()=>{lockSeen=Date.now()},{capture:true,passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)lockNow();else lockSeen=Date.now()});
+addEventListener('pagehide',lockNow);
+setInterval(()=>{if(cfg.pin&&diaryOpen&&Date.now()-lockSeen>=LOCK_IDLE)lockNow()},15000);
 // the moving parts of a theme: snow for New Year, stars for Space. Rebuilt only when the theme changes.
 function fx(){
   const k=document.body.dataset.bg==='theme'?(cfg.th.theme||'none'):'none';
@@ -1833,6 +1849,7 @@ function renderMe(){
   const box=$('meBox');
   $('meSeg').innerHTML=[['home','🏠 Өнөөдөр'],['school','🏫 Хичээл'],['cal','📅 Хуанли'],['diary','📔 Тэмдэглэл'],['cycle','🌙 Мөчлөг'],['friend',`💖 ${esc(cfg.th.buddy)}`],['design','🎨 Дизайн']].map(([k,n])=>`<button class="chip" data-mv="${k}" aria-pressed="${k===meView}">${n}</button>`).join('');
   syncComposer();renderNav();
+  diaryKeep=null;
   ({home:meHome,school:meSchool,cal:meCal,diary:meDiary,cycle:meCycle,friend:meFriend,free:meFree,design:meDesign}[meView]||meHome)(box);
 }
 $('meSeg').onclick=e=>{const b=e.target.closest('[data-mv]');if(!b)return;meView=b.dataset.mv;store.set('meView',meView);renderMe();window.scrollTo({top:0})};
@@ -1938,13 +1955,14 @@ function meDiary(box){
     <input class="field" id="dGood" placeholder="🌟 Өнөөдрийн нэг сайхан зүйл" value="${esc(en.good)}" style="margin-top:8px">
     <div class="row" style="margin-top:10px"><button class="btn grow" id="dIdea">💡 Санаа</button><button class="btn pri grow" id="dSave">Хадгалах</button></div>
     <button class="btn ghost" id="dTalk" style="width:100%;margin-top:8px">💖 Энэ тэмдэглэлээрээ ${esc(cfg.th.buddy)}-той ярилцах</button>
-    <p class="note">🔐 Тэмдэглэл зөвхөн энэ утсанд хадгалагдана. Чи өөрөө «ярилцах» дарахгүй бол хэнд ч, AI-д ч очихгүй.</p></div>
+    <p class="note">${CS?'🔐 Тэмдэглэл энэ утсанд хадгалагдана. Синк асаалттай тул нууцлагдсан хуулбар нь үүлэнд очно — сэргээх кодгүй хүн уншиж чадахгүй. Чи өөрөө «ярилцах» дарахгүй бол AI-д очихгүй.':'🔐 Тэмдэглэл зөвхөн энэ утсанд хадгалагдана. Чи өөрөө «ярилцах» дарахгүй бол хэнд ч, AI-д ч очихгүй.'}</p></div>
    ${past.length?`<div class="card" style="margin-top:10px"><h3 style="margin:0 0 6px">Өмнөх тэмдэглэлүүд</h3>${past.map(k=>`<button class="dl" data-dd="${k}"><span>${D[k].mood||'📝'}</span><span class="x"><b>${esc(mnDate(k))}</b><br><span class="muted">${esc((D[k].text||D[k].good||'').slice(0,60))}</span></span></button>`).join('')}</div>`:''}
-   <div class="card" style="margin-top:10px">${cfg.pin?'<button class="btn" id="pinOff">🔓 Нууц кодыг арилгах</button>':'<button class="btn" id="pinSet">🔒 Нууц код тавих</button><p class="note">Найзууд чинь утсыг чинь үзэхэд тэмдэглэл, мөчлөг харагдахгүй.</p>'}</div>`;
+   <div class="card" style="margin-top:10px">${cfg.pin?'<button class="btn" id="pinOff">🔓 Нууц кодыг арилгах</button>':'<button class="btn" id="pinSet">🔒 Нууц код тавих</button><p class="note">Найзууд чинь утсыг чинь үзэхэд тэмдэглэл, мөчлөг харагдахгүй. Аппаас гарах эсвэл 3 минут хүрэхгүй байхад өөрөө түгжигдэнэ.</p>'}</div>`;
   let mood=en.mood;
   box.querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{mood=b.dataset.dm;box.querySelectorAll('[data-dm]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
   const save=quiet=>{const D2=diary(),t=$('dTxt').value.trim(),g=$('dGood').value.trim();if(!t&&!g&&!mood){delete D2[ds]}else D2[ds]={mood,text:t,good:g};store.set('diary',D2);if(!quiet){bump();toast('Хадгаллаа 💾',1500);renderMe()}};
   $('dSave').onclick=()=>save();
+  diaryKeep=()=>{if($('dTxt')&&($('dTxt').value.trim()||$('dGood').value.trim()||mood)&&($('dTxt').value.trim()!==en.text||$('dGood').value.trim()!==en.good||mood!==en.mood))save(true)};   // what she was writing survives the lock
   $('dIdea').onclick=()=>{$('dTxt').placeholder=DIARY_Q[Math.floor(Math.random()*DIARY_Q.length)];$('dTxt').focus()};
   $('dTalk').onclick=()=>{save(true);const e2=diary()[ds];if(!e2||!(e2.text||e2.good||e2.mood)){toast('Эхлээд хэдэн үг бичээрэй 🙂');return}
     if(!cfg.key){toast('AI найзад API түлхүүр хэрэгтэй (⚙ Тохиргоо).');return}
@@ -1952,7 +1970,7 @@ function meDiary(box){
     frSend(`(Миний ${mnDate(ds)}-ны тэмдэглэл — сэтгэл: ${e2.mood||'—'}\n${e2.text||''}${e2.good?`\nСайхан зүйл: ${e2.good}`:''})\nҮүнийг уншаад надтай ярилцаач.`,'📔 Тэмдэглэлээ хуваалцлаа')};
   if($('dToday'))$('dToday').onclick=()=>{diaryDay=null;renderMe()};
   box.querySelectorAll('[data-dd]').forEach(b=>b.onclick=()=>{diaryDay=b.dataset.dd;renderMe();window.scrollTo({top:0})});
-  if($('pinSet'))$('pinSet').onclick=()=>{const p=prompt('4–6 оронтой нууц код:');if(!p)return;if(!/^\d{4,6}$/.test(p)){toast('4–6 оронтой тоо оруулна уу.');return}const p2=prompt('Дахин оруулна уу:');if(p2!==p){toast('Таарсангүй.');return}cfg.pin=hashPin(p);saveCfg();diaryOpen=true;toast('🔒 Түгжлээ. Кодоо бүү март!');renderMe()};
+  if($('pinSet'))$('pinSet').onclick=()=>{const p=prompt('4–6 оронтой нууц код:');if(!p)return;if(!/^\d{4,6}$/.test(p)){toast('4–6 оронтой тоо оруулна уу.');return}const p2=prompt('Дахин оруулна уу:');if(p2!==p){toast('Таарсангүй.');return}cfg.pin=hashPin(p);saveCfg();diaryOpen=true;lockSeen=Date.now();toast('🔒 Түгжлээ. Кодоо бүү март!');renderMe()};
   if($('pinOff'))$('pinOff').onclick=()=>{if(!confirm('Нууц кодыг арилгах уу?'))return;delete cfg.pin;saveCfg();renderMe()};
 }
 /* AI friend & coach */
@@ -2601,7 +2619,7 @@ function cycInfo(){
 }
 function lockScreen(box){
   box.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">🔒</div><h3>Түгжээтэй</h3><input class="field" id="pinIn" type="password" inputmode="numeric" maxlength="6" placeholder="Нууц код" style="max-width:200px;text-align:center;font-size:22px;letter-spacing:6px"><div><button class="btn pri" id="pinGo" style="margin-top:10px">Нээх</button></div></div>`;
-  const go_=()=>{if(hashPin($('pinIn').value)===cfg.pin){diaryOpen=true;renderMe()}else{$('pinIn').value='';toast('Код буруу байна')}};
+  const go_=()=>{if(hashPin($('pinIn').value)===cfg.pin){diaryOpen=true;lockSeen=Date.now();renderMe()}else{$('pinIn').value='';toast('Код буруу байна')}};
   $('pinGo').onclick=go_;$('pinIn').onkeydown=e=>{if(e.key==='Enter')go_()};setTimeout(()=>$('pinIn').focus(),50);
 }
 function meCycle(box){
@@ -2634,7 +2652,7 @@ function meCycle(box){
     <li>Ээж, аав, эмчдээ хэлэх: цус маш их гарах (1–2 цагт дүүрэх), 7 хоногоос удаан үргэлжлэх, хичээлд явж чадахгүй хүчтэй өвдөх, толгой эргэх, жигд болсон мөчлөг 3 сараас дээш ирэхгүй байх.</li>
     <li>Таамаг нь ойролцоо. Энэ апп эмчийн зөвлөгөө биш.</li></ul></details>
    <button class="btn ghost" id="yAsk" style="width:100%;margin-top:10px">💬 Асуух зүйл байна уу? ${esc(cfg.th.buddy)}-оос нууцаар асуу</button>
-   <p class="note">🔐 Энэ мэдээлэл зөвхөн энэ утсанд хадгалагдана, AI-д илгээгддэггүй.${cfg.pin?'':' Тэмдэглэлийн хэсэгт нууц код тавибал энэ хэсэг ч түгжигдэнэ.'}</p>`;
+   <p class="note">${CS?'🔐 Энэ мэдээлэл энэ утсанд хадгалагдана, AI-д илгээгддэггүй. Синк асаалттай тул нууцлагдсан хуулбар нь үүлэнд очно — сэргээх кодгүй хүн уншиж чадахгүй.':'🔐 Энэ мэдээлэл зөвхөн энэ утсанд хадгалагдана, AI-д илгээгддэггүй.'}${cfg.pin?'':' Тэмдэглэлийн хэсэгт нууц код тавибал энэ хэсэг ч түгжигдэнэ.'}</p>`;
   const save=()=>{store.set('cyc',C);renderMe()};
   const start=ds=>{if(C.p.some(x=>x.s===ds))return;C.p.forEach(x=>{if(!x.e&&x.s<ds)x.e=addD(x.s,Math.min(len,dd(x.s,ds))-1)});C.p.push({s:ds,e:null});C.p.sort((a,b)=>a.s.localeCompare(b.s));save();toast('Тэмдэглэлээ 🩸',1500)};
   if($('yStart'))$('yStart').onclick=()=>start(td);
@@ -2699,7 +2717,7 @@ function renderSet(){
   csDraw();
   if(!IOS)$('inst').textContent='Chrome-ын ⋮ цэс → «Апп суулгах» / «Нүүр дэлгэцэнд нэмэх».';
 }
-function openSet(){renderSet();$('set').classList.add('on')}
+function openSet(){bkAsk(null);renderSet();$('set').classList.add('on')}
 $('openSet').onclick=openSet;
 $('setProf').onclick=()=>{$('set').classList.remove('on');openProfile(false)};
 $('closeSet').onclick=()=>{cfg.name=$('name').value.trim()||cfg.name;cfg.about=$('about').value.trim();saveCfg();$('set').classList.remove('on');go(tab)};
@@ -2721,27 +2739,53 @@ $('testKey').onclick=async()=>{
   finally{btn.disabled=false}
 };
 /* Backup: everything the app keeps on this phone goes into one file she can put in Files / iCloud and load back on any phone.
-   Left out: the AI key (a secret, entered again by hand), this phone's notification registration and its sync recovery code. */
-const BK_SKIP=['push','bk','sync'];
+   Left out: the AI key (a secret, entered again by hand), this phone's notification registration and its sync recovery code.
+   With a password the whole content is encrypted (PBKDF2-SHA256 → AES-256-GCM); only the date stays readable. */
+const BK_SKIP=['push','bk','sync'],BK_IT=600000,BK_AAD='maral-lang backup v2',BK_MIN=8;
 function backupData(){
   const data={};
   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ml.')&&!BK_SKIP.includes(k.slice(3)))data[k.slice(3)]=localStorage.getItem(k)}
   try{const c=JSON.parse(data.cfg||'{}');delete c.key;data.cfg=JSON.stringify(c)}catch(e){}
   return {app:'maral-lang',v:1,at:new Date().toISOString(),name:cfg.name||'',data};
 }
+const bkB64=u=>{let t='';for(let i=0;i<u.length;i+=32768)t+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(t)},bkUn=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function bkKey(pw,salt,it){
+  const k=await crypto.subtle.importKey('raw',csE.encode(pw.normalize('NFKC')),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:it},k,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function bkSeal(b,pw){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:csE.encode(BK_AAD)},await bkKey(pw,salt,BK_IT),csE.encode(JSON.stringify(b))));
+  return {app:'maral-lang',v:2,at:b.at,enc:{kdf:'PBKDF2-SHA256',it:BK_IT,alg:'AES-256-GCM',salt:bkB64(salt),iv:bkB64(iv),ct:bkB64(ct)}};
+}
+// throws on a wrong password (the file's own check fails) and on a damaged or foreign file
+async function bkUnseal(b,pw){
+  const e=b.enc,it=e.it|0;if(e.kdf!=='PBKDF2-SHA256'||e.alg!=='AES-256-GCM'||it<100000||it>5000000)throw new Error('format');
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:bkUn(e.iv),additionalData:csE.encode(BK_AAD)},await bkKey(pw,bkUn(e.salt),it),bkUn(e.ct));
+  return JSON.parse(csD.decode(pt));
+}
+const bkOk=b=>{if(!b||b.app!=='maral-lang'||!b.data||typeof b.data.cfg!=='string')return false;try{JSON.parse(b.data.cfg);return true}catch(e){return false}};
+const bkPrivate=()=>!!cfg.pin||Object.keys(diary()).length>0||((store.get('cyc',{})||{}).p||[]).length>0;
+$('bkPw').oninput=()=>{$('bkPw2').hidden=!$('bkPw').value;if(!$('bkPw').value)$('bkPw2').value=''};
 $('bkSave').onclick=async()=>{
-  const text=JSON.stringify(backupData()),name=`maral-od-${ymd(new Date())}.json`;let shared=false;
+  const pw=$('bkPw').value;
+  if(pw){
+    if(pw.length<BK_MIN){toast('Нууц үг дор хаяж 8 тэмдэгттэй байх ёстой.');$('bkPw').focus();return}
+    if(pw!==$('bkPw2').value){toast('Хоёр нууц үг таарахгүй байна.');$('bkPw2').focus();return}
+    if(!(window.crypto&&crypto.subtle)){toast('Энэ хөтөч нууц үгтэй нөөцийг дэмжихгүй байна.');return}
+  }else if(bkPrivate()&&!confirm('Нууц үггүй файлд тэмдэглэл, мөчлөг чинь ил бичигдэнэ. Нууц үггүйгээр хадгалах уу?'))return;
+  let text;
+  try{text=JSON.stringify(pw?await bkSeal(backupData(),pw):backupData())}catch(e){toast('Нөөц файлыг бэлдэж чадсангүй. Дахин оролдоно уу.');return}
+  const name=`maral-od-${ymd(new Date())}.json`;let shared=false;
   try{const f=new File([text],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});shared=true}}
   catch(e){if(e&&e.name==='AbortError')return}                                    // she closed the share sheet: nothing was saved
   if(!shared){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
-  store.set('bk',Date.now());renderSet();toast('Нөөц файл бэлэн боллоо 💾 «Файлс» эсвэл iCloud-д хадгалаарай.');
+  $('bkPw').value='';$('bkPw2').value='';$('bkPw2').hidden=true;
+  store.set('bk',Date.now());renderSet();toast(pw?'Нууц үгтэй нөөц файл бэлэн боллоо 🔐 «Файлс» эсвэл iCloud-д хадгалаарай.':'Нөөц файл бэлэн боллоо 💾 «Файлс» эсвэл iCloud-д хадгалаарай.');
 };
-$('bkLoad').onclick=()=>{$('bkFile').value='';$('bkFile').click()};
-$('bkFile').onchange=async()=>{
-  const file=$('bkFile').files[0];if(!file)return;
-  let b=null;try{b=JSON.parse(await file.text())}catch(e){}
-  if(!b||b.app!=='maral-lang'||!b.data||typeof b.data.cfg!=='string'){toast('Энэ файл аппын нөөц биш байна.');return}
-  try{JSON.parse(b.data.cfg)}catch(e){toast('Энэ файл аппын нөөц биш байна.');return}
+let bkPending=null;
+const bkAsk=b=>{bkPending=b;$('bkAsk').hidden=!b;$('bkPwIn').value='';if(b)setTimeout(()=>$('bkPwIn').focus(),50)};
+function bkRestore(b){
   if(!confirm(`${String(b.at||'').slice(0,10)}-ны нөөцийг сэргээх үү? Энэ утсан дээрх одоогийн ахиц түүгээр солигдоно.`))return;
   const old={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('ml.'))old[k]=localStorage.getItem(k)}
   const put=o=>{Object.keys(localStorage).filter(k=>k.startsWith('ml.')).forEach(k=>localStorage.removeItem(k));for(const k in o)localStorage.setItem(k,o[k])};
@@ -2753,7 +2797,30 @@ $('bkFile').onchange=async()=>{
     put(next);
   }catch(e){try{put(old)}catch(e2){}toast('Сэргээж чадсангүй — утасны зай хүрэлцэхгүй байна. Өмнөх ахиц хэвээр үлдлээ.');return}
   location.reload();
+}
+$('bkLoad').onclick=()=>{bkAsk(null);$('bkFile').value='';$('bkFile').click()};
+$('bkFile').onchange=async()=>{
+  const file=$('bkFile').files[0];if(!file)return;
+  let b=null;try{b=JSON.parse(await file.text())}catch(e){}
+  if(b&&b.app==='maral-lang'&&b.enc&&typeof b.enc==='object'){
+    if(!(window.crypto&&crypto.subtle)){toast('Энэ хөтөч нууц үгтэй нөөцийг дэмжихгүй байна.');return}
+    bkAsk(b);return;
+  }
+  if(!bkOk(b)){toast('Энэ файл аппын нөөц биш байна.');return}
+  bkRestore(b);
 };
+$('bkCancel').onclick=()=>bkAsk(null);
+$('bkOpen').onclick=async()=>{
+  const src=bkPending,pw=$('bkPwIn').value;if(!src)return;
+  if(!pw){$('bkPwIn').focus();return}
+  $('bkOpen').disabled=true;let b=null,bad='Нууц үг буруу байна.';
+  try{b=await bkUnseal(src,pw)}catch(e){if(!e||e.name!=='OperationError')bad='Энэ файл гэмтсэн эсвэл аппын нөөц биш байна.'}
+  $('bkOpen').disabled=false;
+  if(!b){toast(bad);$('bkPwIn').value='';$('bkPwIn').focus();return}
+  if(!bkOk(b)){toast('Энэ файл гэмтсэн эсвэл аппын нөөц биш байна.');return}
+  bkAsk(null);bkRestore(b);
+};
+$('bkPwIn').onkeydown=e=>{if(e.key==='Enter')$('bkOpen').click()};
 $('resetLang').onclick=()=>{if(!confirm(`${LANGS[lang].n} хэлний бүх ахиц устах уу?`))return;store.set('srs.'+lang,{});store.set('meta.'+lang,{day:0,newToday:0});queue=[];toast('Тэглэлээ.')};
 
 applyTheme();renderLangs();
